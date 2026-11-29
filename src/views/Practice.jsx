@@ -7,6 +7,7 @@ import PastExamOverview from "../components/practice/PastExamOverview.jsx";
 import ProgressBar from "../components/practice/ProgressBar.jsx";
 import { isAccepted, shuffleQuestion, viewFor } from "../lib/shuffle.js";
 import { chapterForQuestion, groupKeyFor, practiceGroups, practiceMode } from "../lib/practiceAxis.js";
+import { compendiumTarget, openInCompendium } from "../lib/compendiumAnchor.js";
 import { COOLDOWN, EMPTY_PASS, isDone, nextQuestion, passAnswers, progressFor, recordPass } from "../lib/practiceQueue.js";
 import { examLabel, occurrences, pastExamItems, pastExamsOf, pointsLabel, tally, uniqueItems } from "../lib/pastExams.js";
 import { KEYS, clearAnswersFor, load, recordAnswer, save } from "../lib/storage.js";
@@ -341,6 +342,18 @@ export default function Practice({
       },
     );
   }, [current, currentChapterId, navigate, examMode, readView]);
+
+  // "Visa i kompendiet": efter svaret, till stället i Läs där svaret
+  // förklaras (lib/compendiumAnchor.js). Tillbakalänken tar en till samma
+  // fråga med valet och rättningen kvar.
+  const compendium = useMemo(() => compendiumTarget(course, current), [course, current]);
+  const toCompendium = useCallback(() => {
+    if (!current || !compendium) return;
+    openInCompendium(navigate, compendium, {
+      view: "ova",
+      params: { questionId: current.id, scope: examMode ? "tenta" : "alla", nonce: Date.now() },
+    });
+  }, [current, compendium, navigate, examMode]);
 
   // Körfrågorna finns också i BPMN-övningar, där svaret visar körningen
   // steg för steg.
@@ -922,10 +935,16 @@ export default function Practice({
                     Kör diagrammet i BPMN-övningar
                   </button>
                 )}
-                {navigate && currentChapterId && readView && (
-                  <button type="button" className="btn-secondary" onClick={toChapter}>
-                    {readView === "moduler" ? "Tillbaka till modulen" : "Tillbaka till kapitlet"}
+                {navigate && revealed && compendium ? (
+                  <button type="button" className="btn-secondary" onClick={toCompendium}>
+                    Visa i kompendiet
                   </button>
+                ) : (
+                  navigate && currentChapterId && readView && (
+                    <button type="button" className="btn-secondary" onClick={toChapter}>
+                      {readView === "moduler" ? "Tillbaka till modulen" : "Tillbaka till kapitlet"}
+                    </button>
+                  )
                 )}
                 <button type="button" className="btn-quiet" onClick={stop}>
                   {examMode ? "Till översikten" : "Klar för nu"}

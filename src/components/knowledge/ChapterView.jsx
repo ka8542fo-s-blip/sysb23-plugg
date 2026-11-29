@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { MARKER_RE, headingText, slugify } from "../../lib/compendiumAnchor.js";
 import { topicLookup } from "../../lib/topicLookup.js";
 import { useReadAloud, ttsSupported, TTS_RATES } from "../../lib/useReadAloud.js";
 import InfoTip from "../InfoTip.jsx";
@@ -32,13 +33,7 @@ function RateSelect({ tts, compact = false }) {
   );
 }
 
-export function slugify(text) {
-  return String(text)
-    .toLowerCase()
-    .replace(/[^\wåäö\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-");
-}
+export { slugify };
 
 function headingsIn(markdown) {
   const found = [];
@@ -47,24 +42,48 @@ function headingsIn(markdown) {
     if (match) {
       found.push({
         level: match[1].length,
-        text: match[2].replace(/[*_`]/g, "").trim(),
+        text: headingText(match[2]),
       });
     }
   }
   return found.map((heading) => ({ ...heading, id: slugify(heading.text) }));
 }
 
+// Texten i React-barn, för rubrikernas id: en rubrik med **fetstil** ska få
+// samma id som innehållsförteckningen och frågornas anchors räknar med.
+function textOf(children) {
+  if (children == null || typeof children === "boolean") return "";
+  if (typeof children === "string" || typeof children === "number") return String(children);
+  if (Array.isArray(children)) return children.map(textOf).join("");
+  return textOf(children.props?.children);
+}
+
+// Markören {#id} (lib/compendiumAnchor.js) i ett stycke, en punkt eller en
+// tabellcell: bort ur texten, och blir elementets id.
+function withMarker(children) {
+  const list = Array.isArray(children) ? children : [children];
+  for (let i = 0; i < list.length; i += 1) {
+    if (typeof list[i] !== "string") continue;
+    const match = MARKER_RE.exec(list[i]);
+    if (!match) continue;
+    const next = [...list];
+    next[i] = list[i].slice(0, match.index) + list[i].slice(match.index + match[0].length);
+    return { id: match[1], children: next };
+  }
+  return { id: undefined, children };
+}
+
 const markdownComponents = {
   h2: ({ children }) => (
     <h2
-      id={slugify(String(children))}
+      id={slugify(textOf(children))}
       className="mt-9 scroll-mt-44 font-display text-2xl"
     >
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 id={slugify(String(children))} className="mt-7 scroll-mt-44 font-display text-xl">
+    <h3 id={slugify(textOf(children))} className="mt-7 scroll-mt-44 font-display text-xl">
       {children}
     </h3>
   ),
@@ -75,7 +94,14 @@ const markdownComponents = {
   em: ({ children }) => <em className="italic">{children}</em>,
   ul: ({ children }) => <ul className="mt-4 space-y-2 pl-5">{children}</ul>,
   ol: ({ children }) => <ol className="mt-4 list-decimal space-y-2 pl-6">{children}</ol>,
-  li: ({ children }) => <li className="marker:text-brass">{children}</li>,
+  li: ({ children: raw }) => {
+    const { id, children } = withMarker(raw);
+    return (
+      <li id={id} className="scroll-mt-44 marker:text-brass">
+        {children}
+      </li>
+    );
+  },
   // Blockquote blir definitionsruta.
   blockquote: ({ children }) => (
     <blockquote className="my-6 border-l-[3px] border-pine bg-surface py-1 pl-5 pr-4 text-ink">
@@ -87,10 +113,22 @@ const markdownComponents = {
       <table className="w-full border-collapse text-[15px]">{children}</table>
     </div>
   ),
-  th: ({ children }) => (
-    <th className="border border-line bg-surface p-2.5 text-left font-medium">{children}</th>
-  ),
-  td: ({ children }) => <td className="border border-line p-2.5 align-top">{children}</td>,
+  th: ({ children: raw }) => {
+    const { id, children } = withMarker(raw);
+    return (
+      <th id={id} className="scroll-mt-44 border border-line bg-surface p-2.5 text-left font-medium">
+        {children}
+      </th>
+    );
+  },
+  td: ({ children: raw }) => {
+    const { id, children } = withMarker(raw);
+    return (
+      <td id={id} className="scroll-mt-44 border border-line p-2.5 align-top">
+        {children}
+      </td>
+    );
+  },
   code: ({ children }) => (
     <code className="rounded bg-surface px-1.5 py-0.5 text-[0.95em]">{children}</code>
   ),
@@ -116,7 +154,8 @@ const VIEW_LINK_RE = /^\[\[vy:([a-z]+)(?:\|([^\]]+))?\]\]$/;
 // Ett stycke som bara innehåller [[diagram:namn]] byts mot figuren —
 // det är så kapiteltexterna bäddar in SVG-diagrammen.
 function paragraphRenderer(onOpenView, views = []) {
-  return function Paragraph({ children }) {
+  return function Paragraph({ children: raw }) {
+    const { id, children } = withMarker(raw);
     const only = Array.isArray(children) && children.length === 1 ? children[0] : children;
     const text = typeof only === "string" ? only.trim() : null;
     const match = text ? DIAGRAM_RE.exec(text) : null;
@@ -132,8 +171,63 @@ function paragraphRenderer(onOpenView, views = []) {
         </p>
       );
     }
-    return <p className="mt-4">{children}</p>;
+    return (
+      <p id={id} className={id ? "mt-4 scroll-mt-44" : "mt-4"}>
+        {children}
+      </p>
+    );
   };
+}
+
+// Markeringen av stället man hoppat till: ett stycke, en punkt, en
+// tabellrad, eller en rubrik med texten under den fram till nästa rubrik på
+// samma eller högre nivå. Tonar bort (index.css: .kompendium-traff).
+function anchorTargets(element) {
+  const cell = element.closest("td, th");
+  if (cell) return [cell.closest("tr") ?? cell];
+  if (!/^H[23]$/.test(element.tagName)) return [element];
+  const level = Number(element.tagName[1]);
+  const targets = [element];
+  for (let next = element.nextElementSibling; next; next = next.nextElementSibling) {
+    const heading = /^H([23])$/.exec(next.tagName);
+    if (heading && Number(heading[1]) <= level) break;
+    targets.push(next);
+  }
+  return targets;
+}
+
+const HIGHLIGHT_MS = 6500;
+
+function useAnchorJump(anchor, chapterId) {
+  const key = anchor ? `${chapterId}#${anchor.id}:${anchor.key ?? ""}` : null;
+  useEffect(() => {
+    if (!key || !anchor) return undefined;
+    let timer;
+    let marked = [];
+    // Efter App:s scroll till toppen och efter att texten ritats. Bara i
+    // kapiteltexten: samma id kan finnas på andra ställen på sidan.
+    const frame = window.requestAnimationFrame(() => {
+      const root = document.getElementById("kapiteltext");
+      const element = root ? [...root.querySelectorAll("[id]")].find((el) => el.id === anchor.id) : null;
+      if (!element) return;
+      const details = element.closest("details");
+      if (details && !details.open) details.open = true;
+      marked = anchorTargets(element);
+      const header = document.querySelector("header.sticky")?.getBoundingClientRect().bottom ?? 0;
+      const top = marked[0].getBoundingClientRect().top + window.scrollY - header - 16;
+      window.scrollTo({ top: Math.max(0, top) });
+      for (const el of marked) el.classList.add("kompendium-traff");
+      timer = window.setTimeout(() => {
+        for (const el of marked) el.classList.remove("kompendium-traff");
+      }, HIGHLIGHT_MS);
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      for (const el of marked) el.classList.remove("kompendium-traff");
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 }
 
 // Längre text bakom en utfällning, stängd från början. Stängd text läses
@@ -193,8 +287,11 @@ export default function ChapterView({
   onPrev,
   onNext,
   onOpenView = null,
+  // "Visa i kompendiet": { id, key } — scrolla dit och markera stället.
+  anchor = null,
 }) {
   const lookup = topicLookup(course.topics);
+  useAnchorJump(anchor, chapter.id);
   // navigate är en ny funktion vid varje rendering. Via en ref behåller
   // styckekomponenten sin identitet, så att styckena inte monteras om (det
   // skulle tappa uppläsningens markering).

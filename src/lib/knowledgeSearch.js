@@ -27,6 +27,8 @@ function plain(markdown) {
   return (markdown || "")
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/\[\[(?:diagram|vy):[^\]]*\]\]/g, " ")
+    // Markörerna för "Visa i kompendiet" (lib/compendiumAnchor.js).
+    .replace(/\{#[a-z0-9åäö-]+\}/g, " ")
     .replace(/[#>*_`|-]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();

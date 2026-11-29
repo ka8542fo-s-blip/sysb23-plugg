@@ -48,6 +48,8 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
   const [chapterId, setChapterId] = useState(null);
   const [openTopicId, setOpenTopicId] = useState(null);
   const [highlightTerm, setHighlightTerm] = useState(null);
+  // "Visa i kompendiet" (lib/compendiumAnchor.js): stället i ett kapitel.
+  const [anchor, setAnchor] = useState(null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -63,6 +65,8 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
     if (params.chapterId !== undefined) setChapterId(params.chapterId);
     if (params.topicId) setOpenTopicId(params.topicId);
     if (params.term) setHighlightTerm(params.term);
+    setAnchor(params.anchor && params.chapterId ? { chapterId: params.chapterId, id: params.anchor, key: params.nonce } : null);
+    if (params.anchor) setQuery("");
   }, [params]);
 
   const results = useMemo(
@@ -191,6 +195,7 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
                 onPrev={() => step(-1)}
                 onNext={() => step(1)}
                 onOpenView={navigate}
+                anchor={anchor?.chapterId === current.id ? anchor : null}
               />
             ) : (
               <ChapterList

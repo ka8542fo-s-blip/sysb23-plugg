@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Nav from "./components/Nav.jsx";
+import FloatingBackLink from "./components/FloatingBackLink.jsx";
 import { useTheme } from "./lib/useTheme.js";
 import Home from "./views/Home.jsx";
 import KnowledgeHub from "./views/KnowledgeHub.jsx";
@@ -59,6 +60,7 @@ export default function App() {
   const [viewParams, setViewParams] = useState(null);
   // Tillbakalänken lever bara i vy-state — den ska inte överleva en omladdning.
   const [backLink, setBackLink] = useState(null);
+  const backLinkRef = useRef(null);
   // Vald delkurs överlever en omladdning — man ska landa där man var.
   const [courseId, setCourseId] = useState(() => {
     const saved = load(KEYS.course, null);
@@ -244,6 +246,7 @@ export default function App() {
             (standard "Tillbaka till schemat"), params skickas med tillbaka. */}
         {backLink && (
           <button
+            ref={backLinkRef}
             type="button"
             onClick={() => navigate(backLink.view, backLink.params ?? null)}
             className="btn-quiet mb-5 -ml-2 max-w-full justify-start text-left"
@@ -253,6 +256,15 @@ export default function App() {
               {backLink.label ? ` · ${backLink.label}` : ""}
             </span>
           </button>
+        )}
+        {/* floating: länken flyter också nere till vänster när den ovan är
+            ur bild ("Visa i kompendiet" landar mitt i ett kapitel). */}
+        {backLink?.floating && (
+          <FloatingBackLink
+            anchorRef={backLinkRef}
+            label={backLink.title ?? "Tillbaka"}
+            onClick={() => navigate(backLink.view, backLink.params ?? null)}
+          />
         )}
 
         {shownView === "hem" && (
@@ -336,7 +348,7 @@ export default function App() {
             // Verksamhetsarkitektur: tre provtentor utan poäng (MockExam).
             <MockExam course={course} navigate={navigate} />
           ) : course.choiceExams.length > 0 ? (
-            <ChoiceExam course={course} />
+            <ChoiceExam course={course} navigate={navigate} />
           ) : (
             <DbExam />
           ))}

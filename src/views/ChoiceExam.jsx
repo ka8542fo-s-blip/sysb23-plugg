@@ -5,6 +5,7 @@ import { pointsLabel } from "../lib/pastExams.js";
 import { examResult, scorePart, writtenParts } from "../lib/choiceExam.js";
 import { drawYearExam, essayScore, withYearPoints, yearExamResult } from "../lib/yearExam.js";
 import { KEYS, choiceExamKey, clearChoiceExam, load, save } from "../lib/storage.js";
+import { compendiumTarget, openInCompendium } from "../lib/compendiumAnchor.js";
 
 // Fliken Tenta för flervalstentor (course.choiceExams; Säkerhet): skriv en
 // hel gammal tenta som på riktigt. Tentans frågor i tentans ordning, med
@@ -54,7 +55,7 @@ const essayParts = (course, exam) =>
     .map((part) => ({ ...part, essayItem: (course.essays || []).find((e) => e.id === part.essay) }))
     .filter((part) => part.essayItem);
 
-export default function ChoiceExam({ course }) {
+export default function ChoiceExam({ course, navigate = null }) {
   const [generated, setGenerated] = useState(() => loadGenerated(course));
   const exams = [...generated, ...course.choiceExams];
   // Öppen tenta per delkurs, så att en omladdning landar i tentan.
@@ -87,7 +88,7 @@ export default function ChoiceExam({ course }) {
 
   const exam = exams.find((item) => item.id === openId);
   return exam ? (
-    <ExamRoom key={exam.id} course={course} exam={exam} onBack={() => setOpenId(null)} />
+    <ExamRoom key={exam.id} course={course} exam={exam} navigate={navigate} onBack={() => setOpenId(null)} />
   ) : (
     <ExamList
       course={course}
@@ -280,7 +281,7 @@ const TILE = {
 const GLYPH = { answered: ["•", "border-pine/60 text-pine"], ratt: ["✓", "border-correct/60 text-correct"], fel: ["✕", "border-wrong/60 text-wrong"], blank: ["–", "border-line-strong text-ink/65"] };
 const LABEL = { open: "obesvarad", answered: "besvarad", ratt: "rätt", fel: "fel", blank: "obesvarad, 0 p" };
 
-function ExamRoom({ course, exam, onBack }) {
+function ExamRoom({ course, exam, navigate, onBack }) {
   const parts = useMemo(() => writtenParts(course, exam), [course, exam]);
   // Essäerna (provtentor) ligger efter flervalsfrågorna; deras poäng är den
   // egna bedömningen i checklistan efter inlämning.
@@ -404,6 +405,8 @@ function ExamRoom({ course, exam, onBack }) {
   const unanswered = parts.length - result.answered;
   const emptyEssays = essays.filter((p) => !state.texts[p.no]?.trim()).length;
   const score = submitted && part ? scorePart(part, choice) : null;
+  // "Visa i kompendiet": frågans ställe i Läs (lib/compendiumAnchor.js).
+  const compendium = part ? compendiumTarget(course, part.item) : null;
 
   return (
     <div className="space-y-6 lg:flex lg:items-start lg:gap-8 lg:space-y-0">
@@ -568,6 +571,17 @@ function ExamRoom({ course, exam, onBack }) {
               {!submitted && chosen !== null && (
                 <button type="button" className="btn-quiet" onClick={clearChoice}>
                   Rensa svaret
+                </button>
+              )}
+              {/* Efter inlämning: till stället i Läs där svaret förklaras.
+                  Tentan och frågan står kvar (sparade), så tillbaka räcker. */}
+              {submitted && navigate && compendium && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => openInCompendium(navigate, compendium, { view: "tenta" })}
+                >
+                  Visa i kompendiet
                 </button>
               )}
               <span className="text-sm text-ink/65">

@@ -289,6 +289,38 @@
   font-optical-sizing: auto;
 }
 
+/* "Visa i kompendiet": stället man hoppat till i Läs (ChapterView,
+   useAnchorJump). En tonad bakgrund som tonar bort, och en kant till
+   vänster som står kvar tills klassen tas bort efter 6,5 s. Med reducerad
+   rörelse står markeringen
+   kvar utan animation tills klassen tas bort. Utanför @layer, eftersom
+   klassen bara sätts från JavaScript. */
+.kompendium-traff {
+  background-color: rgb(var(--pine-rgb) / 0.14);
+  box-shadow: inset 3px 0 0 rgb(var(--pine-rgb));
+  border-radius: 4px;
+}
+tr.kompendium-traff {
+  box-shadow: none;
+}
+tr.kompendium-traff > :first-child {
+  box-shadow: inset 3px 0 0 rgb(var(--pine-rgb));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kompendium-traff {
+    animation: kompendium-traff 6s ease-in forwards;
+  }
+}
+@keyframes kompendium-traff {
+  0%,
+  55% {
+    background-color: rgb(var(--pine-rgb) / 0.14);
+  }
+  100% {
+    background-color: rgb(var(--pine-rgb) / 0);
+  }
+}
+
 /* Respektera reducerad rörelse */
 @media (prefers-reduced-motion: reduce) {
   *,
