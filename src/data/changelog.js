@@ -7,6 +7,7 @@
 // commit. Nyast först, id räknas upp med ett, texten är kort (högst 70
 // tecken) och skriven för den som pluggar, inte för utvecklaren.
 export const changelog = [
+  { id: 118, date: "2026-11-29", text: "Säkerhet på engelska: alla bokkapitel och förra årets tentafrågor" },
   { id: 117, date: "2026-11-29", text: "Säkerhet på engelska: lärarens nio fokuskapitel med Öva och ordlista" },
   { id: 116, date: "2026-11-29", text: "Säkerhet på engelska: växel 🇸🇪/🇬🇧, föreläsningarna klara först" },
   { id: 115, date: "2026-11-29", text: "Uppläsningen läser nu tabeller, rad för rad med kolumnrubrikerna" },

@@ -21,8 +21,18 @@ import * as bok10 from "./bok10.js";
 import * as bok14 from "./bok14.js";
 import * as bok15 from "./bok15.js";
 import * as bok16 from "./bok16.js";
+// Övriga bokkapitel (steg 3) och tentafrågornas förklaringar (steg 4).
+import * as bok1 from "./bok1.js";
+import * as bok3 from "./bok3.js";
+import * as bok5 from "./bok5.js";
+import * as bok8 from "./bok8.js";
+import * as bok13 from "./bok13.js";
+import * as bok17 from "./bok17.js";
+import * as bok19 from "./bok19.js";
+import { examBank } from "./examBank.js";
 
-const CHAPTERS = [fo1, fo2, alm, bok2, bok4, bok6, bok7, bok9, bok10, bok14, bok15, bok16];
+// I läsordning: föreläsningarna, sedan bokens kapitel.
+const CHAPTERS = [fo1, fo2, alm, bok1, bok2, bok3, bok4, bok5, bok6, bok7, bok8, bok9, bok10, bok13, bok14, bok15, bok16, bok17, bok19];
 
 export const en = {
   intro: summary.intro,
@@ -31,4 +41,5 @@ export const en = {
   topics: Object.fromEntries(CHAPTERS.map((m) => [m.topic.id, m.topic])),
   glossary: Object.assign({}, ...CHAPTERS.map((m) => m.glossary)),
   questions: Object.assign({}, ...CHAPTERS.map((m) => m.questions)),
+  examBank,
 };

@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 818 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
+- **Test:** `npm test` = 861 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -1125,14 +1125,15 @@ växel.
   samma ordlistetermer och frågor, och inga svenska rester. `REQUIRED`
   listar kapitlen som ska finnas. `course-language.test.mjs` testar
   mekanismen.
-- **Klart:** steg 1 (29 nov), sammanfattningen och föreläsning 1, 2 och
-  gästföreläsningen; steg 2 (29 nov), lärarens fokuskapitel 2, 4, 6, 7, 9,
-  10, 14, 15 och 16. Varje kapitel med ämne, ordlista och Öva-förklaringar.
-  Fokuskapitlen översattes av en underagent per kapitel och granskades av
-  en annan, stycke för stycke mot svenskan och med bokens termer. Kvar:
-  steg 3 (bokkapitel 1, 3, 5, 8, 13, 17, 19), steg 4 (tentafrågornas
-  förklaringar sak-01–26) och steg 5 (essäer, Uppgifter, provtentan och
-  övriga etiketter), i samma form.
+- **Klart (29 nov):** steg 1, sammanfattningen och föreläsning 1, 2 och
+  gästföreläsningen; steg 2, lärarens fokuskapitel 2, 4, 6, 7, 9, 10, 14,
+  15 och 16; steg 3, övriga bokkapitel 1, 3, 5, 8, 13, 17 och 19. Varje
+  kapitel med ämne, ordlista och Öva-förklaringar. Bokkapitlen översattes
+  av en underagent per kapitel och granskades av en annan, stycke för
+  stycke mot svenskan och med bokens termer. Steg 4: förklaringarna till
+  förra årets tentafrågor (`en/examBank.js`, sak-01–26), granskade av
+  Claude. Kvar: steg 5 (essäer, Uppgifter, provtentan, källraderna i Öva
+  och övriga etiketter).
 - **Ändras en svensk text** ska den engelska ändras i samma commit; testet
   fångar ändrade ankare, block, tabellrader och tal, men inte en ändrad
   mening.
