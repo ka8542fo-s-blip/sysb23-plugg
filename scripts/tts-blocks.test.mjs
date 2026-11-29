@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { JSDOM } from "jsdom";
 import { blockText, collectBlocks, normalizeText, textHash } from "../src/lib/ttsBlocks.js";
 import { assertAudioCourse, assertChirp3HD, countChars, splitText } from "./tts-generate.mjs";
+import { pickEnglishVoice, pickSwedishVoice } from "../src/lib/ttsVoices.js";
 import { courses } from "../src/data/index.js";
 
 const nodeSha = (text) => createHash("sha1").update(text, "utf8").digest("hex").slice(0, 12);
@@ -138,6 +139,34 @@ test("tabell: inget inom data-tts-skip läses, inte heller en hel tabell", () =>
     <div data-tts-skip><table><tbody><tr><td>Dold</td></tr></tbody></table></div>`),
     ["Begrepp: SQL injection."],
   );
+});
+
+test("rösterna: Edges neurala först, aldrig macOS skämtröster", () => {
+  const v = (name, lang, localService = true) => ({ name, lang, localService });
+  const edge = [
+    v("Microsoft AvaMultilingual Online (Natural) - English (United States)", "en-US", false),
+    v("Microsoft Aria Online (Natural) - English (United States)", "en-US", false),
+    v("Microsoft Ava Online (Natural) - English (United States)", "en-US", false),
+    v("Microsoft Sonia Online (Natural) - English (United Kingdom)", "en-GB", false),
+    v("Microsoft David - English (United States)", "en-US"),
+    v("Microsoft Sofie Online (Natural) - Swedish (Sweden)", "sv-SE", false),
+    v("Microsoft Bengt - Swedish (Sweden)", "sv-SE"),
+  ];
+  assert.equal(pickEnglishVoice(edge).name, "Microsoft Ava Online (Natural) - English (United States)");
+  assert.equal(pickSwedishVoice(edge).name, "Microsoft Sofie Online (Natural) - Swedish (Sweden)");
+  // Chrome på macOS med svenskt system (röstlistan 29 nov 2026).
+  const macChrome = [
+    "Albert", "Bahh", "Bjällror", "Boing", "Bubblor", "Cellor", "Dåliga nyheter", "Eddy (engelska (USA))",
+    "Fred", "Good News", "Grandma (engelska (USA))", "Junior", "Kathy", "Narr", "Orgel", "Ralph",
+    "Reed (engelska (USA))", "Rocko (engelska (USA))", "Samantha", "Superstjärna", "Trinoids", "Viskning", "Wobble", "Zarvox",
+  ].map((name) => v(name, "en-US"));
+  macChrome.push(v("Daniel", "en-GB"), v("Google US English", "en-US", false), v("Alva", "sv-SE"));
+  assert.equal(pickEnglishVoice(macChrome).name, "Samantha");
+  assert.equal(pickSwedishVoice(macChrome).name, "Alva");
+  const onlyNoveltyAndGoogle = [v("Albert", "en-US"), v("Zarvox", "en-US"), v("Google US English", "en-US", false)];
+  assert.equal(pickEnglishVoice(onlyNoveltyAndGoogle).name, "Google US English");
+  assert.equal(pickEnglishVoice([v("Albert", "en-US"), v("Bahh", "en-US"), v("Kate", "en-GB")]).name, "Kate");
+  assert.equal(pickEnglishVoice([v("Alva", "sv-SE")]), null);
 });
 
 test("generatorn delar långa block på meningsgräns under 4 500 byte", () => {

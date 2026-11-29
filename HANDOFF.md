@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 763 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
+- **Test:** `npm test` = 764 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -1106,8 +1106,12 @@ växel.
   styckemarkörerna står på samma ställen. "Visa i kompendiet" landar
   därför rätt i båda språken.
 - **Uppläsningen** läser engelsk text med en engelsk röst (`lang` i
-  useReadAloud): amerikansk engelska, Edges neurala röster Ava, Andrew,
-  Emma och Brian först. Ett kapitel som ännu är på svenska läses på svenska.
+  useReadAloud): amerikansk engelska. Valet står i `lib/ttsVoices.js`:
+  Edges neurala röster Ava, Andrew, Emma och Brian först, sedan andra
+  neurala, förbättrade röster, beprövade lokala (Samantha, Alex, Daniel …)
+  och Googles nätverksröst sist. macOS skämtröster (Albert, Bubblor …),
+  som Chrome på Mac listar som engelska, väljs aldrig. Ett kapitel som ännu
+  är på svenska läses på svenska.
 - **Översättningen** gjordes kapitel för kapitel av underagenter med
   originalformuleringarna ur bilderna och boken, och lästes sedan av Claude
   mot den svenska texten stycke för stycke (inte av Kasper). Språknivån:

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { load, save, KEYS } from "./storage.js";
 import { blockText, collectBlocks, normalizeText, textHash } from "./ttsBlocks.js";
+import { pickEnglishVoice, pickSwedishVoice } from "./ttsVoices.js";
 
 // Uppläsning stycke för stycke: dels för att markera det som läses, dels
 // för att Chrome tystnar mitt i långa utterances. Vilka element som läses
@@ -98,42 +99,9 @@ export function useReadAloud(containerRef, { audio: useFiles = false, lang = "sv
     return () => window.speechSynthesis.removeEventListener("voiceschanged", update);
   }, []);
 
-  // Den naturligaste svenska rösten — Edge kallar sina neurala röster
-  // "Natural"/"Online", macOS/iOS kallar nedladdade bättre röster
-  // "Förbättrad"/"Enhanced"/"Premium" — annars en lokal, annars första
-  // bästa svenska.
-  const voice = useMemo(() => {
-    const sv = voiceLists.swedish;
-    return (
-      sv.find((v) => /natural|neural|online/i.test(v.name)) ||
-      sv.find((v) => /premium/i.test(v.name)) ||
-      sv.find((v) => /förbättrad|enhanced/i.test(v.name)) ||
-      sv.find((v) => v.localService) ||
-      sv[0] ||
-      null
-    );
-  }, [voiceLists]);
-  // Den naturligaste engelska rösten: Edges neurala amerikanska röster
-  // först (Ava, Andrew, Emma, Brian, utan "Multilingual", som kan byta
-  // uttal mitt i en mening), sedan andra neurala amerikanska och brittiska,
-  // sedan förbättrade, sedan en lokal amerikansk, sist första bästa.
-  const englishVoice = useMemo(() => {
-    const en = voiceLists.english;
-    const us = en.filter((v) => /^en[-_]us/i.test(v.lang));
-    const gb = en.filter((v) => /^en[-_]gb/i.test(v.lang));
-    const natural = (v) => /natural|neural|online/i.test(v.name) && !/multilingual/i.test(v.name);
-    return (
-      us.find((v) => natural(v) && /\b(Ava|Andrew|Emma|Brian)\b/.test(v.name)) ||
-      us.find(natural) ||
-      gb.find(natural) ||
-      en.find(natural) ||
-      en.find((v) => /premium|enhanced|förbättrad/i.test(v.name)) ||
-      us.find((v) => v.localService) ||
-      us[0] ||
-      en[0] ||
-      null
-    );
-  }, [voiceLists]);
+  // Rösterna väljs i ttsVoices.js: den naturligaste svenska och engelska.
+  const voice = useMemo(() => pickSwedishVoice(voiceLists.swedish), [voiceLists]);
+  const englishVoice = useMemo(() => pickEnglishVoice(voiceLists.english), [voiceLists]);
   const englishVoiceRef = useRef(null);
   useEffect(() => {
     voiceRef.current = voice;
