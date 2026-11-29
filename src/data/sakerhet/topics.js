@@ -81,6 +81,35 @@ const lectureTopics = [
       "Persistence är att behålla åtkomsten; privilege escalation är att få mer.",
     ],
   },
+  {
+    // Föreläsning 4 (25 nov 2026). Låg vikt: osäkert om den ingår i tentan.
+    id: "etik",
+    name: "Digital etik",
+    chapter: "fo4",
+    examWeight: "låg",
+    summary: "Digital etik handlar om teknikens moraliska följder för samhället och för mänskliga rättigheter som privatliv. Frågan har flyttat från om något går att bygga till vilka följder det får. Sex fall visar vad som står på spel, fyra principer ska göra utvecklingen ansvarsfull, tre ramverk styr AI globalt, och AREA är ett praktiskt arbetssätt.",
+    keyPoints: [
+      "Digital etik: relationen mellan teknik och etik, och teknikens påverkan på mänskliga rättigheter som privatliv (social rättvisa).",
+      "Historiken: 1940–1960-tal cybernetics (Wiener), 1970–1980-tal ACM Code of Ethics, 1990-tal cyber ethics, 2000-tal surveillance capitalism och samtycke, 2010-tal–nu AI-etik.",
+      "Shift in ethical inquiry: från om något går att bygga till vilka moraliska och samhälleliga följder det får.",
+      "Fallen: Cambridge Analytica (samtycke, demokrati), Amanda Todd (nätmobbning, anonymitet), COMPAS (bias, explainability), deepfakes (sanning, manipulation), ChatGPT (felinformation), självkörande bilar (vem som bär ansvaret).",
+      "Transparency (explainable AI): att de som berörs kan förstå hur algoritmer fattar beslut.",
+      "Fairness & non-discrimination: algoritmer som inte för bias vidare; kräver granskning av träningsdata.",
+      "Privacy by design: dataskydd från början och i varje steg.",
+      "Accountability & auditability: ansvar för AI-systemen, granskning av besluten och möjlighet till upprättelse.",
+      "EU AI Act: riskbaserad reglering med risknivåer och strängare krav för högrisksystem.",
+      "OECD AI Principles: för regeringar och organisationer; inkluderande tillväxt, hållbar utveckling, välbefinnande och internationell samordning.",
+      "IEEE Ethically Aligned Design: riktlinjer för teknikerna; mänskligt välbefinnande och samhällets värderingar.",
+      "AREA: Anticipate (följderna), Reflect (värderingar och antaganden), Engage (intressenterna), Act (åtgärderna).",
+    ],
+    pitfalls: [
+      "EU AI Act är EU:s reglering med risknivåer; OECD:s principer vänder sig till regeringar och organisationer (internationell samordning); IEEE vänder sig till teknikerna själva.",
+      "AREA-stegen: Reflect gäller värderingar och antaganden, Engage gäller intressenterna och olika röster. Anticipate är följderna, Act åtgärderna.",
+      "Cambridge Analytica gäller samtycke och demokrati, COMPAS bias och explainability, deepfakes sanning och manipulation, Amanda Todd nätmobbning och anonymitet.",
+      "Privacy by design bygger in dataskyddet från början; accountability & auditability gäller vem som ansvarar och att besluten går att granska och överklaga i efterhand.",
+      "Huvudtanken är inte att tekniken ska stoppas, utan att följderna ska bedömas och inte bara om den går att bygga.",
+    ],
+  },
 ];
 
 export const topics = [...lectureTopics, ...BOOK_CHAPTERS.map((b) => b.topic)];

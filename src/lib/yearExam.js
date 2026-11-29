@@ -12,6 +12,10 @@
 // ändras alltså inte en tenta man redan har påbörjat. Poängen följer däremot
 // manifestet: withYearPoints sätter om dem när en sparad tenta laddas.
 //
+// En sektion kan ha `maxPerChapter: { [kapitelId]: n }`, ett tak för hur
+// många frågor ett kapitel får ge (Säkerhet: högst en ur föreläsning 4,
+// som det är osäkert om den ingår i tentan).
+//
 // Bokdelen vägs mot lärarens fokusämnen: en sektion med `focus: n` drar n
 // frågor ur fokuskapitlen, de kapitel som har ett `focus`-fält (högst en per
 // kapitel i första varvet), och resten ur övriga bokkapitel.
@@ -48,7 +52,8 @@ export function yearExamPools(course) {
 
 // Sprider dragningen över kapitlen: ett per kapitel i blandad ordning, varv
 // för varv, tills `count` är nådd. Varianter: högst en per gammal fråga.
-function spread(items, count, seed, groupOf) {
+// `capOf(grupp)` är gruppens tak (standard: inget).
+function spread(items, count, seed, groupOf, capOf = () => Infinity) {
   const groups = new Map();
   for (const item of seededShuffle(items, `${seed}:pool`)) {
     const key = groupOf(item);
@@ -60,6 +65,7 @@ function spread(items, count, seed, groupOf) {
   for (let round = 0; picked.length < count; round++) {
     let added = false;
     for (const key of order) {
+      if (round >= capOf(key)) continue;
       const item = groups.get(key)[round];
       if (item && picked.length < count) {
         picked.push(item);
@@ -82,6 +88,7 @@ export function drawYearExam(course, seed, number, created = new Date().toISOStr
   const sections = config.sections.map((section) => {
     const pool = pools[section.pool] || [];
     const groupOf = section.pool === "variant" ? (q) => q.variantOf : chapterOf;
+    const capOf = (key) => section.maxPerChapter?.[key] ?? Infinity;
     const key = `${seed}:${section.pool}`;
     // Varianterna sprids över de gamla frågorna (en per gammal fråga i första
     // varvet); de andra poolerna över kapitlen.
@@ -89,13 +96,13 @@ export function drawYearExam(course, seed, number, created = new Date().toISOStr
     if (section.focus && focus.size) {
       const inFocus = pool.filter((q) => focus.has(chapterOf(q)));
       const rest = pool.filter((q) => !focus.has(chapterOf(q)));
-      const fromFocus = spread(inFocus, section.focus, `${key}:fokus`, groupOf).slice(0, section.focus);
-      const fromRest = spread(rest, section.count - fromFocus.length, `${key}:ovrigt`, groupOf);
+      const fromFocus = spread(inFocus, section.focus, `${key}:fokus`, groupOf, capOf).slice(0, section.focus);
+      const fromRest = spread(rest, section.count - fromFocus.length, `${key}:ovrigt`, groupOf, capOf);
       // Räcker inte övriga kapitel fylls det på ur fokuskapitlen.
-      const extra = spread(inFocus.filter((q) => !fromFocus.includes(q)), section.count, `${key}:extra`, groupOf);
+      const extra = spread(inFocus.filter((q) => !fromFocus.includes(q)), section.count, `${key}:extra`, groupOf, capOf);
       picked = seededShuffle([...fromFocus, ...fromRest, ...extra].slice(0, section.count), `${key}:ordning`);
     } else {
-      picked = spread(pool, section.count, key, groupOf).slice(0, section.count);
+      picked = spread(pool, section.count, key, groupOf, capOf).slice(0, section.count);
     }
     return {
       title: section.title,

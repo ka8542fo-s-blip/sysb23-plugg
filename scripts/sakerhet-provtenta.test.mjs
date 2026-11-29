@@ -191,3 +191,20 @@ test("en provtenta dragen med de gamla poängen får manifestets poäng, svaren 
   const past = { id: "x", sections: old.sections };
   assert.equal(withYearPoints(course.yearExam, past), past);
 });
+
+// Föreläsning 4 (digital etik, 25 nov 2026): osäkert om den ingår i tentan,
+// så en provtenta drar högst en fråga därifrån, och föreläsningsdelen har
+// ändå fem frågor.
+test("provtentan drar högst en fråga ur föreläsning 4", () => {
+  const real = getCourse("sakerhet");
+  const chapterOf = Object.fromEntries(real.topics.map((t) => [t.id, t.chapter]));
+  const byId = Object.fromEntries(real.questions.map((q) => [q.id, q]));
+  assert.ok(real.questions.some((q) => chapterOf[q.topic] === "fo4"), "Fö4 har frågor");
+  for (let i = 0; i < 200; i++) {
+    const exam = drawYearExam(real, `fo4-${i}`, 1);
+    const lectures = exam.sections.find((s) => s.pool === "forelasning").parts;
+    assert.equal(lectures.length, 5, `fo4-${i}`);
+    const fromFo4 = lectures.filter((p) => chapterOf[byId[p.question].topic] === "fo4");
+    assert.ok(fromFo4.length <= 1, `fo4-${i}: ${fromFo4.length} frågor ur föreläsning 4`);
+  }
+});

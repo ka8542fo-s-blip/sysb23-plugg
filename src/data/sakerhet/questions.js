@@ -28,6 +28,10 @@ import { BOOK_CHAPTERS } from "./bok/index.js";
 export const LENGTH_FLAGGED = [
   { id: "sak-fo1-01", reason: VERBATIM },
   { id: "sak-fo2-08", reason: SCALE },
+  { id: "sak-fo4-02", reason: "Alternativen är föreläsningens epoker och kan inte längdbalanseras." },
+  { id: "sak-fo4-07", reason: "Alternativen är principernas namn och kan inte längdbalanseras." },
+  { id: "sak-fo4-11", reason: "Alternativen är AREA-stegens namn och kan inte längdbalanseras." },
+  { id: "sak-fo4-12", reason: "Alternativen är AREA-stegens namn och kan inte längdbalanseras." },
   ...BOOK_CHAPTERS.flatMap((b) => b.flagged || []),
 ];
 
@@ -376,6 +380,127 @@ const lectureQuestions = [
       { text: "An external auditor present on site", explain: "Föreläsningen kräver tillstånd, inte en revisor på plats." }
     ],
     correct: 2, source: "Gästföreläsningen (security testing)", reviewed: false },
+
+  // ── Föreläsning 4: digital etik (osäkert om den ingår i tentan) ────────
+  { id: "sak-fo4-01", topic: "etik", anchor: "fo4#acm", difficulty: 1,
+    question: "In the lecture's history of digital ethics, which development belongs to the 1970s–1980s?",
+    options: [
+      { text: "Privacy concerns about databases and the ACM Code of Ethics", explain: "Rätt: oron för integriteten i databaser ledde till ACM Code of Ethics, riktlinjer för etisk datoranvändning." },
+      { text: "Norbert Wiener's work on cybernetics and early computing ethics", explain: "Det är 1940–1960-talet, datoretikens början." },
+      { text: "The internet boom and the rise of cyber ethics in online behavior", explain: "Det är 1990-talet, då internetboomen gav cyber ethics." },
+      { text: "Social media, surveillance capitalism and questions of consent", explain: "Det är 2000-talet, med frågor om användardata, samtycke och företagens ansvar." }
+    ],
+    correct: 0, source: "Föreläsning 4 (Historical Milestones)", reviewed: false },
+
+  { id: "sak-fo4-02", topic: "etik", anchor: "fo4#ai-etik", difficulty: 2,
+    question: "Which era does the lecture describe as focused on algorithmic bias and data governance?",
+    options: [
+      { text: "The 1940s–1960s", explain: "Då växte datoretiken fram med Wieners cybernetik." },
+      { text: "The 1970s–1980s", explain: "Då kom oron för databaser och ACM Code of Ethics." },
+      { text: "The 2000s", explain: "Då stod sociala medier och övervakningskapitalism i centrum." },
+      { text: "The 2010s–present", explain: "Rätt: AI-etiken med algorithmic bias, data governance och den nya teknikens följder." }
+    ],
+    correct: 3, source: "Föreläsning 4 (Historical Milestones)", reviewed: false },
+
+  { id: "sak-fo4-03", topic: "etik", anchor: "fo4#shift", difficulty: 1,
+    question: "What does the lecture mean by the \"shift in ethical inquiry\"?",
+    options: [
+      { text: "From global AI rules back to each nation's own technology laws", explain: "Föreläsningen talar om vilken fråga man ställer, inte om vem som reglerar." },
+      { text: "From whether we can build it to its moral and social consequences", explain: "Rätt: det räcker inte att fråga om något går att genomföra; följderna måste bedömas." },
+      { text: "From protecting hardware to protecting personal data on the web", explain: "Det beskriver snarare säkerhetens utveckling, inte huvudtanken i etiken." },
+      { text: "From banning new technologies to regulating them after their release", explain: "Föreläsningen säger inget om förbud; poängen är att bedöma följderna." }
+    ],
+    correct: 1, source: "Föreläsning 4 (Shift in Ethical Inquiry)", reviewed: false },
+
+  { id: "sak-fo4-04", topic: "etik", anchor: "fo4#cambridge-analytica", difficulty: 1,
+    question: "Which case does the lecture use for personal data harvested from millions of Facebook users without consent?",
+    options: [
+      { text: "The COMPAS algorithm", explain: "COMPAS gäller bias i riskbedömningar och explainability." },
+      { text: "The Amanda Todd case", explain: "Amanda Todd gäller nätmobbning, anonymitet och plattformarnas ansvar." },
+      { text: "Cambridge Analytica", explain: "Rätt: data samlades in utan samtycke och användes för politisk manipulation (2018)." },
+      { text: "Deepfake technology", explain: "Deepfakes gäller fabricerade medier, sanning och manipulation." }
+    ],
+    correct: 2, source: "Föreläsning 4 (Cambridge Analytica)", reviewed: false },
+
+  { id: "sak-fo4-05", topic: "etik", anchor: "fo4#compas-explainability", difficulty: 2,
+    question: "Which core ethical issue does the lecture connect to the COMPAS algorithm?",
+    options: [
+      { text: "Data harvested from social media users without their consent", explain: "Det är Cambridge Analytica." },
+      { text: "Cyberbullying and anonymity on platforms that fail to protect", explain: "Det är Amanda Todd-fallet." },
+      { text: "Fabricated media that blurs the line between truth and fiction online", explain: "Det är deepfakes." },
+      { text: "Racially biased outcomes and the need for explainable decisions", explain: "Rätt: COMPAS har kritiserats för rasistiskt snedvridna resultat, och fallet visar behovet av explainability." }
+    ],
+    correct: 3, source: "Föreläsning 4 (COMPAS)", reviewed: false },
+
+  { id: "sak-fo4-06", topic: "etik", anchor: "fo4#ansvaret", difficulty: 1,
+    question: "Which question do autonomous vehicles raise in the lecture when one is involved in a crash?",
+    options: [
+      { text: "Who is liable: the manufacturer, the developer or the owner", explain: "Rätt: föreläsningen frågar om tillverkaren, mjukvaruutvecklaren eller ägaren ska hållas ansvarig." },
+      { text: "Whether the car's training data is biased against some groups", explain: "Det är fairness-frågan, som COMPAS illustrerar." },
+      { text: "Whether the passengers' data was collected with their consent", explain: "Samtycke är kärnfrågan i Cambridge Analytica." },
+      { text: "Whether the AI's output is accurate or merely a hallucination", explain: "Det är ChatGPT-fallet och risken för felinformation." }
+    ],
+    correct: 0, source: "Föreläsning 4 (Autonomous Vehicles)", reviewed: false },
+
+  { id: "sak-fo4-07", topic: "etik", anchor: "fo4#privacy-by-design", difficulty: 1,
+    question: "Which principle requires that data protection is built into technology from the outset and prioritized at every stage?",
+    options: [
+      { text: "Accountability & Auditability", explain: "Den gäller ansvaret för AI-systemen och granskningen av besluten i efterhand." },
+      { text: "Privacy by Design", explain: "Rätt: dataskyddet byggs in från början och privatlivet prioriteras i varje steg." },
+      { text: "Transparency (Explainable AI)", explain: "Den gäller att man kan förstå hur algoritmerna fattar beslut." },
+      { text: "Fairness & Non-Discrimination", explain: "Den gäller att algoritmer inte för bias vidare eller missgynnar grupper." }
+    ],
+    correct: 1, source: "Föreläsning 4 (Privacy by Design)", reviewed: false },
+
+  { id: "sak-fo4-08", topic: "etik", anchor: "fo4#accountability", difficulty: 2,
+    question: "According to the lecture, what does accountability and auditability make possible for users?",
+    options: [
+      { text: "Their data is protected from the very start of development", explain: "Det är Privacy by Design." },
+      { text: "Algorithms do not disadvantage specific groups of people", explain: "Det är fairness & non-discrimination." },
+      { text: "They can seek redress and understand the AI's decisions", explain: "Rätt: det finns mekanismer för att granska besluten, och användare kan få upprättelse." },
+      { text: "AI systems are sorted into risk levels with stricter rules", explain: "Det är EU AI Act:s riskbaserade upplägg." }
+    ],
+    correct: 2, source: "Föreläsning 4 (Accountability & Auditability)", reviewed: false },
+
+  { id: "sak-fo4-09", topic: "etik", anchor: "fo4#eu-ai-act", difficulty: 1,
+    question: "How does the lecture characterize the EU AI Act?",
+    options: [
+      { text: "A risk-based framework with stricter rules for high-risk AI", explain: "Rätt: AI-system delas in i risknivåer, med strängare krav för högrisksystem." },
+      { text: "Principles to help governments align their AI policy globally", explain: "Det är OECD AI Principles." },
+      { text: "Guidelines for technologists on ethically aligned AI design", explain: "Det är IEEE Ethically Aligned Design." },
+      { text: "A code of ethics for computing professionals from the 1970s", explain: "Det påminner om ACM Code of Ethics från 1970–1980-talet." }
+    ],
+    correct: 0, source: "Föreläsning 4 (EU AI Act)", reviewed: false },
+
+  { id: "sak-fo4-10", topic: "etik", anchor: "fo4#ieee", difficulty: 2,
+    question: "Which framework does the lecture describe as guiding technologists to align their innovations with societal values and ethical norms?",
+    options: [
+      { text: "The OECD AI Principles", explain: "OECD vänder sig till regeringar och organisationer och handlar om internationell samordning." },
+      { text: "The European Union's AI Act", explain: "EU AI Act är EU:s riskbaserade reglering, inte riktlinjer för teknikerna." },
+      { text: "The AREA innovation framework", explain: "AREA är ett ramverk för ansvarsfull innovation i fyra steg, inte en professionell standard." },
+      { text: "IEEE Ethically Aligned Design", explain: "Rätt: riktlinjer för teknikerna själva, med mänskligt välbefinnande och samhällets värderingar." }
+    ],
+    correct: 3, source: "Föreläsning 4 (IEEE Ethically Aligned Design)", reviewed: false },
+
+  { id: "sak-fo4-11", topic: "etik", anchor: "fo4#engage", difficulty: 1,
+    question: "In the AREA framework, which step asks who the stakeholders are and how to include diverse voices?",
+    options: [
+      { text: "Anticipate", explain: "Anticipate frågar vilka följder tekniken kan få, positiva och negativa." },
+      { text: "Reflect", explain: "Reflect frågar vilka värderingar och antaganden som ligger bakom tekniken." },
+      { text: "Engage", explain: "Rätt: Engage frågar vilka intressenterna är och hur man får med olika röster." },
+      { text: "Act", explain: "Act frågar vilka åtgärder som ger etiska och ansvarsfulla resultat." }
+    ],
+    correct: 2, source: "Föreläsning 4 (AREA)", reviewed: false },
+
+  { id: "sak-fo4-12", topic: "etik", anchor: "fo4#reflect", difficulty: 2,
+    question: "Which AREA step asks what values and assumptions underpin a technology?",
+    options: [
+      { text: "Anticipate", explain: "Anticipate gäller följderna, positiva och negativa." },
+      { text: "Reflect", explain: "Rätt: Reflect gäller värderingarna och antagandena bakom tekniken." },
+      { text: "Engage", explain: "Engage gäller intressenterna och olika röster." },
+      { text: "Act", explain: "Act gäller åtgärderna som ger etiska resultat." }
+    ],
+    correct: 1, source: "Föreläsning 4 (AREA)", reviewed: false },
 ];
 
 export const questions = [...lectureQuestions, ...BOOK_CHAPTERS.flatMap((b) => b.questions)];

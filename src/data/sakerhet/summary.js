@@ -74,7 +74,7 @@ Privacy löper genom alla steg: att skydda människors integritet är ofta ett a
 
 - **Läs:** föreläsningarna först, sedan bokens kapitel i bokens ordning. Sajten tar upp lärarens fokuskapitel och de kapitel som förra årets tentafrågor byggde på. Termerna står på engelska, eftersom tentan och boken använder dem.
 - **Öva:** under Alla frågor finns frågor per kapitel, och under Tentafrågor förra årets tentafrågor. De gamla tentafrågorna finns också som varianter med nya formuleringar, i kapitlet där begreppet förklaras. Det är så tentans "små variationer" kan se ut.
-- **Essä:** lärarens exempel och sex egna scenarioessäer i samma stil, med checklistor efter lärarens krav.
+- **Essä:** lärarens exempel och sju egna scenarioessäer i samma stil, med checklistor efter lärarens krav.
 - **Tenta:** provtentor i årets format med lärarens poäng, där 7 av de 8 bokfrågorna kommer ur fokuskapitlen, och förra årets tre tentor att skriva i sin helhet.
 `,
 };

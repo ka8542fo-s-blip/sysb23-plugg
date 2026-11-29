@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 801 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
+- **Test:** `npm test` = 805 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -1683,6 +1683,24 @@ push, changelog-id efter det högsta på origin.
   `essayWordLimit: 700` och en egen `essayClosing` (annars visar Essä
   Strategis slutrad om 300 ord och fyra steg); `essa-teman.test.mjs`
   vaktar båda.
+- **Föreläsning 4, digital etik (30 nov, Kajtazis bilder 25 nov 2026):**
+  kapitlet `fo4` (efter gästföreläsningen, datumordning) med historiken,
+  huvudtanken (shift in ethical inquiry), sex fall, fyra principer, EU AI
+  Act / OECD / IEEE och AREA, ur `kursmaterial-sakerhet/fo4-kajtazi-
+  digital-ethics.pdf` (35 sidor, inget utöver bilderna). Ämnet `etik`
+  (examWeight låg), 12 frågor `sak-fo4-01–12` (fyra flaggade i
+  LENGTH_FLAGGED: epoker, principernas och AREA-stegens namn), 12 nya
+  ordlistetermer (Surveillance capitalism fanns redan under fo1 och fick en
+  mening om föreläsning 4), essän `sak-e13` (AI som övervakar anställdas
+  e-post, säkerhet och etik, AREA som struktur) och engelska i
+  `en/fo4.js`. **Osäkert om den ingår i salstentan:** kursplanen har en
+  egen delkurs, Ansvarsfull verksamhetsutveckling (1 hp, seminarium), som
+  startade samma dag, och läraren nämnde inte etik bland fokusämnena;
+  Canvas lägger den ändå som "Fourth Lecture". Kapitlet visar det i en ruta
+  överst, och provtentan drar högst en fråga ur fo4
+  (`maxPerChapter: { fo4: 1 }` i manifestets yearExam, `spread` i
+  lib/yearExam.js). COMPAS kallas både riskbedömning i rättsväsendet och
+  predictive policing på bilderna; ingen fråga hänger på skillnaden.
 - **Visa i kompendiet (29 nov):** alla 179 frågor har `anchor` (se "Visa
   i kompendiet" under Vyer och särdrag). Kopplingarna föreslogs av fyra
   underagenter, en kapitelgrupp var, och kontrollerades av Claude fråga för

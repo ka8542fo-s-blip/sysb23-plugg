@@ -74,7 +74,7 @@ Privacy runs through all the steps: protecting people's privacy is often one of 
 
 - **Read:** the lectures first, then the book's chapters in the book's order. The site covers the teacher's focus chapters and the chapters that last year's exam questions were based on. The terms are the ones the exam and the book use.
 - **Practice:** under All questions there are questions for each chapter, and under Exam questions there are last year's exam questions. The old exam questions also appear as variants with new wording, in the chapter where the concept is explained. This is what the "small variations" on the exam can look like.
-- **Essay:** the teacher's example and six scenario essays written for the site in the same style, with checklists based on the teacher's requirements.
+- **Essay:** the teacher's example and seven scenario essays written for the site in the same style, with checklists based on the teacher's requirements.
 - **Exam:** practice exams in this year's format with the teacher's points, where 7 of the 8 book questions come from the focus chapters, and last year's three exams to take in full.
 `,
 };

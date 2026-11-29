@@ -36,12 +36,14 @@ export const CHAPTER_TOPICS = {
   fo1: { topics: ["digitalt"], primaryTopics: ["digitalt"] },
   fo2: { topics: ["risk-privacy"], primaryTopics: ["risk-privacy"] },
   alm: { topics: ["offensiv"], primaryTopics: ["offensiv"] },
+  fo4: { topics: ["etik"], primaryTopics: ["etik"] },
   // Bokkapitlen: ett ämne var (bok/<id>.js).
   ...Object.fromEntries(BOOK_CHAPTERS.map((b) => [b.chapter.id, { topics: [b.topic.id], primaryTopics: [b.topic.id] }])),
 };
 
-// Läsordningen: föreläsningarna, sedan bokens kapitel i bokens ordning.
-export const ORDER = ["fo1", "fo2", "alm", ...BOOK_CHAPTERS.map((b) => b.chapter.id)];
+// Läsordningen: föreläsningarna i datumordning (Fö4 efter gästföreläsningen),
+// sedan bokens kapitel i bokens ordning.
+export const ORDER = ["fo1", "fo2", "alm", "fo4", ...BOOK_CHAPTERS.map((b) => b.chapter.id)];
 
 export const intro =
   "Kompendiet har två delar, efter tentans upplägg: först föreläsningarna, sedan bokens kapitel (Stallings & Brown, Computer Security). Föreläsningskapitlen följer bilderna, bokkapitlen tar det som går att fråga om i flervalsform: definitioner, indelningar och skillnader. Räkna med ungefär {lästid} för hela texten. Termerna står på engelska, eftersom tentan och boken använder dem.";
@@ -481,6 +483,122 @@ En molngranskning prövar tre saker:
 - **konfiguration och detektering:** är tjänster exponerade, och skulle misstänkt aktivitet märkas
 `,
   },
+  // Föreläsning 4 (25 nov 2026). Osäkert om den ingår i salstentan: den kan
+  // höra till seminariet i delkursen Ansvarsfull verksamhetsutveckling (se
+  // HANDOFF). Provtentan drar högst en fråga härifrån (manifestets yearExam).
+  fo4: {
+    id: "fo4",
+    kind: "forelasning",
+    label: "Föreläsning 4",
+    examArea: FO,
+    title: "Digital etik: ansvar, ansvarsskyldighet och AI-styrning",
+    readingMinutes: 9,
+    lead: "Hur etiken kring datorer har vuxit från cybernetik till AI-styrning, vad sex uppmärksammade fall visar, och vilka principer och ramverk som ska göra tekniken ansvarsfull.",
+    sources: ["Föreläsning 4 (Kajtazi 25 nov 2026), Digital Ethics: From Early Computing to AI Governance"],
+    body: `
+> **Osäkert om föreläsning 4 ingår i tentan.** Den kan höra till seminariet i Ansvarsfull verksamhetsutveckling. Prioritera föreläsning 1 och 2, gästföreläsningen och fokuskapitlen. {#osakert}
+
+## Kärnan
+
+- **Digital etik** handlar om relationen mellan teknik och etik: vilka moraliska följder tekniken får för samhället och för mänskliga rättigheter som privatliv.
+- **Frågan har flyttat:** från om något går att bygga till vilka moraliska och samhälleliga följder det får.
+- **Sex fall** visar vad som står på spel: Cambridge Analytica, Amanda Todd, COMPAS, deepfakes, ChatGPT:s hallucinationer och självkörande bilar.
+- **Fyra principer** ska göra teknikutvecklingen ansvarsfull: transparency, fairness, privacy by design och accountability.
+- **Tre styrningsramverk** skiljer sig åt: EU AI Act, OECD AI Principles och IEEE Ethically Aligned Design.
+- **AREA** (Anticipate, Reflect, Engage, Act) är ett praktiskt ramverk för ansvarsfull innovation.
+
+## Vad digital etik är
+
+Digital etik utforskar relationen mellan teknisk utveckling och etiska överväganden, med tonvikt på vilka moraliska följder tekniken får för samhället. Den är ett kritiskt ramverk för att bedöma hur ny teknik påverkar mänskliga rättigheter, som privatliv. Därför är den viktig för social rättvisa (social justice). {#definition}
+
+Föreläsningen hölls av Miranda Kajtazi den 25 november 2026, med hänvisning till gästföreläsaren Erdelina Kurti vid Linnéuniversitetet.
+
+## Historiken
+
+Föreläsningen går igenom digital etik epok för epok:
+
+| Epok | Vad som hände |
+|---|---|
+| 1940–1960-tal {#wiener} | Den tidiga datoretiken växer fram, med Norbert Wieners arbete om **cybernetics** och teknikens sociala följder. |
+| 1970–1980-tal {#acm} | Oron för integriteten i databaser leder till **ACM Code of Ethics**, med riktlinjer för etisk datoranvändning. |
+| 1990-tal {#cyberetik} | Internetboomen ger **cyber ethics**: diskussioner om beteende på nätet, digitala rättigheter och ansvaret hos internetanvändare och leverantörer. |
+| 2000-tal {#sociala-medier} | Sociala medier och **surveillance capitalism** väcker frågor om användardata, samtycke (consent) och företagens ansvar. |
+| 2010-tal–nu {#ai-etik} | **AI-etik**: algorithmic bias, data governance och den nya teknikens följder för samhället. |
+
+## Huvudtanken: frågan har flyttat
+
+Bilden heter "Key Concept: Shift in Ethical Inquiry". När tekniken utvecklas räcker det inte längre att fråga om något går att genomföra (feasibility). Vi måste kritiskt bedöma vilka moraliska följder och samhälleliga konsekvenser det vi skapar får. {#shift}
+
+## Sex fall
+
+| Fall | År | Kärnfrågan |
+|---|---|---|
+| **Cambridge Analytica** {#cambridge-analytica} | 2018 | personuppgifter från miljontals Facebookanvändare samlades in utan samtycke; dataskydd, demokratiska processer och accountability för hur data används |
+| **Amanda Todd** {#amanda-todd} | 2012 | nätmobbning och anonymitet på internet; plattformarnas ansvar att skydda användarna |
+| **COMPAS** {#compas} | – | rasistiskt snedvridna bedömningar från en algoritm; rättvisa, transparens och explainability |
+| **Deepfakes** {#deepfakes} | – | realistiska men fabricerade medier; felinformation, äkthet, manipulation och samtycke |
+| **ChatGPT:s hallucinationer** {#hallucinationer} | – | felaktigt eller vilseledande innehåll; felinformation, förvirring och misstro |
+| **Självkörande bilar** {#sjalvkorande} | – | vem som bär ansvaret vid en olycka: tillverkaren, mjukvaruutvecklaren eller ägaren |
+
+**Cambridge Analytica** är föreläsningens exempel på hur personuppgifter kan missbrukas för politisk manipulation. Fallet väcker frågor om teknikföretagens ansvar och om regelverk som skyddar individers privatliv.
+
+**Amanda Todd** visar de allvarliga följderna av nätmobbning och svårigheterna med anonymitet på internet. Hon mobbades och trakasserades på nätet, och hennes historia riktade uppmärksamheten mot de etiska följderna av beteenden på nätet och mot plattformarnas ansvar att skydda användarna. Bildens rubrik nämner också vigilante justice, att människor själva tar sig rätten att straffa.
+
+**COMPAS** är en algoritm för riskbedömning i rättsväsendet (risk assessment in the criminal justice system). En av bilderna kallar det predictive policing. Algoritmen har kritiserats för rasistiskt snedvridna resultat. Fallet visar varför AI-system behöver explainability: de som berörs kräver insyn i hur besluten fattas, och AI får inte föra diskriminering vidare. {#compas-explainability}
+
+**Deepfakes** gör det möjligt att skapa realistiska men fabricerade medier. Det väcker debatt om sanning och manipulation, och föreläsningen efterlyser regelverk som skyddar individers rättigheter utan att kväva kreativiteten.
+
+**ChatGPT:s hallucinationer:** AI:ns tendens att skapa felaktigt eller vilseledande innehåll kan leda till förvirring och misstro hos allmänheten. Det kräver vaksamhet när AI införs och när man kommunicerar om den.
+
+**Självkörande bilar:** när en självkörande bil är inblandad i en krasch uppstår frågan om ansvar (accountability). Ska tillverkaren, mjukvaruutvecklaren eller ägaren hållas ansvarig? Föreläsningen pekar på behovet av tydliga regelverk. {#ansvaret}
+
+I gruppdiskussionen "Debating Algorithmic Liability" diskuterade studenterna om lagar bör hålla teknikföretag ansvariga när algoritmiska beslut orsakar skada, med etiska principer och verkliga fall som grund.
+
+## Fyra principer för ansvarsfull teknikutveckling
+
+Ramverk för etisk teknikutveckling ger ett strukturerat sätt att se till att innovationer stämmer med samhällets värderingar och etiska principer. De vägleder utvecklare och organisationer genom hela teknikens livscykel, från idé till driftsättning och vidare. Föreläsningen tar upp fyra principer:
+
+| Princip | Vad den betyder |
+|---|---|
+| **Transparency (Explainable AI)** {#transparency} | de som berörs kan förstå hur algoritmer fattar beslut; explainable AI gör AI:s processer begripliga för användarna och bygger förtroende |
+| **Fairness & Non-Discrimination** {#fairness} | algoritmer får inte föra bias vidare eller missgynna vissa grupper; det kräver noggrann granskning av träningsdata och av besluten |
+| **Privacy by Design** {#privacy-by-design} | dataskyddet byggs in i tekniken från början, och privatlivet prioriteras i varje steg |
+| **Accountability & Auditability** {#accountability} | organisationer ansvarar för sina AI-system, och det finns mekanismer för att granska algoritmiska beslut, så att användare kan få upprättelse (redress) och förstå besluten |
+
+Bilden om Privacy by Design visar sju kugghjul runt mitten: proactive not reactive, privacy as the default setting, privacy embedded into design, full functionality, end-to-end security, visibility and transparency och respect for user privacy.
+
+## Global styrning av AI
+
+| Ramverk | Vem eller vad | Kännetecken |
+|---|---|---|
+| **EU AI Act** {#eu-ai-act} | EU:s reglering av AI | riskbaserad: AI-system delas in i risknivåer, med strängare krav för högrisksystem; ska göra AI säker och transparent, respektera grundläggande rättigheter och stärka accountability och konsumentskydd |
+| **OECD AI Principles** {#oecd} | ett ramverk för regeringar och organisationer | ansvarsfull användning av AI med inkluderande tillväxt, hållbar utveckling och välbefinnande; uppmuntrar innovation och vägleder internationellt samarbete och samordnad politik (policy alignment) |
+| **IEEE Ethically Aligned Design** {#ieee} | riktlinjer för teknikerna själva | etiska hänsyn först; främjar mänskligt välbefinnande och accountability och vägleder tekniker att förena sina innovationer med samhällets värderingar och etiska normer |
+
+Här finns förväxlingarna: EU AI Act är EU:s reglering med risknivåer, OECD:s principer vänder sig till regeringar och organisationer och handlar om internationell samordning, och IEEE vänder sig till teknikerna och deras professionella ansvar. {#skillnaden}
+
+## AREA: ansvarsfull innovation
+
+AREA-ramverket är ett praktiskt sätt att arbeta med ansvarsfull innovation. Det betonar att förutse följderna, reflektera över de underliggande värderingarna, engagera intressenterna och handla för etiska resultat. I lärarens workshop hör en fråga till varje steg:
+
+| Steg | Frågan |
+|---|---|
+| **Anticipate** {#anticipate} | Vilka följder kan tekniken få, positiva och negativa? |
+| **Reflect** {#reflect} | Vilka värderingar och antaganden ligger bakom tekniken? |
+| **Engage** {#engage} | Vilka är intressenterna, och hur får vi med olika röster? |
+| **Act** {#act} | Vilka åtgärder ger etiska och ansvarsfulla resultat? |
+
+Workshopuppgiften: analysera en ny teknik med AREA och föreslå styrning (governance recommendations) för ansvarsfull innovation. {#workshop}
+
+**AREA i essäerna:** ramverket är ett bra skelett för ett reflekterande scenariosvar. Anticipate ger riskerna och följderna, Reflect varför de uppstår och vilka värderingar som står på spel, Engage vilka som berörs, och Act vad man gör åt det. Essän om AI som övervakar anställda bygger på det.
+
+## Tentarelevans
+
+Bilderna ger frågor av den här sorten: vilken epok som hör till vilken händelse, vad huvudtanken innebär, vilken kärnfråga som hör till vilket fall, vem som kan bära ansvaret för en självkörande bil, vad varje princip betyder, hur EU AI Act, OECD och IEEE skiljer sig åt, och vad varje AREA-steg frågar.
+
+Det är osäkert om föreläsningen ingår i salstentan. Kursplanen har en egen delkurs, Ansvarsfull verksamhetsutveckling (1 hp, seminarium), som startade samma dag, och läraren nämnde inte etik bland fokusämnena. Canvas lägger ändå föreläsningen som "Fourth Lecture" i samma modul som de andra. Provtentan i Tenta drar därför högst en fråga härifrån.
+`,
+  },
   ...Object.fromEntries(BOOK_CHAPTERS.map((b) => [b.chapter.id, b.chapter])),
 };
 
@@ -499,7 +617,7 @@ const lectureGlossary = [
   { term: "Networked society", definition: "Castells namn på den nya sociala strukturen under de senaste tre decennierna. De två andra förändringarna är informational capitalism och Internet som ny kultur.", chapter: "fo1" },
   { term: "Informational capitalism", definition: "Castells namn på den nya ekonomin under de senaste tre decennierna.", chapter: "fo1" },
   { term: "Information overload", definition: "Informationsöverflöd, en av de växande utmaningarna (Dean & Webb 2011).", chapter: "fo1" },
-  { term: "Surveillance capitalism", definition: "Övervakningskapitalism: övervakning av människor som affärsmodell (Zuboff). I föreläsning 2: \"a future without secrets is here to stay\".", chapter: "fo1" },
+  { term: "Surveillance capitalism", definition: "Övervakningskapitalism: övervakning av människor som affärsmodell (Zuboff). I föreläsning 2: \"a future without secrets is here to stay\". I föreläsning 4 en del av 2000-talets etikfrågor om användardata, samtycke och företagens ansvar.", chapter: "fo1" },
   { term: "Data breach", definition: "Dataintrång. Dyrast per intrång är sjukvården (Healthcare), i snitt 6,64 miljoner dollar enligt föreläsningen.", chapter: "fo1" },
 
   // Föreläsning 2
@@ -547,6 +665,20 @@ const lectureGlossary = [
   { term: "Active Directory", definition: "Microsofts katalogtjänst som hanterar användare, enheter, grupper och behörigheter i interna nät, med central autentisering och åtkomstkontroll.", chapter: "alm" },
   { term: "Assumed breach", definition: "Testmetod där man utgår från att angriparen redan är inne i det interna nätet.", chapter: "alm" },
   { term: "Cloud security is identity security", definition: "Leverantören skyddar plattformen och kunden sin konfiguration och sina data. Angriparen är ute efter användares, tjänstekontons och applikationers behörigheter.", chapter: "alm" },
+
+  // Föreläsning 4
+  { term: "Digital ethics", definition: "Relationen mellan teknik och etik: vilka moraliska följder tekniken får för samhället och för mänskliga rättigheter som privatliv. Viktig för social rättvisa.", chapter: "fo4" },
+  { term: "Cybernetics", definition: "Norbert Wieners forskningsfält, som under 1940–1960-talet lade grunden till datoretiken genom att lyfta teknikens sociala följder.", chapter: "fo4" },
+  { term: "ACM Code of Ethics", definition: "Riktlinjer för etisk datoranvändning som växte fram under 1970–1980-talet, när oron för integriteten i databaser ökade.", chapter: "fo4" },
+  { term: "Algorithmic bias", definition: "Snedvridna resultat från en algoritm, så att vissa grupper missgynnas. COMPAS är föreläsningens exempel; principen fairness & non-discrimination ska motverka det.", chapter: "fo4" },
+  { term: "Explainability", definition: "Att det går att förstå hur ett AI-system kommer fram till sina beslut. Kärnan i principen transparency (explainable AI) och ett krav som COMPAS-fallet visar behovet av.", chapter: "fo4" },
+  { term: "Deepfake", definition: "Realistiska men fabricerade medier skapade med AI. Väcker etiska frågor om felinformation, äkthet, manipulation och samtycke.", chapter: "fo4" },
+  { term: "Privacy by Design", definition: "Principen att dataskyddet byggs in i tekniken från början och att privatlivet prioriteras i varje steg av utvecklingen.", chapter: "fo4" },
+  { term: "Auditability", definition: "Att det finns mekanismer för att granska algoritmiska beslut i efterhand. Hör ihop med accountability: användare ska kunna få upprättelse och förstå besluten.", chapter: "fo4" },
+  { term: "EU AI Act", definition: "EU:s riskbaserade reglering av AI: systemen delas in i risknivåer, med strängare krav för högrisksystem.", chapter: "fo4" },
+  { term: "OECD AI Principles", definition: "Principer för regeringar och organisationer om ansvarsfull AI: inkluderande tillväxt, hållbar utveckling och välbefinnande, och vägledning för internationellt samarbete och samordnad politik.", chapter: "fo4" },
+  { term: "IEEE Ethically Aligned Design", definition: "Riktlinjer för teknikerna själva: etiska hänsyn först, mänskligt välbefinnande och accountability, och innovationer i linje med samhällets värderingar.", chapter: "fo4" },
+  { term: "AREA", definition: "Ramverk för ansvarsfull innovation i fyra steg: Anticipate (följderna), Reflect (värderingar och antaganden), Engage (intressenterna) och Act (åtgärderna).", chapter: "fo4" },
 ];
 
 // Föreläsningarnas termer först, sedan bokkapitlens.

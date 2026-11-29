@@ -5,10 +5,11 @@
 // omtentan i januari har samma upplägg och rättning.
 //
 // Essä 1 är lärarens eget exempel, ordagrant (`group: "Lärarens exempel"`).
-// De andra sex är egna övningsessäer i samma stil: fyra scenarier ur
+// De andra sju är egna övningsessäer i samma stil: fyra scenarier ur
 // lärarens förslag (molnmigrering, generativ AI, distansarbete,
-// företagsfusion) och två med lärarens fokusämnen riskbedömning (kap. 14)
-// och säkerhetspolicy (kap. 14, 15 och 17). Frågorna står på engelska, som
+// företagsfusion), två med lärarens fokusämnen riskbedömning (kap. 14)
+// och säkerhetspolicy (kap. 14, 15 och 17), och en som förenar säkerhet
+// och etik (föreläsning 4: AI som övervakar anställda). Frågorna står på engelska, som
 // lärarens exempel; checklistorna på svenska.
 //
 // Checklistorna följer lärarens krav, sex rubriker (CHECKLIST_HEADINGS):
@@ -273,9 +274,43 @@ export const essays = [
       ],
     ),
     outline: "Högst 700 ord. 1) Riskerna: delade konton, ogodkända verktyg, ingen incidentberedskap. 2) Varför: inga mål eller regler, och människorna som största risk. 3) Åtgärder: ledningens stöd, policyns tre delar, AUP och awareness. 4) Din bedömning: vad policyn ska börja med. 5) Begränsning: policy på papperet; motargument: för strikta regler." },
+  // Säkerhet och etik tillsammans, som i lärarens exempel (föreläsning 4).
+  { id: "sak-e13",
+    question: "How do you envision a company introducing AI that monitors employees' e-mail and behavior to detect insider threats, by focusing on the security and ethical perspectives and issues that might arise?",
+    context: "Egen övningsessä i samma stil som lärarens exempel. Bygger på föreläsning 4 om digital etik, Föreläsning 2 och bokens kapitel 17 och 19.",
+    checklist: checklist(
+      [
+        "Integritetsintrång: övervakningen samlar in personuppgifter om alla anställda, inte bara om dem som är misstänkta, och kan strida mot GDPR:s data minimization och purpose limitation.",
+        "AI:n kan ha algorithmic bias och peka ut fel personer, och falsklarm (false positives) kan skada förtroendet och oskyldigas karriärer.",
+        "Övervakningsdata blir själv en känslig tillgång: läcker den eller missbrukas den, till exempel av en administratör, blir skadan stor.",
+      ],
+      [
+        "Insiders har redan behörighet, så deras missbruk syns inte vid brandväggen. Det gör bred övervakning lockande.",
+        "AI-systemets beslut är svåra att förstå (svag explainability), och utan tydligt ansvar vet ingen vem som svarar för ett felaktigt beslut.",
+      ],
+      [
+        "Privacy by Design: dataskyddet byggs in från början, systemet samlar bara det som behövs, och få personer får se data.",
+        "Accountability och transparens: de anställda informeras, en människa prövar varje larm innan något händer, besluten loggas och granskas (auditability), och den som pekas ut kan få upprättelse.",
+        "Personalkontrollerna först: least privilege, separation of duties och awareness (bokens kapitel 17), med AI:n som ett komplement.",
+      ],
+      [
+        "Föreläsning 4: de fyra principerna (transparency, fairness, Privacy by Design, accountability och auditability), COMPAS som exempel på bias och EU AI Act:s risknivåer.",
+        "Personalsäkerhet i bokens kapitel 17: insiderhot, least privilege, separation of duties och acceptable use policy.",
+        "Juridik och etik i bokens kapitel 19: GDPR:s principer och privacy, och Intronas betydelser av privacy i Föreläsning 2.",
+      ],
+      [
+        "AREA som struktur: Anticipate (följderna för säkerheten och de anställda), Reflect (vilka värderingar som står mot varandra), Engage (anställda, fack och ledning), Act (vilka regler och skydd som krävs).",
+        "Du tar ställning till hur mycket övervakning som är proportionerligt och motiverar var gränsen går mellan säkerhet och privatliv.",
+      ],
+      [
+        "Motargument: insiderhot är verkliga och dyra, och ett AI-stöd kan upptäcka mönster som människor missar.",
+        "Begränsning: ingen övervakning tar bort insiderrisken, och för mycket kontroll kan skada förtroendet och få fler att kringgå reglerna.",
+      ],
+    ),
+    outline: "Högst 700 ord. 1) Riskerna: integritetsintrång, bias och falsklarm, känsliga övervakningsdata. 2) Varför: insiders har redan behörighet, svag explainability och oklart ansvar. 3) Åtgärder: Privacy by Design, accountability och transparens, personalkontroller. 4) Din bedömning med AREA: var gränsen går. 5) Motargument: verkliga insiderhot; begränsning: förtroendet." },
 ];
 
 export const ESSAY_INTRO = [
-  "Tentans essäfrågor är reflekterande scenariofrågor. Essä 1 är lärarens eget exempel, ordagrant. De andra sex är egna övningsessäer i samma stil, på engelska som lärarens.",
+  "Tentans essäfrågor är reflekterande scenariofrågor. Essä 1 är lärarens eget exempel, ordagrant. De andra sju är egna övningsessäer i samma stil, på engelska som lärarens.",
   "Varje essä ger upp till 15 poäng och får vara högst 700 ord. Poängen beror på hur djupt och väl argumenterat svaret är. Checklistan har 15 punkter: vilka säkerhetsrisker som uppstår, varför de uppstår, vad man gör åt dem, kursbegrepp ur bok och föreläsning, ett eget resonemang och ett motargument eller en begränsning. I provtentan ger varje ibockad punkt 1 poäng.",
 ];

@@ -80,10 +80,10 @@ test("essäerna: lärarens exempel först, sex egna scenarioessäer, lärarens k
     "Eget resonemang",
     "Motargument eller begränsning",
   ];
-  assert.equal(course.essays.length, 7);
+  assert.equal(course.essays.length, 8);
   assert.ok(course.views.includes("essa"));
   assert.equal(course.essayWordLimit, 700);
-  assert.equal(new Set(course.essays.map((e) => e.id)).size, 7, "unika id");
+  assert.equal(new Set(course.essays.map((e) => e.id)).size, 8, "unika id");
 
   const [teacher, ...own] = course.essays;
   assert.equal(

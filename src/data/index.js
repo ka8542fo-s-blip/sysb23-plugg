@@ -262,7 +262,7 @@ export const courses = [
     // Uppgifter: de två inlämningarna.
     views: ["las", "ova", "essa", "tenta", "uppgifter"],
     practiceBy: "chapter",
-    // Lärarens exempel och sex egna scenarioessäer i samma stil, med
+    // Lärarens exempel och sju egna scenarioessäer i samma stil, med
     // lärarens krav i checklistan; högst 700 ord (lärarens anslag 24 nov,
     // tillägget 25 nov om reflekterande scenariofrågor).
     essays: sakerhetEssays,
@@ -300,7 +300,8 @@ export const courses = [
         "Förra årets tentor hade ett annat format: 20 flervalsfrågor à 3–8 poäng med avdrag för fel svar, och inga essäer. Frågorna kan återkomma med små variationer.",
       sections: [
         { pool: "variant", count: 5, points: 3, penalty: 1, title: "Från tidigare tentor, med små variationer" },
-        { pool: "forelasning", count: 5, points: 3, penalty: 1, title: "Från föreläsningarna" },
+        // Högst en fråga ur föreläsning 4 (digital etik): osäkert om den ingår.
+        { pool: "forelasning", count: 5, points: 3, penalty: 1, title: "Från föreläsningarna", maxPerChapter: { fo4: 1 } },
         { pool: "bok", count: 8, focus: 7, points: 5, penalty: 1, title: "Från boken" },
       ],
       essays: 2,
