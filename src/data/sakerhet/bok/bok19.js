@@ -32,8 +32,8 @@ Tekniska, fysiska och mänskliga skydd räcker aldrig helt. Lagen är ett verkty
 
 | Datorns roll | Vad det innebär | Exempel |
 |---|---|---|
-| **Computers as targets** (måltavla) | brottet riktas mot själva systemet: för att komma åt information, använda systemet utan lov (**theft of service**), ändra data eller störa tillgängligheten | intrång för att läsa eller ändra data på en server |
-| **Computers as storage devices** (lagringsmedium) | datorn förvarar passivt något som hör till brottet | stulna lösenordslistor och kortnummer, piratkopierad mjukvara |
+| **Computers as targets** (måltavla) {#target} | brottet riktas mot själva systemet: för att komma åt information, använda systemet utan lov (**theft of service**), ändra data eller störa tillgängligheten | intrång för att läsa eller ändra data på en server |
+| **Computers as storage devices** (lagringsmedium) {#storage} | datorn förvarar passivt något som hör till brottet | stulna lösenordslistor och kortnummer, piratkopierad mjukvara |
 | **Computers as communications tools** (kommunikationsverktyg) | traditionella brott som begås via nätet | olaglig försäljning av droger och vapen, bedrägerier, spel om pengar |
 
 När datorn är måltavla angrips säkerhetsmålen från kapitlet om grundbegreppen. Kategorierna utesluter inte varandra; ett brott kan höra till flera. Den internationella **Convention on Cybercrime** listar brott som länderna är överens om, till exempel intrång (illegal access) och avlyssning (illegal interception).
@@ -46,7 +46,7 @@ Lagen avskräcker bara om brottslingarna faktiskt grips och döms, och med cyber
 |---|---|
 | **Brottsbekämpningen** (law enforcement) | saknar ofta tekniskt kunniga utredare och resurser som datorkraft och lagring. Gärningsmannen sitter ofta i ett annat land, och samarbetet över gränserna brister. |
 | **De kriminella** | blir fler och djärvare när få grips. De är svåra att profilera, och det finns inga register över cyberbrottslingar. |
-| **Offren** | har ofta satsat för lite på skydd och anmäler sällan: de litar inte på polisen och oroar sig för ryktet och för skadeståndsansvar (civil liability). |
+| **Offren** {#offren} | har ofta satsat för lite på skydd och anmäler sällan: de litar inte på polisen och oroar sig för ryktet och för skadeståndsansvar (civil liability). |
 
 När offren inte anmäler blir polisens arbete ännu svårare, och cirkeln sluts. Konventionen hjälper, eftersom den ger länderna gemensamma begrepp. Bokens råd: ledningen ska se brottsbekämpningen som en resurs bredvid de tekniska, fysiska och mänskliga skydden.
 
@@ -58,9 +58,9 @@ Intellectual property har tre huvudtyper. Skyddet gäller **infringement**, intr
 
 | | **Copyright** | **Patent** | **Trademark** |
 |---|---|---|---|
-| Skyddar | det fasta uttrycket för en idé, inte idén själv | en uppfinning | ett ord, namn, symbol eller liknande som visar var en vara kommer ifrån |
+| Skyddar {#skyddar} | det fasta uttrycket för en idé, inte idén själv | en uppfinning | ett ord, namn, symbol eller liknande som visar var en vara kommer ifrån |
 | Krav | verket är originellt och har fått konkret form, som text, mjukvara eller multimedia | uppfinningen är ny och användbar | märket används i handel med varorna |
-| Ger rätt att | kopiera, bearbeta, sprida, framföra och visa verket offentligt | hindra andra från att tillverka, använda, sälja eller importera uppfinningen | hindra andra från att använda ett förväxlingsbart märke |
+| Ger rätt att {#ger-rätt} | kopiera, bearbeta, sprida, framföra och visa verket offentligt | hindra andra från att tillverka, använda, sälja eller importera uppfinningen | hindra andra från att använda ett förväxlingsbart märke |
 
 - **Patent** finns som **utility patents** (processer, maskiner, produkter), **design patents** (dekorativ form) och **plant patents** (växtsorter). Bokens exempel är RSA (se kapitlet om kryptografiska verktyg), vars patent gällde 1983–2000.
 - **Trademark:** en **servicemark** är samma sak för en tjänst. Ett varumärke hindrar inte andra från att tillverka samma vara och sälja den under ett tydligt annat märke.
@@ -86,7 +86,7 @@ Mjukvara kan alltid skyddas av copyright, ibland också av patent. Databaser med
 | **Content provider** | äger rättigheterna, till exempel ett skivbolag eller en filmstudio |
 | **Distributor** | säljkanalen, till exempel en nätbutik |
 | **Consumer** | betalar för en digital licens; spelaren begär licensen och ser till att reglerna följs |
-| **Clearinghouse** | sköter betalningen när licensen utfärdas, betalar royalty till content provider och avgift till distributören, och loggar varje licens |
+| **Clearinghouse** {#clearinghouse} | sköter betalningen när licensen utfärdas, betalar royalty till content provider och avgift till distributören, och loggar varje licens |
 
 Distributören behöver inte själv vakta rättigheterna. Content provider skyddar innehållet, oftast med kryptering, så att konsumenten måste köpa en licens från clearinghouse. I bokens arkitektur heter parterna **rights holders**, **service providers** (distributörer och clearinghouses) och **consumers**.
 
@@ -105,7 +105,7 @@ Artikel 5 ger sju principer:
 |---|---|
 | **Fair, lawful and transparent processing** | de registrerade får veta vad uppgifterna ska användas till |
 | **Purpose limitation** | uppgifter från ett syfte används inte för ett nytt, oförenligt syfte |
-| **Data minimization** | bara de uppgifter som faktiskt behövs behandlas |
+| **Data minimization** {#data-minimization} | bara de uppgifter som faktiskt behövs behandlas |
 | **Accuracy** | uppgifterna är korrekta och aktuella |
 | **Storage limitation** | uppgifterna sparas inte i identifierbar form längre än nödvändigt |
 | **Integrity and confidentiality** | tekniska och organisatoriska åtgärder skyddar mot förlust, ändring och obehörig åtkomst |
@@ -132,7 +132,7 @@ Common Criteria gäller alltså integriteten när individen använder datorresur
 
 ## Etik och codes of conduct
 
-**Ethics** är ett system av moraliska principer om vilka handlingar som gynnar och skadar, och om vad som är rätt och fel i motiv och mål. De allmänna principerna gäller också i IT, men datorer tillför två saker:
+**Ethics** är ett system av moraliska principer om vilka handlingar som gynnar och skadar, och om vad som är rätt och fel i motiv och mål. De allmänna principerna gäller också i IT, men datorer tillför två saker: {#två-saker}
 
 1. **Ny skala:** mycket mer registrering av uppgifter om individer, och internet ger en enskild person större makt att skada.
 2. **Nya slags företeelser** som saknar överenskomna etiska regler, som databaser, webbläsare och cookies.
@@ -198,7 +198,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok19-01", topic: "bok19-juridik", difficulty: 1,
+  { id: "sak-bok19-01", topic: "bok19-juridik", anchor: "bok19#storage", difficulty: 1,
     question: "A criminal keeps lists of stolen passwords and credit card numbers on a laptop. In the book's classification, what role does the computer play?",
     options: [
       { text: "As the target of the crime", explain: "Då riktas brottet mot själva systemet, till exempel ett intrång för att läsa eller ändra data. Här förvarar datorn bara uppgifterna." },
@@ -208,7 +208,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 19 (datorns roll i brottet)", reviewed: false },
 
-  { id: "sak-bok19-02", topic: "bok19-juridik", difficulty: 2,
+  { id: "sak-bok19-02", topic: "bok19-juridik", anchor: "bok19#target", difficulty: 2,
     question: "Which of these crimes treats the computer as the target, in the book's classification?",
     options: [
       { text: "Selling illegal drugs through a website", explain: "Ett traditionellt brott som begås via nätet, alltså datorn som kommunikationsverktyg." },
@@ -218,7 +218,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 19 (datorns roll i brottet)", reviewed: false },
 
-  { id: "sak-bok19-03", topic: "bok19-juridik", difficulty: 2,
+  { id: "sak-bok19-03", topic: "bok19-juridik", anchor: "bok19#offren", difficulty: 2,
     question: "According to the book, why do many victims of cybercrime avoid reporting it?",
     options: [
       { text: "They worry about reputation and civil liability", explain: "Offren oroar sig för ryktet och för skadeståndsansvar, och de har dåligt förtroende för polisen. Det sluter den onda cirkeln." },
@@ -228,7 +228,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 19 (den onda cirkeln)", reviewed: false },
 
-  { id: "sak-bok19-04", topic: "bok19-juridik", difficulty: 1,
+  { id: "sak-bok19-04", topic: "bok19-juridik", anchor: "bok19#skyddar", difficulty: 1,
     question: "What does copyright law protect, according to the book?",
     options: [
       { text: "A new and useful process, machine or product", explain: "Det skyddas av ett patent, närmare bestämt ett utility patent." },
@@ -238,7 +238,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 19 (copyright)", reviewed: false },
 
-  { id: "sak-bok19-05", topic: "bok19-juridik", difficulty: 3,
+  { id: "sak-bok19-05", topic: "bok19-juridik", anchor: "bok19#ger-rätt", difficulty: 3,
     question: "Which statement about trademark rights is correct, according to the book?",
     options: [
       { text: "They stop others from making the same goods", explain: "Boken säger uttryckligen att ett trademark inte hindrar andra från att tillverka samma vara." },
@@ -248,7 +248,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 19 (copyright, patent och trademark)", reviewed: false },
 
-  { id: "sak-bok19-06", topic: "bok19-juridik", difficulty: 2,
+  { id: "sak-bok19-06", topic: "bok19-juridik", anchor: "bok19#clearinghouse", difficulty: 2,
     question: "In the book's DRM model, which party issues the digital license to the consumer and pays royalties to the content provider?",
     options: [
       { text: "The content provider", explain: "Content provider äger rättigheterna och skyddar innehållet, oftast med kryptering. Den får royalty men utfärdar inte licensen." },
@@ -258,7 +258,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 19 (DRM)", reviewed: false },
 
-  { id: "sak-bok19-07", topic: "bok19-juridik", difficulty: 1,
+  { id: "sak-bok19-07", topic: "bok19-juridik", anchor: "bok19#data-minimization", difficulty: 1,
     question: "Which GDPR principle says an organization should process only the personal data it actually needs?",
     options: [
       { text: "Data minimization", explain: "Organisationen ska bara behandla de personuppgifter den behöver för sitt syfte." },
@@ -268,7 +268,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 19 (GDPR:s principer)", reviewed: false },
 
-  { id: "sak-bok19-08", topic: "bok19-juridik", difficulty: 2,
+  { id: "sak-bok19-08", topic: "bok19-juridik", anchor: "bok19#två-saker", difficulty: 2,
     question: "According to the book, what makes ethics for IT professionals partly different from general ethics?",
     options: [
       { text: "Ethics in IT can be reduced to precise laws", explain: "Boken säger tvärtom att etik inte kan göras till exakta lagar, och därför behövs codes of conduct." },

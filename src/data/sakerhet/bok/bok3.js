@@ -46,7 +46,7 @@ Boken följer NIST:s modell i två faser:
 | Something the individual **knows** | lösenord, PIN-kod, svar på förbestämda säkerhetsfrågor |
 | Something the individual **possesses** | nyckelkort, smartkort, fysiska nycklar; kallas **token** |
 | Something the individual **is** (**static biometrics**) | fingeravtryck, näthinna, ansikte |
-| Something the individual **does** (**dynamic biometrics**) | röstmönster, handstil, skrivrytm |
+| Something the individual **does** (**dynamic biometrics**) {#dynamic-biometrics} | röstmönster, handstil, skrivrytm |
 
 Alla fyra kan ge säker autentisering, men alla har problem. Lösenord kan gissas, stjälas eller glömmas. Tokens kan stjälas, förfalskas eller tappas bort. Biometri ger falska träffar och missar, och kostnad, bekvämlighet och användarnas acceptans är också problem.
 
@@ -58,9 +58,9 @@ MFA betyder att användaren visar två eller fler bevis, **faktorer**, ur olika 
 
 | Kombination | Kategorier | MFA? |
 |---|---|---|
-| smartkort + fingeravtryck | har + är | ja |
+| smartkort + fingeravtryck {#smartkort-fingeravtryck} | har + är | ja |
 | lösenord + kod till mobilen | vet + har | ja |
-| lösenord + säkerhetsfråga | vet + vet | nej |
+| lösenord + säkerhetsfråga {#vet-och-vet} | vet + vet | nej |
 | användarnamn + lösenord | id + vet | nej |
 
 Smartkort plus fingeravtryck var svaret på en av förra årets tentafrågor. Lösenord plus säkerhetsfråga var en distraktor: båda är något du vet.
@@ -76,7 +76,7 @@ Systemet håller en **password file** med en post per användar-id. Boken räkna
 |---|---|---|
 | **Offline dictionary attack** | skaffar lösenordsfilen och jämför hashvärdena med hashvärden av vanliga lösenord | skydda filen, upptäck intrång, byt lösenorden snabbt om filen läckt |
 | **Specific account attack** | gissar lösenord mot ett utvalt konto tills det lyckas | lås kontot efter några misslyckade försök, oftast högst fem |
-| **Popular password attack** | prövar ett vanligt lösenord mot många användar-id | förbjud vanliga lösenord, leta efter mönster i inloggningsförsöken |
+| **Popular password attack** {#popular-password} | prövar ett vanligt lösenord mot många användar-id | förbjud vanliga lösenord, leta efter mönster i inloggningsförsöken |
 | **Password guessing against single user** | tar reda på saker om kontoinnehavaren och lösenordsreglerna och gissar utifrån det | lösenordspolicy och utbildning |
 | **Workstation hijacking** | väntar tills en inloggad dator lämnas obevakad | logga ut automatiskt efter en tids inaktivitet |
 | **Exploiting user mistakes** | läser nedskrivna lösenord, lurar fram dem eller provar förinställda administratörslösenord | utbildning, intrångsdetektering, enklare lösenord plus en annan mekanism |
@@ -92,7 +92,7 @@ Systemet sparar inte själva lösenordet. Lösenordet kombineras med ett **salt*
 Saltet gör tre saker:
 
 1. Två användare med samma lösenord får olika hashvärden, så dubbletter syns inte i filen.
-2. **Offline dictionary attacks** blir mycket svårare, eftersom varje gissning måste hashas en gång per saltvärde.
+2. **Offline dictionary attacks** blir mycket svårare, eftersom varje gissning måste hashas en gång per saltvärde. {#salt-dictionary}
 3. Det går nästan inte att se om någon använt samma lösenord på flera system.
 
 En **rainbow table** är angriparens svar: en jättetabell med förberäknade hashvärden för troliga lösenord och alla saltvärden, där lagringsutrymme byts mot tid. Motmedlet är ett tillräckligt stort salt och en tillräckligt lång hash.
@@ -108,7 +108,7 @@ Det andra sättet att skydda filen är access control. I en **shadow password fi
 | **User education** | användarna får riktlinjer, till exempel att bilda lösenordet av första bokstaven i varje ord i en egen fras | många struntar i råden eller bedömer styrka fel |
 | **Computer-generated passwords** | systemet skapar lösenordet | svåra att minnas, skrivs ner, dålig acceptans |
 | **Reactive password checking** | systemet kör med jämna mellanrum en egen password cracker och spärrar lösenord som går att gissa | resurskrävande, och lösenorden är sårbara tills de hittas |
-| **Complex password policy** | användaren väljer själv, men systemet prövar lösenordet direkt och avvisar det om det är för svagt | balansen mellan styrka och vad användarna står ut med |
+| **Complex password policy** {#complex-password-policy} | användaren väljer själv, men systemet prövar lösenordet direkt och avvisar det om det är för svagt | balansen mellan styrka och vad användarna står ut med |
 
 Den sista kallas också **proactive password checker**, och boken kallar den ett lovande sätt att få säkrare lösenord. Kontrollen kan bygga på regler, till exempel en minsta längd, eller på en lista med dåliga lösenord.
 
@@ -118,7 +118,7 @@ En **token** är något användaren har. De vanligaste är kort i bankkortsforma
 
 | | **Memory card** | **Smart card** |
 |---|---|---|
-| Kan | lagra men inte bearbeta data | bearbeta data: har en hel mikroprocessor med processor, minne och in- och utgångar |
+| Kan {#memory-mot-smart} | lagra men inte bearbeta data | bearbeta data: har en hel mikroprocessor med processor, minne och in- och utgångar |
 | Exempel | magnetremsan på ett bankkort, hotellnyckel, presentkort | id-kort, kreditkort, nationellt e-legitimationskort |
 | Används | ensamt för passage, eller med PIN eller lösenord för autentisering | kan köra autentiseringsprotokoll, med kontakter eller kontaktlöst via antenn |
 
@@ -142,7 +142,7 @@ Ett biometriskt system har tre moment:
 |---|---|
 | **Enrollment** | användaren registreras: anger namn och ofta lösenord eller PIN, och systemet läser av egenskapen och sparar den som ett **template** |
 | **Verification** | användaren uppger vem hen är, till exempel med en PIN, och lämnar ett prov. Systemet jämför med **just den användarens** template. |
-| **Identification** | användaren lämnar bara ett prov utan att uppge vem hen är. Systemet jämför med **alla** lagrade templates. |
+| **Identification** {#identification} | användaren lämnar bara ett prov utan att uppge vem hen är. Systemet jämför med **alla** lagrade templates. |
 
 Bokens exempel på identification är gränskontrollen i Förenade Arabemiraten, där irisen hos varje inresande jämförs mot hela registret över utvisade. Det kräver mer beräkning än verification.
 
@@ -153,7 +153,7 @@ Två prov blir aldrig exakt lika, så systemet räknar fram ett **matching score
 | **False match rate** | prov från olika personer bedöms felaktigt komma från samma person | en obehörig släpps in |
 | **False nonmatch rate** | prov från samma person bedöms felaktigt komma från olika personer | en behörig användare avvisas |
 
-- **Höjs tröskeln** blir false match rate lägre och false nonmatch rate högre. Säkerheten ökar, men fler behöriga avvisas. Sänks tröskeln blir det tvärtom.
+- **Höjs tröskeln** blir false match rate lägre och false nonmatch rate högre. Säkerheten ökar, men fler behöriga avvisas. Sänks tröskeln blir det tvärtom. {#höjd-tröskel}
 - Ett rimligt mellanläge är där båda felen är lika vanliga. Ett system med höga säkerhetskrav väljer en mycket låg false match rate.
 
 Biometriska läsare finns också i Föreläsning 2:s data center-modell, där de är en fysisk kontroll för tillträdet till lokalerna.
@@ -220,7 +220,7 @@ export const glossary = [
 const T = "bok3-autentisering";
 
 export const questions = [
-  { id: "sak-bok3-v02", topic: T, difficulty: 1, ...variant("sak-02", "vad som inte räknas som MFA"),
+  { id: "sak-bok3-v02", topic: T, anchor: "bok3#vet-och-vet", difficulty: 1, ...variant("sak-02", "vad som inte räknas som MFA"),
     question: "Which of these combinations does NOT count as multifactor authentication?",
     options: [
       { text: "A smart card plus a PIN code", explain: "Något du har (kortet) och något du vet (koden): två kategorier, alltså MFA." },
@@ -230,7 +230,7 @@ export const questions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-bok3-01", topic: T, difficulty: 1,
+  { id: "sak-bok3-01", topic: T, anchor: "bok3#dynamic-biometrics", difficulty: 1,
     question: "Voice pattern and typing rhythm belong to which means of user authentication?",
     options: [
       { text: "Something the individual knows", explain: "Det är till exempel lösenord, PIN-kod och svar på säkerhetsfrågor." },
@@ -240,7 +240,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 3 (de fyra sätten att autentisera)", reviewed: false },
 
-  { id: "sak-bok3-02", topic: T, difficulty: 2,
+  { id: "sak-bok3-02", topic: T, anchor: "bok3#popular-password", difficulty: 2,
     question: "An attacker tries one commonly used password against a wide range of user IDs. Which attack is this?",
     options: [
       { text: "Specific account attack", explain: "Där gissar angriparen många lösenord mot ett enda konto; motmedlet är att låsa kontot efter några försök." },
@@ -250,7 +250,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 3 (attacker mot lösenord)", reviewed: false },
 
-  { id: "sak-bok3-03", topic: T, difficulty: 2,
+  { id: "sak-bok3-03", topic: T, anchor: "bok3#salt-dictionary", difficulty: 2,
     question: "Which attack does adding a salt to hashed passwords make much harder?",
     options: [
       { text: "Offline dictionary attacks on a stolen password file", explain: "Med salt måste varje gissning hashas en gång per saltvärde, och lika lösenord syns inte som lika hashvärden." },
@@ -260,7 +260,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 3 (hashade lösenord och salt)", reviewed: false },
 
-  { id: "sak-bok3-04", topic: T, difficulty: 2,
+  { id: "sak-bok3-04", topic: T, anchor: "bok3#complex-password-policy", difficulty: 2,
     question: "Which password selection strategy lets users choose their own password but has the system reject weak ones at the moment they are chosen?",
     options: [
       { text: "Reactive password checking", explain: "Där kör systemet med jämna mellanrum en egen password cracker och spärrar lösenord i efterhand." },
@@ -270,7 +270,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 3 (strategier för lösenordsval)", reviewed: false },
 
-  { id: "sak-bok3-05", topic: T, difficulty: 1,
+  { id: "sak-bok3-05", topic: T, anchor: "bok3#memory-mot-smart", difficulty: 1,
     question: "What distinguishes a smart card from a memory card?",
     options: [
       { text: "It has a processor and can process data", explain: "Ett smart card har en hel mikroprocessor och kan köra autentiseringsprotokoll." },
@@ -280,7 +280,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 3 (memory card och smart card)", reviewed: false },
 
-  { id: "sak-bok3-06", topic: T, difficulty: 3,
+  { id: "sak-bok3-06", topic: T, anchor: "bok3#höjd-tröskel", difficulty: 3,
     question: "A biometric system raises its matching threshold so that a closer match is required. What happens?",
     options: [
       { text: "The false match rate rises and the false nonmatch rate falls", explain: "Det är tvärtom; så blir det när tröskeln sänks." },
@@ -290,7 +290,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 3 (false match och false nonmatch)", reviewed: false },
 
-  { id: "sak-bok3-07", topic: T, difficulty: 2,
+  { id: "sak-bok3-07", topic: T, anchor: "bok3#identification", difficulty: 2,
     question: "At a border, each traveller's iris is compared with every enrolled template, without the traveller first stating who they are. What is this?",
     options: [
       { text: "Biometric verification", explain: "Vid verification uppger användaren vem hen är och jämförs bara med den användarens template." },

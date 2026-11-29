@@ -28,7 +28,7 @@ export const chapter = {
 
 ## Vad en buffer overflow är
 
-En **buffer** är ett minnesområde med fast storlek där ett program lagrar data, till exempel en textrad som användaren skrivit. Boken använder NIST:s definition av **buffer overrun**, ett annat namn för samma sak: ett tillstånd där "more input can be placed into a buffer … than the capacity allocated", så att annan information skrivs över.
+En **buffer** är ett minnesområde med fast storlek där ett program lagrar data, till exempel en textrad som användaren skrivit. Boken använder NIST:s definition av **buffer overrun**, ett annat namn för samma sak: ett tillstånd där "more input can be placed into a buffer … than the capacity allocated", så att annan information skrivs över. {#buffer-overrun}
 
 Det som skrivs över kan vara:
 
@@ -54,7 +54,7 @@ Det beror på hur språket hanterar minnet:
 
 C skapades i början av 1970-talet och användes tidigt för att skriva UNIX. Konstruktörerna prioriterade snabbhet och litet minnesbehov framför typsäkerhet och räknade med att programmerarna skulle vara noggranna. Tre saker gör felet vanligt:
 
-- **Osäkra funktioner.** Flera vanliga funktioner i C:s standardbibliotek för att läsa in och hantera text, som gets, strcpy och sprintf, kontrollerar inte buffertens storlek.
+- **Osäkra funktioner.** Flera vanliga funktioner i C:s standardbibliotek för att läsa in och hantera text, som gets, strcpy och sprintf, kontrollerar inte buffertens storlek. {#osakra-funktioner}
 - **Programmerarens antaganden.** Programmeraren tror att indata blir högst några rader, avsätter kanske 1 024 byte och kontrollerar aldrig att det stämmer. Testerna fångar sällan felet, eftersom testdata liknar det användarna förväntas skriva.
 - **Gammal kod.** UNIX, Linux och Windows innehåller mycket äldre kod med de osäkra funktionerna, och många system patchas inte.
 
@@ -66,7 +66,7 @@ En av förra årets tentafrågor frågade vilken av cross-site scripting, broken
 
 | | Buffer overflow | De vanliga webbsårbarheterna |
 |---|---|---|
-| Var felet sitter | i programkod som hanterar minnet direkt, skriven i språk utan gränskontroll | i webbapplikationens logik och dess hantering av indata |
+| Var felet sitter {#var-felet-sitter} | i programkod som hanterar minnet direkt, skriven i språk utan gränskontroll | i webbapplikationens logik och dess hantering av indata |
 | Vad som går fel | indata är större än bufferten och skriver över minnet | behörigheten kontrolleras inte (broken access control), eller indata tolkas som kod (SQL injection, XSS) |
 
 Boken skiljer på samma sätt mellan två slags problem med indata: **storleken**, som leder till buffer overflow, och **tolkningen**, som leder till injection-attacker som SQL injection och XSS. Högnivåspråk som Java och Python, som också används för webbapplikationer, kontrollerar gränserna själva. De tre webbsårbarheterna finns i gästföreläsningen, och SQL injection också i kapitlet Databas- och datacentersäkerhet.
@@ -79,7 +79,7 @@ Boken skiljer på samma sätt mellan två slags problem med indata: **storleken*
 | **Ändrade data** | variabler som programmet använder skrivs över, som i lösenordsexemplet | integrity |
 | **Egen kod körs** | programmet hoppar till kod som angriparen valt, ofta shellcode i själva bufferten | allt: angriparen tar kontroll över programmet |
 
-**Behörigheterna avgör hur illa det blir.** Angriparens kod körs med samma behörigheter som det angripna programmet. I bokens exempel har angriparen ett vanligt konto och utnyttjar en buffer overflow i ett betrott systemprogram som körs med root-behörighet. Angriparen får då ett shell som root och kan läsa shadow password file, som annars bara root kommer åt. Det är privilege escalation (se gästföreläsningen).
+**Behörigheterna avgör hur illa det blir.** Angriparens kod körs med samma behörigheter som det angripna programmet. I bokens exempel har angriparen ett vanligt konto och utnyttjar en buffer overflow i ett betrott systemprogram som körs med root-behörighet. Angriparen får då ett shell som root och kan läsa shadow password file, som annars bara root kommer åt. Det är privilege escalation (se gästföreläsningen). {#behorigheter}
 
 Målet kan vara ett betrott program på samma dator, en nätverkstjänst som Morris-masken angrep, eller kod som visar bilder och dokument som kommer med e-post eller från en webbsida. Efter en lyckad attack kraschar programmet oftast ändå, så tjänsten går förlorad.
 
@@ -95,7 +95,7 @@ När ett program körs får processen ett eget virtuellt **address space**. Buff
 
 ## Stack overflow och shellcode
 
-Varje gång en funktion anropas får den en **stack frame** på stacken. Där sparas returadressen, en pekare till den anropande funktionens stack frame och, under dem, funktionens lokala variabler. En lokal buffer som rinner över kan därför nå returadressen. Det är kärnan i en **stack buffer overflow**, som också kallas **stack smashing**:
+Varje gång en funktion anropas får den en **stack frame** på stacken. Där sparas returadressen, en pekare till den anropande funktionens stack frame och, under dem, funktionens lokala variabler. En lokal buffer som rinner över kan därför nå returadressen. Det är kärnan i en **stack buffer overflow**, som också kallas **stack smashing**: {#stack-smashing}
 
 1. **Skräp i returadressen:** programmet hoppar till en ogiltig adress och kraschar.
 2. **En vald adress i returadressen:** när funktionen är klar fortsätter programmet där angriparen vill.
@@ -103,7 +103,7 @@ Varje gång en funktion anropas får den en **stack frame** på stacken. Där sp
 
 **Shellcode** är angriparens maskinkod. Namnet kommer av att den traditionellt startar ett **shell**, en kommandotolk, med det angripna programmets behörigheter. Den är bunden till en viss processor och oftast ett visst operativsystem, och verktyg som Metasploit gör den lätt att ta fram.
 
-**NOP sled.** Angriparen vet sällan exakt var bufferten hamnar i minnet. Därför fylls början av bufferten med instruktioner som inte gör något (NOP), och shellcoden läggs efter dem. Returadressen pekas någonstans mitt i raden. Var programmet än landar glider det igenom NOP-instruktionerna fram till shellcoden, så adressen behöver bara vara ungefär rätt.
+**NOP sled.** Angriparen vet sällan exakt var bufferten hamnar i minnet. Därför fylls början av bufferten med instruktioner som inte gör något (NOP), och shellcoden läggs efter dem. Returadressen pekas någonstans mitt i raden. Var programmet än landar glider det igenom NOP-instruktionerna fram till shellcoden, så adressen behöver bara vara ungefär rätt. {#nop-sled}
 
 ## Försvaren
 
@@ -118,12 +118,12 @@ Varje gång en funktion anropas får den en **stack frame** på stacken. Där sp
 - **Säkert språk:** ett starkt typat högnivåspråk lägger in gränskontrollerna automatiskt. Det kostar lite prestanda och ger sämre åtkomst till hårdvaran, så till exempel drivrutiner skrivs fortfarande ofta i C.
 - **Säker kodning:** all kod som skriver i en buffer kontrollerar först att det finns plats.
 - **Språkutvidgningar och säkra bibliotek:** kompilatorn lägger in gränskontroller i C-koden, eller så ersätts de osäkra funktionerna med säkrare.
-- **Stack protection:** kompilatorn lägger in kontrollkod i varje funktion. Stackguard lägger ett slumpvalt **canary**-värde mellan de lokala variablerna och returadressen och kontrollerar det innan funktionen återvänder. Har värdet ändrats avbryts programmet. Värdet måste vara oförutsägbart, annars skriver angriparen bara in rätt värde. Namnet kommer från kanariefåglarna som varnade gruvarbetare för giftig luft.
+- **Stack protection:** kompilatorn lägger in kontrollkod i varje funktion. Stackguard lägger ett slumpvalt **canary**-värde mellan de lokala variablerna och returadressen och kontrollerar det innan funktionen återvänder. Har värdet ändrats avbryts programmet. Värdet måste vara oförutsägbart, annars skriver angriparen bara in rätt värde. Namnet kommer från kanariefåglarna som varnade gruvarbetare för giftig luft. {#canary}
 
 **Run-time:**
 
 - **Executable address space protection:** processorns minneshantering markerar stacken och heapen som **nonexecutable** (no-execute), så shellcode som kopierats dit kan inte köras. Boken räknar det som en av de bästa metoderna för befintliga program.
-- **Address space randomization** (ofta förkortat ASLR): stacken läggs på en slumpvis vald adress för varje process. Angriparen kan då inte förutsäga var bufferten ligger, och variationen är större än en NOP sled kan täcka. Samma idé används för heapen och för var standardbiblioteken laddas. Försvaret kan kringgås om angriparen får försöka väldigt många gånger.
+- **Address space randomization** (ofta förkortat ASLR): stacken läggs på en slumpvis vald adress för varje process. Angriparen kan då inte förutsäga var bufferten ligger, och variationen är större än en NOP sled kan täcka. Samma idé används för heapen och för var standardbiblioteken laddas. Försvaret kan kringgås om angriparen får försöka väldigt många gånger. {#aslr}
 - **Guard pages:** luckor mellan områdena i processens adressrum markeras som otillåtna adresser, och den som försöker nå dem avbryts. Det stoppar främst försök att skriva över ett intilliggande område, till exempel från global data.
 
 **Inget försvar täcker allt.** En överskrivning av en grannvariabel, som i lösenordsexemplet, rör varken returadressen eller körbar kod. Den går bara att förhindra genom att programmet skrivs rätt från början.
@@ -131,7 +131,7 @@ Varje gång en funktion anropas får den en **stack frame** på stacken. Där sp
 ## Andra former
 
 - **Replacement stack frame:** angriparen skriver över den sparade pekaren till förra stack frame i stället för returadressen och pekar den på en falsk stack frame i bufferten, vilket kan fungera även när överskrivningen bara räcker en byte (**off-by-one**).
-- **Return to system call:** returadressen pekas på befintlig kod, till exempel en biblioteksfunktion som kör ett kommando, så att nonexecutable stack inte hjälper, men stack protection och randomisering gör det.
+- **Return to system call:** returadressen pekas på befintlig kod, till exempel en biblioteksfunktion som kör ett kommando, så att nonexecutable stack inte hjälper, men stack protection och randomisering gör det. {#return-to-system-call}
 - **Heap overflow:** bufferten ligger på heapen, där det inte finns några returadresser, så angriparen skriver i stället om en funktionspekare intill bufferten.
 - **Global data area overflow:** samma idé för en buffer bland programmets globala variabler.
 `,
@@ -180,7 +180,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok10-v22", topic: "bok10-buffer", difficulty: 2, ...variant("sak-22", "buffer overflow är ingen webbsårbarhet"),
+  { id: "sak-bok10-v22", topic: "bok10-buffer", anchor: "bok10#var-felet-sitter", difficulty: 2, ...variant("sak-22", "buffer overflow är ingen webbsårbarhet"),
     question: "Why is a buffer overflow not counted with SQL injection and XSS among the common web application vulnerabilities?",
     options: [
       { text: "It can only crash a program and never lets attackers run code", explain: "Kraschen är bara den enklaste följden. Angriparen kan också skriva över returadressen och köra egen kod, shellcode, med programmets behörigheter." },
@@ -190,7 +190,7 @@ export const questions = [
     ],
     correct: 1, reviewed: false },
 
-  { id: "sak-bok10-01", topic: "bok10-buffer", difficulty: 1,
+  { id: "sak-bok10-01", topic: "bok10-buffer", anchor: "bok10#buffer-overrun", difficulty: 1,
     question: "According to the book, what is a buffer overflow?",
     options: [
       { text: "More data is put into a buffer than it holds, overwriting nearby memory", explain: "Det som ligger intill bufferten skrivs över: andra variabler eller data som styr programflödet, som returadresser." },
@@ -200,7 +200,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 10 (vad en buffer overflow är)", reviewed: false },
 
-  { id: "sak-bok10-02", topic: "bok10-buffer", difficulty: 1,
+  { id: "sak-bok10-02", topic: "bok10-buffer", anchor: "bok10#osakra-funktioner", difficulty: 1,
     question: "Which situation is a typical root cause of a buffer overflow?",
     options: [
       { text: "A Java program receives far more input than its developer expected", explain: "Java är ett starkt typat högnivåspråk som kontrollerar gränserna själv och inte släpper in mer data i en buffer än det finns plats för." },
@@ -210,7 +210,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 10 (varför felet uppstår)", reviewed: false },
 
-  { id: "sak-bok10-03", topic: "bok10-buffer", difficulty: 2,
+  { id: "sak-bok10-03", topic: "bok10-buffer", anchor: "bok10#behorigheter", difficulty: 2,
     question: "A program that runs with root privileges has a stack buffer overflow. A user with an ordinary account exploits it with shellcode. What can the user do?",
     options: [
       { text: "Only crash the program, since its stack frame gets destroyed", explain: "Kraschen är den enklaste följden. Med shellcode hinner programmet köra angriparens kod först, och kraschar i regel efteråt." },
@@ -220,7 +220,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 10 (vad angriparen kan uppnå)", reviewed: false },
 
-  { id: "sak-bok10-04", topic: "bok10-buffer", difficulty: 2,
+  { id: "sak-bok10-04", topic: "bok10-buffer", anchor: "bok10#stack-smashing", difficulty: 2,
     question: "In a classic stack buffer overflow, what does the attacker overwrite to make the program jump to the attacker's own code?",
     options: [
       { text: "A function pointer stored next to a buffer on the heap", explain: "Det är en heap overflow. På heapen finns inga returadresser, så angriparen skriver om en funktionspekare i stället." },
@@ -230,7 +230,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 10 (stack buffer overflow)", reviewed: false },
 
-  { id: "sak-bok10-05", topic: "bok10-buffer", difficulty: 2,
+  { id: "sak-bok10-05", topic: "bok10-buffer", anchor: "bok10#nop-sled", difficulty: 2,
     question: "What is a NOP sled used for in a stack overflow attack?",
     options: [
       { text: "To detect at function exit whether the stack frame was changed", explain: "Det gör en canary i stack protection, ett compile-time-försvar." },
@@ -240,7 +240,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 10 (shellcode och NOP sled)", reviewed: false },
 
-  { id: "sak-bok10-06", topic: "bok10-buffer", difficulty: 2,
+  { id: "sak-bok10-06", topic: "bok10-buffer", anchor: "bok10#canary", difficulty: 2,
     question: "Which of these defenses against buffer overflows is a compile-time defense?",
     options: [
       { text: "Stack protection using canaries", explain: "Kompilatorn lägger in kod som sätter canary-värdet när funktionen startar och kontrollerar det innan den återvänder. Programmen måste kompileras om." },
@@ -250,7 +250,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 10 (compile-time och run-time defenses)", reviewed: false },
 
-  { id: "sak-bok10-07", topic: "bok10-buffer", difficulty: 2,
+  { id: "sak-bok10-07", topic: "bok10-buffer", anchor: "bok10#aslr", difficulty: 2,
     question: "Why does address space randomization make the classic stack overflow attack fail?",
     options: [
       { text: "Code copied onto the stack is no longer allowed to run", explain: "Det är nonexecutable stack, ett annat run-time-försvar." },
@@ -260,7 +260,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 10 (address space randomization)", reviewed: false },
 
-  { id: "sak-bok10-08", topic: "bok10-buffer", difficulty: 3,
+  { id: "sak-bok10-08", topic: "bok10-buffer", anchor: "bok10#return-to-system-call", difficulty: 3,
     question: "Which attack variant points the return address at existing library code, so that a nonexecutable stack does not stop it?",
     options: [
       { text: "Return to system call", explain: "Angriparen behöver ingen egen kod på stacken, så nonexecutable stack hjälper inte. Stack protection och randomisering av stacken och biblioteken försvårar den." },

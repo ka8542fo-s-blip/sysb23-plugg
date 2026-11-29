@@ -185,6 +185,12 @@ function paragraphRenderer(onOpenView, views = []) {
 function anchorTargets(element) {
   const cell = element.closest("td, th");
   if (cell) return [cell.closest("tr") ?? cell];
+  // Ett stycke som slutar med kolon leder in en lista eller tabell: svaret
+  // står i den, så den markeras också.
+  if (element.tagName === "P" && element.textContent.trim().endsWith(":")) {
+    const next = element.nextElementSibling;
+    return next && /^(UL|OL|DIV|BLOCKQUOTE)$/.test(next.tagName) ? [element, next] : [element];
+  }
   if (!/^H[23]$/.test(element.tagName)) return [element];
   const level = Number(element.tagName[1]);
   const targets = [element];
@@ -213,8 +219,10 @@ function useAnchorJump(anchor, chapterId) {
       const details = element.closest("details");
       if (details && !details.open) details.open = true;
       marked = anchorTargets(element);
+      // Lite luft ovanför, så att meningen före stället också syns.
       const header = document.querySelector("header.sticky")?.getBoundingClientRect().bottom ?? 0;
-      const top = marked[0].getBoundingClientRect().top + window.scrollY - header - 16;
+      const air = Math.min(96, Math.round(window.innerHeight * 0.12));
+      const top = marked[0].getBoundingClientRect().top + window.scrollY - header - air;
       window.scrollTo({ top: Math.max(0, top) });
       for (const el of marked) el.classList.add("kompendium-traff");
       timer = window.setTimeout(() => {

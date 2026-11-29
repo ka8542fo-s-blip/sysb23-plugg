@@ -20,14 +20,14 @@ export const chapter = {
 ## Kärnan
 
 - En **denial-of-service (DoS)**-attack angriper availability. Den försöker hindra eller helt stoppa en tjänst genom att tömma en resurs som tjänsten behöver.
-- Tre slags resurser kan tömmas: **network bandwidth**, **system resources** och **application resources**.
+- Tre slags resurser kan tömmas: **network bandwidth**, **system resources** och **application resources**. {#tre-resurser}
 - Den enklaste formen är en **flooding attack**: mer trafik än målet klarar. Angriparen döljer sig ofta genom att förfalska avsändaradressen.
 - Med många datorer blir attacken större och svårare att spåra, antingen som **DDoS** från ett botnet eller som **reflection** och **amplification** via vanliga servrar.
 - DoS går inte att förhindra helt. Försvaret har fyra linjer, och grundskyddet är att stoppa förfalskade avsändaradresser nära källan.
 
 ## Vad en DoS-attack är
 
-Availability, en av de tre delarna i CIA-triaden (se Föreläsning 1), betyder att system och tjänster går att använda när behöriga användare behöver dem. En DoS-attack försöker slå ut just det. Boken använder NIST:s definition: en handling som "prevents or impairs the authorized use" av nät, system eller applikationer genom att tömma resurser som processorkraft, minne, bandbredd och diskutrymme.
+Availability, en av de tre delarna i CIA-triaden (se Föreläsning 1), betyder att system och tjänster går att använda när behöriga användare behöver dem. En DoS-attack försöker slå ut just det. Boken använder NIST:s definition: en handling som "prevents or impairs the authorized use" av nät, system eller applikationer genom att tömma resurser som processorkraft, minne, bandbredd och diskutrymme. {#availability}
 
 - Att DoS gör en tjänst otillgänglig var svaret på en av förra årets tentafrågor.
 - Inga data läcker eller ändras. Det som går förlorat är tillgången till tjänsten.
@@ -53,15 +53,15 @@ Med sin egen adress som avsändare kan angriparen identifieras, och målets svar
 
 - **Svårare att spåra:** paketen ser ut att komma från hela internet. För att hitta källan måste nätteknikerna längs vägen följa trafiken genom sina routrar, ett manuellt och tidskrävande arbete.
 - **Varför det går:** TCP/IP kontrollerar inte att avsändaradressen är äkta. Routrar kan filtrera bort falska adresser, men många ISP:er gör det inte.
-- **Backscatter traffic:** målets svar på de spoofade paketen sprids till alla de förfalskade adresserna. Forskare bevakar oanvända IP-adresser, dit ingen legitim trafik borde komma, och ser därför vilka attacker som pågår och hur stora de är.
+- **Backscatter traffic:** målets svar på de spoofade paketen sprids till alla de förfalskade adresserna. Forskare bevakar oanvända IP-adresser, dit ingen legitim trafik borde komma, och ser därför vilka attacker som pågår och hur stora de är. {#backscatter}
 
-**SYN spoofing** är den andra klassiska attacken. Den angriper system resources: angriparen skickar förfrågningar om TCP-anslutningar från falska adresser som aldrig svarar, tills serverns tabell över påbörjade anslutningar är full och riktiga användare avvisas. Till skillnad från en SYN flood räcker det med lite trafik.
+**SYN spoofing** är den andra klassiska attacken. Den angriper system resources: angriparen skickar förfrågningar om TCP-anslutningar från falska adresser som aldrig svarar, tills serverns tabell över påbörjade anslutningar är full och riktiga användare avvisas. Till skillnad från en SYN flood räcker det med lite trafik. {#syn-spoofing}
 
 ## DDoS: botnet och zombies
 
 En enda dator kan bara skicka en begränsad mängd trafik och är lätt att spåra. I en **distributed denial-of-service (DDoS)**-attack används därför många datorer på en gång.
 
-- Angriparen tar över vanliga datorer med malware och installerar ett attackprogram. De kapade datorerna kallas **zombies**, och många zombies under en angripares kontroll bildar ett **botnet**, som också kan hyras. Hur datorerna smittas och fjärrstyrs står i kapitlet om malicious software.
+- Angriparen tar över vanliga datorer med malware och installerar ett attackprogram. De kapade datorerna kallas **zombies**, och många zombies under en angripares kontroll bildar ett **botnet**, som också kan hyras. Hur datorerna smittas och fjärrstyrs står i kapitlet om malicious software. {#zombie}
 - Varje zombie behöver inte vara stark; mängden gör jobbet. Mellanleden gör också angriparen svårare att hitta.
 - Oftast finns en kontrollhierarki: angriparen styr några få **handlers**, som i sin tur styr ett stort antal **agents**.
 - Mirai-attacken 2016 mot DNS-leverantören Dyn kom från över 100 000 kapade IoT-enheter, som webbkameror och hemroutrar.
@@ -78,7 +78,7 @@ Här får angriparen målet att göra mycket arbete för en liten insats, till e
 
 ## Reflection och amplification
 
-I DDoS är mellanhänderna kapade datorer som kör angriparens program. I reflection- och amplification-attacker är mellanhänderna i stället vanliga servrar som fungerar helt normalt. Tricket är spoofing: angriparen skickar förfrågningar med *målets* adress som avsändare, och servrarnas svar går därför till målet.
+I DDoS är mellanhänderna kapade datorer som kör angriparens program. I reflection- och amplification-attacker är mellanhänderna i stället vanliga servrar som fungerar helt normalt. Tricket är spoofing: angriparen skickar förfrågningar med *målets* adress som avsändare, och servrarnas svar går därför till målet. {#mellanhander}
 
 | | **Reflection attack** | **Amplification attack** |
 |---|---|---|
@@ -86,7 +86,7 @@ I DDoS är mellanhänderna kapade datorer som kör angriparens program. I reflec
 | Svar per förfrågan | ett svar; angriparen väljer gärna tjänster vars svar är större än förfrågan | många svar, ett från varje värd på nätet, eller ett svar som är många gånger större än förfrågan |
 | Exempel | DNS- och echo-tjänster; en attack mot Google 2017 använde 180 000 servrar, bland annat DNS-servrar | smurf-programmet (ping till ett nätverks broadcast-adress), DNS amplification |
 
-- **Amplification** är alltså en variant av reflection där varje förfrågan ger *flera* svar.
+- **Amplification** är alltså en variant av reflection där varje förfrågan ger *flera* svar. {#amplification}
 - I en **DNS amplification attack** ger en liten DNS-förfrågan ett mycket större svar. Här kommer förstärkningen från svarets storlek, inte från många svarande datorer.
 - Mellanhänderna är ofta välanslutna servrar, så attacktrafiken göms i deras normala trafik.
 
@@ -97,7 +97,7 @@ Två saker skiljer reflection-attacker från vanlig flooding:
 
 ## Flash crowd: överbelastning utan angripare
 
-Även helt legitim trafik kan slå ut en tjänst. När en webbplats plötsligt får stor publicitet, eller under stora evenemang som OS, kan besökarna bli fler än servern och länken klarar. Det kallas **flash crowd**. Att bli **slashdotted** kommer av att en länk på nyhetssajten Slashdot ofta överbelastade sidan den pekade på.
+Även helt legitim trafik kan slå ut en tjänst. När en webbplats plötsligt får stor publicitet, eller under stora evenemang som OS, kan besökarna bli fler än servern och länken klarar. Det kallas **flash crowd**. Att bli **slashdotted** kommer av att en länk på nyhetssajten Slashdot ofta överbelastade sidan den pekade på. {#flash-crowd}
 
 - En flash crowd är ingen attack, men följden blir densamma som vid DoS: tjänsten blir otillgänglig.
 - Den visar varför DoS inte går att förhindra helt. Tillräckligt mycket giltig trafik överbelastar vilken anslutning som helst.
@@ -109,7 +109,7 @@ Två saker skiljer reflection-attacker från vanlig flooding:
 |---|---|---|
 | **Attack prevention and preemption** | före attacken | låter offret tåla attacken utan att neka legitima användare, till exempel med regler för resursförbrukning och reservresurser som kopplas in vid behov |
 | **Attack detection and filtering** | under attacken | upptäcker attacken när den börjar, genom misstänkta mönster, och filtrerar bort paket som troligen hör till den |
-| **Attack source traceback and identification** | under och efter | försöker hitta källan för att förhindra nya attacker, men ger sällan svar tillräckligt snabbt för att stoppa en pågående attack |
+| **Attack source traceback and identification** {#traceback} | under och efter | försöker hitta källan för att förhindra nya attacker, men ger sällan svar tillräckligt snabbt för att stoppa en pågående attack |
 | **Attack reaction** | efter attacken | försöker eliminera eller begränsa effekterna |
 
 De viktigaste förebyggande åtgärderna:
@@ -181,7 +181,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok7-v18", topic: "bok7-dos", difficulty: 1, ...variant("sak-18", "DoS gör en tjänst otillgänglig"),
+  { id: "sak-bok7-v18", topic: "bok7-dos", anchor: "bok7#availability", difficulty: 1, ...variant("sak-18", "DoS gör en tjänst otillgänglig"),
     question: "An online shop is flooded with so many bogus requests that real customers cannot reach it. Which security goal is under attack?",
     options: [
       { text: "Confidentiality", explain: "Confidentiality skyddar data mot obehöriga. Vid en DoS-attack läcker inga data; tjänsten blir bara oåtkomlig." },
@@ -191,7 +191,7 @@ export const questions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-bok7-01", topic: "bok7-dos", difficulty: 1,
+  { id: "sak-bok7-01", topic: "bok7-dos", anchor: "bok7#tre-resurser", difficulty: 1,
     question: "A denial-of-service attack tries to exhaust a critical resource. Which three categories of resources can it target?",
     options: [
       { text: "Network bandwidth, system and application resources", explain: "Bandbredden på länken till internet, systemets resurser för att hantera nätverkstrafik och applikationens resurser, till exempel i en webbserver." },
@@ -201,7 +201,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 7 (tre resurstyper)", reviewed: false },
 
-  { id: "sak-bok7-02", topic: "bok7-dos", difficulty: 2,
+  { id: "sak-bok7-02", topic: "bok7-dos", anchor: "bok7#backscatter", difficulty: 2,
     question: "What is backscatter traffic in the context of DoS attacks?",
     options: [
       { text: "Replies from reflectors that all go to the real target", explain: "Så fungerar en reflection attack, och just därför ger den ingen backscatter: alla svar går till målet." },
@@ -211,7 +211,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 7 (backscatter traffic)", reviewed: false },
 
-  { id: "sak-bok7-03", topic: "bok7-dos", difficulty: 1,
+  { id: "sak-bok7-03", topic: "bok7-dos", anchor: "bok7#zombie", difficulty: 1,
     question: "In a distributed denial-of-service (DDoS) attack, what is a zombie?",
     options: [
       { text: "A normal server that reflects replies to the target", explain: "Det är en reflector i en reflection attack. Den fungerar normalt och kör inget program från angriparen." },
@@ -221,7 +221,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 7 (zombie och botnet)", reviewed: false },
 
-  { id: "sak-bok7-04", topic: "bok7-dos", difficulty: 2,
+  { id: "sak-bok7-04", topic: "bok7-dos", anchor: "bok7#mellanhander", difficulty: 2,
     question: "How does a reflection attack differ from a DDoS attack that uses a botnet?",
     options: [
       { text: "Its intermediaries are normal servers working as usual", explain: "Reflectors är vanliga servrar som bara svarar på förfrågningar. Angriparen förfalskar avsändaradressen så att svaren går till målet." },
@@ -231,7 +231,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 7 (reflection och DDoS)", reviewed: false },
 
-  { id: "sak-bok7-05", topic: "bok7-dos", difficulty: 3,
+  { id: "sak-bok7-05", topic: "bok7-dos", anchor: "bok7#amplification", difficulty: 3,
     question: "What makes an amplification attack different from a simple reflection attack?",
     options: [
       { text: "The replies go back to the attacker's own address", explain: "Det händer vid en flood utan spoofing, och det är därför angripare förfalskar avsändaren. I båda attackerna går svaren till målet." },
@@ -241,7 +241,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 7 (reflection och amplification)", reviewed: false },
 
-  { id: "sak-bok7-06", topic: "bok7-dos", difficulty: 1,
+  { id: "sak-bok7-06", topic: "bok7-dos", anchor: "bok7#flash-crowd", difficulty: 1,
     question: "A popular news site links to a small company's web server, and the flood of real visitors makes it stop responding. What is this called?",
     options: [
       { text: "A distributed denial-of-service attack", explain: "I en DDoS-attack kommer trafiken från zombies som angriparen styr. Här är besökarna riktiga." },
@@ -251,7 +251,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 7 (flash crowd)", reviewed: false },
 
-  { id: "sak-bok7-07", topic: "bok7-dos", difficulty: 2,
+  { id: "sak-bok7-07", topic: "bok7-dos", anchor: "bok7#traceback", difficulty: 2,
     question: "Which line of defense against DDoS attacks seldom gives results fast enough to stop an attack that is under way?",
     options: [
       { text: "Prevention, before the attack", explain: "Attack prevention and preemption verkar före attacken, till exempel med reservresurser, så att offret tål den." },
@@ -260,7 +260,7 @@ export const questions = [
       { text: "Reaction, after the attack", explain: "Attack reaction kommer efter attacken och försöker eliminera eller begränsa effekterna." },
     ],
     correct: 2, source: "Bokens kapitel 7 (försvarets fyra linjer)", reviewed: false },
-  { id: "sak-bok7-08", topic: "bok7-dos", difficulty: 2,
+  { id: "sak-bok7-08", topic: "bok7-dos", anchor: "bok7#syn-spoofing", difficulty: 2,
     question: "A SYN spoofing attack fills a server's table of half-open TCP connections. Which kind of resource does it exhaust?",
     options: [
       { text: "The network bandwidth to the server", explain: "Att fylla länken med trafik är en flooding attack. SYN spoofing klarar sig med lite trafik." },

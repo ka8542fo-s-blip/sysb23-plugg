@@ -42,13 +42,13 @@ Två krav måste vara uppfyllda för säker användning:
 1. **En stark algoritm.** Den som känner algoritmen och har krypterade texter, även med tillhörande klartext, ska ändå inte kunna dekryptera eller räkna ut nyckeln.
 2. **Säker hantering av nyckeln.** Sändare och mottagare ska ha fått nyckeln på ett säkert sätt och hålla den hemlig. Den som har nyckeln och känner algoritmen kan läsa all trafik.
 
-Algoritmen behöver alltså inte vara hemlig, men nyckeln måste vara det. Två personer klarar sig med en enda nyckel, som båda har. Att nyckeln delas mellan sändare och mottagare var svaret på en av förra årets tentafrågor.
+Algoritmen behöver alltså inte vara hemlig, men nyckeln måste vara det. Två personer klarar sig med en enda nyckel, som båda har. Att nyckeln delas mellan sändare och mottagare var svaret på en av förra årets tentafrågor. {#delad-nyckel}
 
 Det finns två sätt att angripa:
 
 | Angrepp | Hur det går till |
 |---|---|
-| **Cryptanalysis** | utnyttjar algoritmens egenskaper, kanske med kunskap om klartexten eller några par av klartext och ciphertext, för att få fram klartext eller nyckel |
+| **Cryptanalysis** {#cryptanalysis} | utnyttjar algoritmens egenskaper, kanske med kunskap om klartexten eller några par av klartext och ciphertext, för att få fram klartext eller nyckel |
 | **Brute-force attack** | provar alla möjliga nycklar tills resultatet blir begriplig klartext; i genomsnitt måste hälften av nycklarna prövas |
 
 Hittar angriparen nyckeln går alla meddelanden med den nyckeln att läsa, gamla som nya. Mot brute force hjälper en lång nyckel: DES:s nyckel är för kort i dag, medan nycklar på 128 bitar eller mer i praktiken inte går att knäcka med enbart brute force.
@@ -68,7 +68,7 @@ Hittar angriparen nyckeln går alla meddelanden med den nyckeln att läsa, gamla
 
 Kryptering skyddar mot passiva attacker, alltså avlyssning. Mot aktiva attacker, där någon förfalskar data eller transaktioner, behövs **message authentication**. Den kontrollerar att innehållet inte har ändrats och att avsändaren är äkta, ibland också att meddelandet inte har fördröjts och spelats upp igen (replay).
 
-**Message authentication code (MAC).** Sändaren räknar fram ett litet datablock ur meddelandet och en hemlig nyckel som bara sändaren och mottagaren delar. Mottagaren räknar om med samma nyckel och jämför. Stämmer koderna har meddelandet inte ändrats, och det kommer från avsändaren, eftersom ingen annan har nyckeln. MAC betyder här alltså inte mandatory access control från kapitlet om access control.
+**Message authentication code (MAC).** Sändaren räknar fram ett litet datablock ur meddelandet och en hemlig nyckel som bara sändaren och mottagaren delar. Mottagaren räknar om med samma nyckel och jämför. Stämmer koderna har meddelandet inte ändrats, och det kommer från avsändaren, eftersom ingen annan har nyckeln. MAC betyder här alltså inte mandatory access control från kapitlet om access control. {#mac}
 
 **Hash function.** En hashfunktion gör om ett meddelande av valfri storlek till ett **message digest** av fast längd, ett slags fingeravtryck. Till skillnad från en MAC tar den ingen hemlig nyckel. Hashvärdet skyddas i stället med kryptering eller med en delad hemlig nyckel som hashas tillsammans med meddelandet (**keyed hash MAC**, till exempel HMAC).
 
@@ -80,7 +80,7 @@ En hashfunktion ska fungera på data av alla storlekar, ge ett resultat av fast 
 |---|---|---|
 | **Preimage resistant** | **one-way** | utifrån en hashkod hitta ett meddelande som ger den |
 | **Second preimage resistant** | **weak collision resistant** | till ett givet meddelande hitta ett annat med samma hashkod |
-| **Collision resistant** | **strong collision resistant** | hitta något par av olika meddelanden med samma hashkod |
+| **Collision resistant** {#collision-resistant} | **strong collision resistant** | hitta något par av olika meddelanden med samma hashkod |
 
 - I weak är det ena meddelandet redan givet; i strong får angriparen välja båda fritt.
 - Hashfunktioner används också för att lagra lösenord som hashvärden (se kapitlet om user authentication) och för att upptäcka intrång: spara hashvärdet för varje fil och jämför senare.
@@ -93,16 +93,16 @@ En hashfunktion ska fungera på data av alla storlekar, ge ett resultat av fast 
 Beståndsdelarna är sex: plaintext, encryption algorithm, public key, private key, ciphertext och decryption algorithm. Skillnaden mot symmetrisk kryptering är att nyckeln har blivit ett par.
 
 1. Varje användare skapar ett eget nyckelpar och lägger den publika nyckeln i ett offentligt register. Den privata behåller ägaren.
-2. Bob vill skicka något som bara Alice ska kunna läsa. Han krypterar med **Alices publika nyckel**.
+2. Bob vill skicka något som bara Alice ska kunna läsa. Han krypterar med **Alices publika nyckel**. {#krypterar-till-alice}
 3. Alice dekrypterar med sin privata nyckel. Ingen annan kan, eftersom bara Alice har den.
 
-De privata nycklarna skapas lokalt och behöver aldrig skickas till någon. Att den publika nyckeln är känd av alla och används för att kryptera till mottagaren var svaret på en av förra årets tentafrågor.
+De privata nycklarna skapas lokalt och behöver aldrig skickas till någon. Att den publika nyckeln är känd av alla och används för att kryptera till mottagaren var svaret på en av förra årets tentafrågor. {#publik-nyckel}
 
 Paret fungerar också åt andra hållet. Krypterar någon med sin egen privata nyckel kan alla med den publika nyckeln dekryptera. Det ger ingen sekretess, men visar vem som har krypterat.
 
 **Private key och secret key** är inte samma sak. Båda hålls hemliga, men en secret key är den nyckel två parter delar i symmetrisk kryptering, medan en private key är den halva av ett nyckelpar som bara ägaren känner.
 
-Boken rättar tre missuppfattningar: public-key-kryptering är inte i sig säkrare, den har inte gjort symmetrisk kryptering överflödig (den kräver mycket mer beräkningar) och den gör inte nyckeldistributionen enkel.
+Boken rättar tre missuppfattningar: public-key-kryptering är inte i sig säkrare, den har inte gjort symmetrisk kryptering överflödig (den kräver mycket mer beräkningar) och den gör inte nyckeldistributionen enkel. {#missuppfattningar}
 
 Boken delar in användningen i tre:
 
@@ -129,23 +129,23 @@ En digital signatur ger **ingen confidentiality**. Meddelandet skyddas mot ändr
 | Syfte | Avsändaren använder | Mottagaren använder |
 |---|---|---|
 | Sekretess med nyckelpar | mottagarens publika nyckel | sin egen privata nyckel |
-| Digital signatur | sin egen privata nyckel | avsändarens publika nyckel |
+| Digital signatur {#signatur-nycklar} | sin egen privata nyckel | avsändarens publika nyckel |
 | Symmetrisk kryptering och MAC | den delade hemliga nyckeln | samma delade hemliga nyckel |
 
 ## Certifikat, nyckelutbyte och digital envelope
 
 **Problemet:** vem som helst kan påstå att en publik nyckel är Bobs. Tills Bob upptäcker förfalskningen kan förfalskaren läsa allt som krypteras till Bob och använda den falska nyckeln för att utge sig för honom.
 
-**Lösningen** är ett public-key certificate: den publika nyckeln och ägarens användar-id, uppgifter om utfärdaren och hur länge certifikatet gäller, allt signerat av en betrodd tredje part. Oftast är det en certificate authority (CA), till exempel en myndighet eller en bank. CA:n signerar med sin privata nyckel, och den som vill använda nyckeln kontrollerar signaturen med CA:ns publika nyckel. Standardformatet heter **X.509** och används bland annat i TLS.
+**Lösningen** är ett public-key certificate: den publika nyckeln och ägarens användar-id, uppgifter om utfärdaren och hur länge certifikatet gäller, allt signerat av en betrodd tredje part. Oftast är det en certificate authority (CA), till exempel en myndighet eller en bank. CA:n signerar med sin privata nyckel, och den som vill använda nyckeln kontrollerar signaturen med CA:ns publika nyckel. Standardformatet heter **X.509** och används bland annat i TLS. {#certifikat}
 
 **Nyckelutbyte.** Symmetrisk kryptering kräver en delad hemlig nyckel för varje par av parter. Diffie–Hellman key exchange låter två parter komma överens om en sådan nyckel, men i sin enklaste form autentiserar den inte parterna.
 
-Därför är det sårbart för en **man-in-the-middle attack**, som boken förklarar i ett senare kapitel om public-key-kryptografi. Angriparen fångar upp utbytet och gör upp en nyckel med var och en av parterna. Båda tror att de pratar direkt med varandra, men angriparen kan läsa, och om hen vill ändra, allt de skickar. Skyddet är digitala signaturer och certifikat. Att angriparen fångar upp kommunikationen mellan två parter var svaret på en av förra årets tentafrågor.
+Därför är det sårbart för en **man-in-the-middle attack**, som boken förklarar i ett senare kapitel om public-key-kryptografi. Angriparen fångar upp utbytet och gör upp en nyckel med var och en av parterna. Båda tror att de pratar direkt med varandra, men angriparen kan läsa, och om hen vill ändra, allt de skickar. Skyddet är digitala signaturer och certifikat. Att angriparen fångar upp kommunikationen mellan två parter var svaret på en av förra årets tentafrågor. {#man-in-the-middle}
 
 En **digital envelope** skyddar ett meddelande utan att parterna först måste dela en nyckel:
 
 1. Bob skapar en slumpmässig symmetrisk engångsnyckel och krypterar meddelandet med den.
-2. Han krypterar engångsnyckeln med Alices publika nyckel.
+2. Han krypterar engångsnyckeln med Alices publika nyckel. {#envelope-nyckel}
 3. Han skickar båda till Alice.
 
 Bara Alice kan få fram engångsnyckeln och därmed läsa meddelandet. Har Bob hämtat Alices publika nyckel ur hennes certifikat vet han att den är äkta. Boken liknar det vid ett förseglat kuvert med ett osignerat brev.
@@ -204,7 +204,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok2-v16", topic: "bok2-krypto", difficulty: 1, ...variant("sak-16", "publik nyckel krypterar till mottagaren"),
+  { id: "sak-bok2-v16", topic: "bok2-krypto", anchor: "bok2#krypterar-till-alice", difficulty: 1, ...variant("sak-16", "publik nyckel krypterar till mottagaren"),
     question: "In public-key encryption, Bob wants to send Alice a message that only Alice can read. Which key does Bob encrypt it with?",
     options: [
       { text: "Alice's public key, which anyone may know", explain: "Den publika nyckeln får alla känna till och används för att kryptera till ägaren. Bara Alice kan sedan dekryptera, med sin privata nyckel." },
@@ -214,7 +214,7 @@ export const questions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-bok2-v17", topic: "bok2-krypto", difficulty: 1, ...variant("sak-17", "symmetrisk nyckel delas av sändare och mottagare"),
+  { id: "sak-bok2-v17", topic: "bok2-krypto", anchor: "bok2#delad-nyckel", difficulty: 1, ...variant("sak-17", "symmetrisk nyckel delas av sändare och mottagare"),
     question: "Two people want to communicate using a symmetric cipher. Which key arrangement do they need?",
     options: [
       { text: "A key pair each, one public and one private", explain: "Det är public-key-kryptering, där varje användare har ett eget nyckelpar." },
@@ -224,7 +224,7 @@ export const questions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-bok2-01", topic: "bok2-krypto", difficulty: 2,
+  { id: "sak-bok2-01", topic: "bok2-krypto", anchor: "bok2#cryptanalysis", difficulty: 2,
     question: "Which attack on symmetric encryption exploits the characteristics of the algorithm, perhaps using some known plaintext–ciphertext pairs?",
     options: [
       { text: "Brute-force attack", explain: "En brute-force attack provar alla nycklar en efter en och utnyttjar inga egenskaper hos algoritmen." },
@@ -234,7 +234,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 2 (cryptanalysis och brute force)", reviewed: false },
 
-  { id: "sak-bok2-02", topic: "bok2-krypto", difficulty: 2,
+  { id: "sak-bok2-02", topic: "bok2-krypto", anchor: "bok2#mac", difficulty: 2,
     question: "A message authentication code (MAC) is calculated from the message and what else?",
     options: [
       { text: "The receiver's public key", explain: "Med mottagarens publika nyckel krypterar man för sekretess. Den används inte för en MAC." },
@@ -244,7 +244,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 2 (message authentication code)", reviewed: false },
 
-  { id: "sak-bok2-03", topic: "bok2-krypto", difficulty: 3,
+  { id: "sak-bok2-03", topic: "bok2-krypto", anchor: "bok2#collision-resistant", difficulty: 3,
     question: "A hash function makes it infeasible to find any pair of different messages with the same hash value. What is this property called?",
     options: [
       { text: "One-way, or preimage resistant", explain: "One-way betyder att man inte kan gå från en hashkod tillbaka till ett meddelande som ger den." },
@@ -254,7 +254,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 2 (hashfunktionens egenskaper)", reviewed: false },
 
-  { id: "sak-bok2-04", topic: "bok2-krypto", difficulty: 2,
+  { id: "sak-bok2-04", topic: "bok2-krypto", anchor: "bok2#signatur-nycklar", difficulty: 2,
     question: "How is a digital signature created and checked?",
     options: [
       { text: "Signed with the sender's private key, checked with the sender's public key", explain: "Bara avsändaren har sin privata nyckel, så bara hen kan signera. Alla som har den publika nyckeln kan kontrollera signaturen." },
@@ -264,7 +264,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 2 (digital signatur)", reviewed: false },
 
-  { id: "sak-bok2-05", topic: "bok2-krypto", difficulty: 2,
+  { id: "sak-bok2-05", topic: "bok2-krypto", anchor: "bok2#certifikat", difficulty: 2,
     question: "What does a public-key certificate from a certificate authority (CA) do?",
     options: [
       { text: "Encrypts a one-time key with the receiver's public key", explain: "Det är en digital envelope, där engångsnyckeln skyddar själva meddelandet." },
@@ -274,7 +274,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 2 (public-key certificate)", reviewed: false },
 
-  { id: "sak-bok2-06", topic: "bok2-krypto", difficulty: 3,
+  { id: "sak-bok2-06", topic: "bok2-krypto", anchor: "bok2#envelope-nyckel", difficulty: 3,
     question: "Bob and Alice share no secret key. How does a digital envelope let Bob send Alice a confidential message?",
     options: [
       { text: "The whole message is encrypted with Bob's own private key", explain: "Då kan alla som har Bobs publika nyckel läsa meddelandet, så det ger ingen sekretess." },
@@ -284,7 +284,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 2 (digital envelope)", reviewed: false },
 
-  { id: "sak-bok2-v08", topic: "bok2-krypto", difficulty: 2, ...variant("sak-08", "man-in-the-middle vid nyckelutbyte"),
+  { id: "sak-bok2-v08", topic: "bok2-krypto", anchor: "bok2#man-in-the-middle", difficulty: 2, ...variant("sak-08", "man-in-the-middle vid nyckelutbyte"),
     question: "Alice and Bob run a key exchange that does not authenticate them. Darth intercepts it and sets up a separate key with each of them. What is this attack called?",
     options: [
       { text: "Man-in-the-middle attack", explain: "Darth sitter mellan Alice och Bob och kan läsa och ändra allt de skickar, medan båda tror att de pratar direkt med varandra. Skyddet är digitala signaturer och certifikat." },
@@ -293,7 +293,7 @@ export const questions = [
       { text: "A traffic analysis attack", explain: "Traffic analysis är passiv: angriparen ser vem som kommunicerar men ändrar ingenting. Darth deltar aktivt i nyckelutbytet." },
     ],
     correct: 0, reviewed: false },
-  { id: "sak-bok2-07", topic: "bok2-krypto", difficulty: 2,
+  { id: "sak-bok2-07", topic: "bok2-krypto", anchor: "bok2#missuppfattningar", difficulty: 2,
     question: "Why has public-key encryption not made symmetric encryption obsolete, according to the book?",
     options: [
       { text: "Public-key encryption is inherently more secure in every case", explain: "En missuppfattning som boken rättar: säkerheten beror på nyckellängden och hur mycket arbete det krävs att knäcka den, inte på typen av kryptering." },

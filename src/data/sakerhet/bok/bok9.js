@@ -23,7 +23,7 @@ export const chapter = {
 ## Kärnan
 
 - **En brandvägg är en gräns mellan säkerhetsdomäner,** till exempel mellan företagets nät och internet, och en enda kontrollpunkt för trafiken.
-- **Tre designmål:** all trafik går genom brandväggen, bara tillåten trafik släpps igenom, och brandväggen själv går inte att bryta sig igenom.
+- **Tre designmål:** all trafik går genom brandväggen, bara tillåten trafik släpps igenom, och brandväggen själv går inte att bryta sig igenom. {#tre-designmal}
 - **Brandväggen har gränser:** den skyddar inte mot trafik som går förbi den, inte fullt ut mot insiders och inte mot smittade enheter som bärs in.
 - **Fyra typer** skiljer sig i vad de tittar på: enskilda paket, förbindelser eller applikationens innehåll.
 - **Brandväggen kan sitta på olika ställen,** även virtuellt, och ofta finns en DMZ mellan en extern och en intern brandvägg.
@@ -33,7 +33,7 @@ export const chapter = {
 
 Organisationer måste vara uppkopplade mot internet, men samma uppkoppling låter omvärlden nå deras egna system. Att skydda varje dator för sig (**host-based security**) betyder att hundratals eller tusentals maskiner måste uppdateras så fort en brist upptäcks. Det är svårt och inte alltid kostnadseffektivt.
 
-En **firewall** (brandvägg) är komplementet. Den sätts mellan det interna nätet och internet och bildar en yttre mur, en **perimeter**. Mer allmänt är en brandvägg enligt boken "a boundary system that separates different security domains", alltså en gräns mellan säkerhetsdomäner, både inom och mellan organisationer. Det var svaret på en av förra årets tentafrågor.
+En **firewall** (brandvägg) är komplementet. Den sätts mellan det interna nätet och internet och bildar en yttre mur, en **perimeter**. Mer allmänt är en brandvägg enligt boken "a boundary system that separates different security domains", alltså en gräns mellan säkerhetsdomäner, både inom och mellan organisationer. Det var svaret på en av förra årets tentafrågor. {#sakerhetsdomaner}
 
 - Brandväggen ger en enda passage, en **choke point**, där skydd och loggning kan samlas.
 - Den är ett extra lager i **defense in depth**, ingen ersättning för skyddet på varje maskin.
@@ -63,17 +63,17 @@ Riktlinjerna **NIST SP 800-41** räknar upp fyra egenskaper som policyn kan filt
 
 **Det brandväggen kan:**
 
-- hålla obehöriga utanför det skyddade nätet vid en enda choke point
+- hålla obehöriga utanför det skyddade nätet vid en enda choke point {#obehoriga-utanfor}
 - hindra sårbara tjänster från att nås utifrån eller nå ut, och skydda mot vissa sorters förfalskade adresser (**IP address spoofing**)
 - vara platsen för loggning, larm och övervakning
-- bära funktioner som inte rör säkerhet, som adressöversättning (NAT), och vara plattform för en VPN
+- bära funktioner som inte rör säkerhet, som adressöversättning (NAT), och vara plattform för en VPN {#nat-vpn}
 
 **Det brandväggen inte kan:**
 
 - stoppa attacker som **går förbi** den, till exempel via en intern dator med eget mobilt bredband eller en direktförbindelse till en partnerorganisation
 - skydda fullt ut mot **interna hot:** en missnöjd anställd, eller en anställd som omedvetet hjälper en angripare
 - skydda ett dåligt säkrat **trådlöst nät**, som kan nås utifrån och där trafiken kan gå förbi en intern brandvägg
-- stoppa en **bärbar dator eller ett USB-minne** som smittats utanför nätet och sedan kopplas in innanför
+- stoppa en **bärbar dator eller ett USB-minne** som smittats utanför nätet och sedan kopplas in innanför {#smittad-enhet}
 
 Förra årets tentor frågade vad en brandvägg främst skyddar mot. Svaret var obehörig åtkomst till ett privat nät, inte insiders, svaga lösenord eller skadlig kod som redan är installerad.
 
@@ -82,9 +82,9 @@ Förra årets tentor frågade vad en brandvägg främst skyddar mot. Svaret var 
 | Typ | Vad den gör | För- och nackdelar |
 |---|---|---|
 | **Packet filtering firewall** | jämför varje IP-paket för sig med en regellista: adresser, portar, protokoll och gränssnitt | enkel och snabb, men ser inte applikationsdata, loggar lite och är lätt att konfigurera fel |
-| **Stateful packet inspection firewall** | som ett paketfilter, men för också en tabell över de TCP-förbindelser som är etablerade | släpper bara in paket som hör till en förbindelse i tabellen |
-| **Application-level gateway**, även **application proxy** | förmedlar trafiken för en viss applikation. Användaren autentiserar sig, och bara applikationer som gatewayen har proxykod för går igenom. | säkrare än paketfilter, kan stänga av enskilda funktioner och loggar lätt, men varje förbindelse kräver mer bearbetning |
-| **Circuit-level gateway**, även circuit-level proxy | sätter upp två TCP-förbindelser, en åt vardera hållet, och förmedlar data mellan dem utan att granska innehållet | säkerheten ligger i vilka förbindelser som tillåts |
+| **Stateful packet inspection firewall** {#stateful} | som ett paketfilter, men för också en tabell över de TCP-förbindelser som är etablerade | släpper bara in paket som hör till en förbindelse i tabellen |
+| **Application-level gateway**, även **application proxy** {#application-gateway} | förmedlar trafiken för en viss applikation. Användaren autentiserar sig, och bara applikationer som gatewayen har proxykod för går igenom. | säkrare än paketfilter, kan stänga av enskilda funktioner och loggar lätt, men varje förbindelse kräver mer bearbetning |
+| **Circuit-level gateway**, även circuit-level proxy {#circuit-level} | sätter upp två TCP-förbindelser, en åt vardera hållet, och förmedlar data mellan dem utan att granska innehållet | säkerheten ligger i vilka förbindelser som tillåts |
 
 **Paketfilter och stateful.** Ett paketfilter bedömer varje paket isolerat och måste därför lämna många portar öppna för att svaren på interna förbindelser ska komma in. En stateful brandvägg minns förbindelserna och släpper bara in det som passar en av dem.
 
@@ -109,7 +109,7 @@ Boken kallar det **firewall basing**:
 | **Network device firewall** | packet filtering och stateful inspection i routrar och switchar |
 | **Virtual firewall** | brandväggsfunktioner i en virtualiserad miljö (se nedan) |
 
-**Virtual firewall.** När servrar körs som virtuella maskiner på samma fysiska hårdvara går trafiken mellan dem aldrig ut på det fysiska nätet, så en extern brandvägg ser den inte. En **virtual firewall** ger brandväggsskydd åt trafiken mellan system i en virtualiserad miljö eller i molnet, utan att trafiken måste skickas ut till ett fysiskt separat nät med en traditionell brandvägg. Det var svaret på en av förra årets tentafrågor, där de felaktiga alternativen var ihopklippta av andra meningar, så läs varje alternativ till slutet.
+**Virtual firewall.** När servrar körs som virtuella maskiner på samma fysiska hårdvara går trafiken mellan dem aldrig ut på det fysiska nätet, så en extern brandvägg ser den inte. En **virtual firewall** ger brandväggsskydd åt trafiken mellan system i en virtualiserad miljö eller i molnet, utan att trafiken måste skickas ut till ett fysiskt separat nät med en traditionell brandvägg. Det var svaret på en av förra årets tentafrågor, där de felaktiga alternativen var ihopklippta av andra meningar, så läs varje alternativ till slutet. {#virtual-firewall}
 
 Skyddet kan ligga i en egen virtuell maskin som fungerar som bastion host (**VM bastion host**), i gästoperativsystemets egen brandvägg (**VM host-based firewall**) eller direkt i hypervisorn (**hypervisor firewall**). Hypervisorvarianten kan vara säkrare än de andra, eftersom den varken är en del av det virtuella nätet eller syns som en egen maskin.
 
@@ -120,7 +120,7 @@ En vanlig uppställning har två brandväggar:
 | Del | Vad den gör |
 |---|---|
 | **External firewall** | sitter vid nätets kant, innanför routern mot internet. Ger systemen i DMZ:n det skydd som passar deras behov av att nås utifrån, och ger resten av nätet ett grundskydd. |
-| **Demilitarized zone (DMZ)** | nätsegmentet mellan brandväggarna. Här står system som måste nås utifrån men ändå behöver skydd: företagets webbplats, e-postserver och DNS-server. |
+| **Demilitarized zone (DMZ)** {#dmz} | nätsegmentet mellan brandväggarna. Här står system som måste nås utifrån men ändå behöver skydd: företagets webbplats, e-postserver och DNS-server. |
 | **Internal firewall** | skyddar huvuddelen av det interna nätet |
 
 Den interna brandväggen har tre uppgifter:
@@ -136,7 +136,7 @@ Två begrepp till hör hit:
 
 ## Intrusion prevention och UTM
 
-En **intrusion detection system (IDS)** upptäcker misstänkt aktivitet och larmar (se kapitlet om intrusion detection). En **intrusion prevention system (IPS)**, även kallad IDPS, är en IDS som dessutom försöker **blockera eller förhindra** det den upptäcker. Precis som en IDS kan den använda **anomaly detection** (beteende som avviker från legitima användares) eller **signature/heuristic detection** (känt skadligt beteende).
+En **intrusion detection system (IDS)** upptäcker misstänkt aktivitet och larmar (se kapitlet om intrusion detection). En **intrusion prevention system (IPS)**, även kallad IDPS, är en IDS som dessutom försöker **blockera eller förhindra** det den upptäcker. Precis som en IDS kan den använda **anomaly detection** (beteende som avviker från legitima användares) eller **signature/heuristic detection** (känt skadligt beteende). {#ips}
 
 | Typ | Vad den gör |
 |---|---|
@@ -195,7 +195,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok9-v03", topic: "bok9-firewall", difficulty: 2, ...variant("sak-03", "brandväggen som gräns mellan säkerhetsdomäner"),
+  { id: "sak-bok9-v03", topic: "bok9-firewall", anchor: "bok9#sakerhetsdomaner", difficulty: 2, ...variant("sak-03", "brandväggen som gräns mellan säkerhetsdomäner"),
     question: "A company puts a firewall between its research network and its office network. Which description of a firewall does this fit?",
     options: [
       { text: "A boundary between security domains, even within one company", explain: "Boken definierar brandväggen som en gräns mellan säkerhetsdomäner, både inom och mellan organisationer. Interna brandväggar kan skydda delar av nätet från varandra." },
@@ -205,7 +205,7 @@ export const questions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-bok9-v10", topic: "bok9-firewall", difficulty: 2, ...variant("sak-10", "vad brandväggen skyddar mot och inte mot"),
+  { id: "sak-bok9-v10", topic: "bok9-firewall", anchor: "bok9#smittad-enhet", difficulty: 2, ...variant("sak-10", "vad brandväggen skyddar mot och inte mot"),
     question: "Which of these threats can a firewall at the network perimeter NOT fully protect against?",
     options: [
       { text: "Outsiders trying to reach hosts on the internal network", explain: "Att hålla obehöriga utifrån borta från det privata nätet är brandväggens huvuduppgift. Det var svaret på förra årets fråga." },
@@ -215,7 +215,7 @@ export const questions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-bok9-v26", topic: "bok9-firewall", difficulty: 2, ...variant("sak-26", "virtual firewall"),
+  { id: "sak-bok9-v26", topic: "bok9-firewall", anchor: "bok9#virtual-firewall", difficulty: 2, ...variant("sak-26", "virtual firewall"),
     question: "Which statement best describes what a virtual firewall does?",
     options: [
       { text: "It routes all traffic between VMs out to a separate physical firewall", explain: "Tvärtom: poängen är att trafiken mellan virtuella system inte behöver skickas ut till ett fysiskt separat nät med en traditionell brandvägg." },
@@ -225,7 +225,7 @@ export const questions = [
     ],
     correct: 1, reviewed: false },
 
-  { id: "sak-bok9-01", topic: "bok9-firewall", difficulty: 1,
+  { id: "sak-bok9-01", topic: "bok9-firewall", anchor: "bok9#tre-designmal", difficulty: 1,
     question: "Which of these is NOT one of the three design goals for a firewall?",
     options: [
       { text: "All traffic between inside and outside must pass through it", explain: "Designmål 1: andra vägar in i nätet blockeras, så att all trafik går genom brandväggen." },
@@ -235,7 +235,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 9 (brandväggens designmål)", reviewed: false },
 
-  { id: "sak-bok9-02", topic: "bok9-firewall", difficulty: 2,
+  { id: "sak-bok9-02", topic: "bok9-firewall", anchor: "bok9#stateful", difficulty: 2,
     question: "What does a stateful inspection firewall keep track of that a simple packet filter does not?",
     options: [
       { text: "Which application commands each user is allowed to run", explain: "Att tillåta bara vissa funktioner i en applikation kan en application-level gateway. Varken paketfilter eller stateful brandväggar ser applikationens kommandon." },
@@ -245,7 +245,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 9 (packet filter och stateful inspection)", reviewed: false },
 
-  { id: "sak-bok9-03", topic: "bok9-firewall", difficulty: 2,
+  { id: "sak-bok9-03", topic: "bok9-firewall", anchor: "bok9#circuit-level", difficulty: 2,
     question: "Which type of firewall sets up two TCP connections, one to each side, and relays data between them without examining the contents?",
     options: [
       { text: "Packet filtering firewall", explain: "Ett paketfilter bedömer varje paket mot en regellista och sätter inte upp några egna förbindelser." },
@@ -255,7 +255,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 9 (typer av brandväggar)", reviewed: false },
 
-  { id: "sak-bok9-04", topic: "bok9-firewall", difficulty: 1,
+  { id: "sak-bok9-04", topic: "bok9-firewall", anchor: "bok9#dmz", difficulty: 1,
     question: "A network has an external and an internal firewall. Which systems are usually placed in the DMZ between them?",
     options: [
       { text: "Public web, e-mail and DNS servers", explain: "I DMZ:n står system som måste nås utifrån men ändå behöver skydd, som företagets webbplats, e-postserver och DNS-server." },
@@ -265,7 +265,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 9 (DMZ)", reviewed: false },
 
-  { id: "sak-bok9-05", topic: "bok9-firewall", difficulty: 1,
+  { id: "sak-bok9-05", topic: "bok9-firewall", anchor: "bok9#ips", difficulty: 1,
     question: "How does an intrusion prevention system (IPS) differ from an intrusion detection system (IDS)?",
     options: [
       { text: "It works only on single hosts, never on whole networks", explain: "En IPS kan vara host-based, network-based eller distributed/hybrid, precis som en IDS." },
@@ -274,7 +274,7 @@ export const questions = [
       { text: "It raises alerts but leaves all of the traffic untouched", explain: "Det beskriver en IDS, som upptäcker och larmar men inte stoppar trafiken." }
     ],
     correct: 2, source: "Bokens kapitel 9 (intrusion prevention systems)", reviewed: false },
-  { id: "sak-bok9-06", topic: "bok9-firewall", difficulty: 2,
+  { id: "sak-bok9-06", topic: "bok9-firewall", anchor: "bok9#nat-vpn", difficulty: 2,
     question: "Besides filtering traffic, which role does the book say a firewall can have?",
     options: [
       { text: "Encrypting the data stored on internal file servers", explain: "Kryptering av lagrade data är en kontroll i datalagret, inte en brandväggsfunktion." },
@@ -284,7 +284,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 9 (vad brandväggen klarar)", reviewed: false },
 
-  { id: "sak-bok9-07", topic: "bok9-firewall", difficulty: 2,
+  { id: "sak-bok9-07", topic: "bok9-firewall", anchor: "bok9#application-gateway", difficulty: 2,
     question: "Which type of firewall relays the traffic of a specific application, can require the user to authenticate, and examines the application content?",
     options: [
       { text: "Packet filtering firewall", explain: "Ett paketfilter prövar varje paket efter adresser, portar och protokoll, utan att förstå applikationens innehåll." },

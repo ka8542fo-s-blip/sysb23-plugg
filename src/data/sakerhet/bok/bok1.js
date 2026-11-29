@@ -32,7 +32,7 @@ CIA-triaden känner du igen från Föreläsning 1. Boken definierar **computer s
 | Mål | Delbegrepp | Betydelse |
 |---|---|---|
 | Confidentiality | **data confidentiality** | privat eller konfidentiell information lämnas inte ut till obehöriga |
-| | **privacy** | individen styr vilken information om hen som samlas in och lagras, och vem som får se den |
+| {#privacy} | **privacy** | individen styr vilken information om hen som samlas in och lagras, och vem som får se den |
 | Integrity | **data integrity** | information och program ändras bara på ett bestämt och godkänt sätt |
 | | **system integrity** | systemet gör det det ska, utan avsiktlig eller oavsiktlig obehörig manipulation |
 | Availability | – | systemen svarar i tid, och behöriga användare nekas inte service |
@@ -44,13 +44,13 @@ Standarden **FIPS 199** beskriver målen genom vad en förlust innebär:
 | Förlust av | Innebär |
 |---|---|
 | confidentiality | obehörigt röjande av information |
-| integrity | obehörig ändring eller förstörelse av information |
+| integrity {#fips-integrity} | obehörig ändring eller förstörelse av information |
 | availability | avbrott i åtkomsten till information eller system |
 
 **Två mål till.** En del menar att CIA inte räcker och lägger till:
 
 - **Authenticity:** att något är äkta och går att kontrollera. Användaren är den hen säger sig vara, och indata kommer från en betrodd källa. FIPS 199 räknar authenticity till integrity.
-- **Accountability:** att varje handling går att spåra till just den aktör som utförde den. Systemet måste därför logga vad som händer, så att ett intrång kan utredas och knytas till en ansvarig. Det stöder bland annat **nonrepudiation**, att ingen kan förneka vad hen gjort.
+- **Accountability:** att varje handling går att spåra till just den aktör som utförde den. Systemet måste därför logga vad som händer, så att ett intrång kan utredas och knytas till en ansvarig. Det stöder bland annat **nonrepudiation**, att ingen kan förneka vad hen gjort. {#accountability}
 
 Båda ingår i definitionen av IT security management, se Föreläsning 2.
 
@@ -62,7 +62,7 @@ FIPS 199 graderar i tre nivåer vad en förlust av confidentiality, integrity el
 |---|---|---|
 | **Low** | limited | verksamheten klarar sina huvuduppgifter, men märkbart sämre; mindre skador och förluster |
 | **Moderate** | serious | huvuduppgifterna klaras, men betydligt sämre; betydande skador, men ingen förlust av liv |
-| **High** | severe or catastrophic | verksamheten klarar inte en eller flera av sina huvuduppgifter; stora skador, och människor kan dö eller skadas allvarligt |
+| **High** {#fips-high} | severe or catastrophic | verksamheten klarar inte en eller flera av sina huvuduppgifter; stora skador, och människor kan dö eller skadas allvarligt |
 
 Bokens exempel:
 
@@ -102,7 +102,7 @@ En **threat consequence** är vad ett lyckat angrepp leder till. Varje konsekven
 | Konsekvens | Vad som händer | Hotar | Threat actions |
 |---|---|---|---|
 | **Unauthorized disclosure** | någon får obehörig åtkomst till data | confidentiality | exposure, interception, inference, intrusion |
-| **Deception** | en behörig aktör får falska data och tror på dem | system integrity eller data integrity | masquerade, falsification, repudiation |
+| **Deception** {#deception} | en behörig aktör får falska data och tror på dem | system integrity eller data integrity | masquerade, falsification, repudiation |
 | **Disruption** | systemets tjänster avbryts eller hindras | availability eller system integrity | incapacitation, corruption, obstruction |
 | **Usurpation** | en obehörig tar kontroll över systemets tjänster | system integrity | misappropriation, misuse |
 
@@ -124,7 +124,7 @@ Handlingarna som är lättast att blanda ihop:
 |---|---|---|
 | Vad angriparen gör | avlyssnar eller övervakar, ändrar ingenting | ändrar dataströmmen eller skapar en falsk |
 | Typer | release of message contents, traffic analysis | replay, masquerade, modification of messages, denial of service |
-| Svår att | upptäcka | förhindra helt |
+| Svår att {#svår-att-upptäcka} | upptäcka | förhindra helt |
 | Försvaret | förebygga, oftast med kryptering | upptäcka och återhämta sig |
 
 Typerna en och en:
@@ -143,7 +143,7 @@ Boken listar tretton grundläggande designprinciper. De åtta första är de kla
 | Princip | Innebär |
 |---|---|
 | **Economy of mechanism** | skyddet ska vara så enkelt och litet som möjligt; då är det lättare att testa och har färre fel |
-| **Fail-safe defaults** | åtkomst bygger på tillstånd, inte på undantag: standardläget är ingen åtkomst |
+| **Fail-safe defaults** {#fail-safe-defaults} | åtkomst bygger på tillstånd, inte på undantag: standardläget är ingen åtkomst |
 | **Complete mediation** | varje åtkomst kontrolleras, i stället för att ett sparat beslut återanvänds |
 | **Open design** | konstruktionen är öppen för granskning, som krypteringsalgoritmer; bara nycklarna hålls hemliga |
 | **Separation of privilege** | flera villkor krävs för åtkomst, som lösenord plus smartkort (MFA, se Föreläsning 2) |
@@ -165,7 +165,7 @@ De fem nyare principerna:
 
 | | **Attack surface** | **Attack tree** |
 |---|---|---|
-| Vad det är | de sårbarheter i systemet som en angripare kan nå och utnyttja | en hierarki över sätten att nå ett angreppsmål |
+| Vad det är {#attack-surface} | de sårbarheter i systemet som en angripare kan nå och utnyttja | en hierarki över sätten att nå ett angreppsmål |
 | Indelning | network, software och human attack surface | roten är målet, grenarna delmål, löven sätt att starta attacken |
 | Används till | se var skydd behövs och göra ytan mindre | dokumentera attacker strukturerat och välja motåtgärder |
 
@@ -228,7 +228,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok1-v19", topic: "bok1-grunder", difficulty: 1, ...variant("sak-19", "integrity"),
+  { id: "sak-bok1-v19", topic: "bok1-grunder", anchor: "bok1#fips-integrity", difficulty: 1, ...variant("sak-19", "integrity"),
     question: "According to FIPS 199, what does a loss of integrity mean?",
     options: [
       { text: "Unauthorized disclosure of information to outsiders", explain: "Obehörigt röjande är förlust av confidentiality, inte integrity." },
@@ -238,7 +238,7 @@ export const questions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-bok1-v20", topic: "bok1-grunder", difficulty: 1, ...variant("sak-20", "confidentiality och privacy"),
+  { id: "sak-bok1-v20", topic: "bok1-grunder", anchor: "bok1#privacy", difficulty: 1, ...variant("sak-20", "confidentiality och privacy"),
     question: "In the book, privacy (individuals controlling what is collected and shared about them) is part of which security objective?",
     options: [
       { text: "Confidentiality", explain: "Boken delar confidentiality i data confidentiality och privacy." },
@@ -248,7 +248,7 @@ export const questions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-bok1-01", topic: "bok1-grunder", difficulty: 2,
+  { id: "sak-bok1-01", topic: "bok1-grunder", anchor: "bok1#accountability", difficulty: 2,
     question: "Which security goal requires that the actions of an entity can be traced uniquely to that entity?",
     options: [
       { text: "Authenticity", explain: "Authenticity gäller att användare och indata är äkta, inte att handlingar kan spåras i efterhand." },
@@ -258,7 +258,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 1 (authenticity och accountability)", reviewed: false },
 
-  { id: "sak-bok1-02", topic: "bok1-grunder", difficulty: 2,
+  { id: "sak-bok1-02", topic: "bok1-grunder", anchor: "bok1#fips-high", difficulty: 2,
     question: "Under FIPS 199, which impact level applies when a loss could leave an organization unable to perform one or more of its primary functions?",
     options: [
       { text: "The moderate impact level", explain: "Vid moderate klarar verksamheten fortfarande sina huvuduppgifter, men betydligt sämre." },
@@ -268,7 +268,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 1 (FIPS 199:s påverkansnivåer)", reviewed: false },
 
-  { id: "sak-bok1-03", topic: "bok1-grunder", difficulty: 2,
+  { id: "sak-bok1-03", topic: "bok1-grunder", anchor: "bok1#deception", difficulty: 2,
     question: "In RFC 4949's terms, masquerade, falsification and repudiation are threat actions that lead to which threat consequence?",
     options: [
       { text: "Disruption", explain: "Disruption orsakas av incapacitation, corruption och obstruction och hotar availability eller system integrity." },
@@ -278,7 +278,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 1 (hotkonsekvenser enligt RFC 4949)", reviewed: false },
 
-  { id: "sak-bok1-04", topic: "bok1-grunder", difficulty: 2,
+  { id: "sak-bok1-04", topic: "bok1-grunder", anchor: "bok1#svår-att-upptäcka", difficulty: 2,
     question: "Which statement about passive and active attacks matches the book?",
     options: [
       { text: "Passive attacks are hard to detect, so the emphasis is on prevention", explain: "Passiva attacker ändrar ingenting och märks därför inte, men kryptering kan oftast stoppa dem." },
@@ -288,7 +288,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 1 (passiva och aktiva attacker)", reviewed: false },
 
-  { id: "sak-bok1-05", topic: "bok1-grunder", difficulty: 2,
+  { id: "sak-bok1-05", topic: "bok1-grunder", anchor: "bok1#fail-safe-defaults", difficulty: 2,
     question: "Which design principle says that access decisions should rest on permission rather than exclusion, so that the default is no access?",
     options: [
       { text: "Least privilege", explain: "Least privilege gäller hur mycket var och en får: bara de behörigheter uppgiften kräver. Standardläget utan åtkomst är fail-safe defaults." },
@@ -298,7 +298,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 1 (designprinciperna)", reviewed: false },
 
-  { id: "sak-bok1-06", topic: "bok1-grunder", difficulty: 2,
+  { id: "sak-bok1-06", topic: "bok1-grunder", anchor: "bok1#attack-surface", difficulty: 2,
     question: "What does the book mean by an attack surface?",
     options: [
       { text: "A hierarchy of the ways an attacker could reach the attack goal", explain: "Det är ett attack tree: roten är angriparens mål och löven är sätt att starta attacken." },

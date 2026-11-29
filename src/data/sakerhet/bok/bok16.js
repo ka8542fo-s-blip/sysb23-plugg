@@ -31,11 +31,11 @@ export const chapter = {
 |---|---|---|
 | **Logical security** | – | datorbaserade data mot hot som kommer via mjukvara och kommunikation; det mesta av boken handlar om det |
 | **Physical security** | **infrastructure security** | informationssystemen som rymmer data, och människorna som använder, driver och underhåller dem |
-| **Premises security** | **corporate security**, **facilities security** | människor och egendom i ett helt område, en anläggning eller byggnad; krävs ofta av lagar och regler |
+| **Premises security** {#premises} | **corporate security**, **facilities security** | människor och egendom i ett helt område, en anläggning eller byggnad; krävs ofta av lagar och regler |
 
 - Physical security ska också hindra all fysisk åtkomst som kan undergräva den logiska säkerheten.
 - Premises security står bland annat för perimeterskydd, brandlarm, kameraövervakning och vakter.
-- **Kryptering hör till logical security**, inte till physical security. Att kryptering inte är en fysisk kontroll var svaret på en av förra årets tentafrågor. Ett biometriskt passersystem räknas däremot som fysiskt, eftersom det styr vem som kommer in i lokalen.
+- **Kryptering hör till logical security**, inte till physical security. Att kryptering inte är en fysisk kontroll var svaret på en av förra årets tentafrågor. Ett biometriskt passersystem räknas däremot som fysiskt, eftersom det styr vem som kommer in i lokalen. {#kryptering-logisk}
 
 Data center-modellen i Föreläsning 2 har physical och site security som två av sina fyra lager, med kontroller som biometriska läsare, serverburar och stängsel. Det här kapitlet säger vad de lagren ska skydda mot. Datacentrets nivåer enligt TIA-942 står i kapitlet om databas- och datacentersäkerhet. Hur mycket physical security ska få kosta avgörs med en riskbedömning, som i Föreläsning 2.
 
@@ -57,7 +57,7 @@ Det andra kravet är att **förhindra missbruk** av infrastrukturen som leder ti
 | Kategori | Omfattar | Exempel |
 |---|---|---|
 | **Environmental threats** | förhållanden i miljön som kan skada systemen och deras data eller avbryta driften | fel temperatur och fukt, brand och rök, vatten, kemiska, radiologiska och biologiska ämnen, damm, skadedjur och mögel |
-| **Technical threats** | elkraft och elektromagnetisk strålning | undervoltage, overvoltage, noise, elektromagnetisk störning |
+| **Technical threats** {#tekniska-hot} | elkraft och elektromagnetisk strålning | undervoltage, overvoltage, noise, elektromagnetisk störning |
 | **Human-caused threats** | hot som människor orsakar | obehörigt fysiskt tillträde, stöld, vandalism, missbruk |
 
 **Natural disasters** är en viktig, men inte den enda, källa till environmental threats: tornado, orkan, jordbävning, is- eller snöstorm, blixtnedslag och översvämning. De skiljer sig i förvarning, evakuering och varaktighet. En jordbävning kommer utan förvarning och kan göra störst skada.
@@ -69,7 +69,7 @@ Det andra kravet är att **förhindra missbruk** av infrastrukturen som leder ti
 | För varmt | utrustningen kan inte kyla sig och komponenter skadas, till exempel när ventilationen (HVAC) slutar fungera |
 | För kallt | utrustningen kan få **thermal shock** när den startas, så att kretskort spricker |
 | Hög fukt | korrosion, och kondens som kan ge kortslutning |
-| Låg fukt | statisk elektricitet; en urladdning från en människa kan skada elektroniken |
+| Låg fukt {#låg-fukt} | statisk elektricitet; en urladdning från en människa kan skada elektroniken |
 | Brand och rök | kanske det mest skrämmande hotet. Utöver lågorna skadar värmen, giftiga gaser, röken och vattnet från släckningen, och elen kan slås ut. |
 | Vatten | kortslutning, från läckande rör, nederbörd och till och med sprinklersystemet; översvämning är ovanligare men värre |
 | Kemiska, radiologiska och biologiska ämnen | främst en risk för personalen |
@@ -97,7 +97,7 @@ Människor är svårare att skydda sig mot än miljön och tekniken. Hoten är m
 | Hot | Innebär |
 |---|---|
 | **Unauthorized physical access** | obehöriga kommer in där de inte får vara, vilket kan leda vidare till stöld, vandalism eller missbruk |
-| **Theft** | stöld av utrustning och av data genom kopiering; även avlyssning (eavesdropping och wiretapping) räknas hit. Tjuven kan vara utomstående eller insider. |
+| **Theft** {#theft} | stöld av utrustning och av data genom kopiering; även avlyssning (eavesdropping och wiretapping) räknas hit. Tjuven kan vara utomstående eller insider. |
 | **Vandalism** | förstörelse av utrustning och data |
 | **Misuse** | behöriga använder resurserna på fel sätt, eller obehöriga använder dem över huvud taget |
 
@@ -112,7 +112,7 @@ En allmän åtgärd är molntjänster: ju mindre utrustning och data på plats, 
 | Rök | rökdetektorer i varje datorrum, under upphöjda golv och ovanför undertak |
 | Vatten | vattensensorer på golvet och under upphöjda golv som slår av strömmen automatiskt, och kända avstängningsventiler |
 | Damm och skadedjur | filterunderhåll, städning och skadedjursbekämpning |
-| Korta strömavbrott | en **uninterruptible power supply (UPS)** för varje kritisk enhet: ett batteri som håller strömmen i några minuter och också kan skydda mot överspänning och filtrera brus |
+| Korta strömavbrott {#ups} | en **uninterruptible power supply (UPS)** för varje kritisk enhet: ett batteri som håller strömmen i några minuter och också kan skydda mot överspänning och filtrera brus |
 | Längre avbrott och brownouts | reservkraft, till exempel en generator |
 | EMI | filter och skärmning |
 | Människor | physical access control |
@@ -121,7 +121,7 @@ En allmän åtgärd är molntjänster: ju mindre utrustning och data på plats, 
 
 1. Begränsa tillträdet till byggnaden. Det stoppar utomstående, men inte obehöriga anställda.
 2. Lås in resursen i ett skåp, ett kassaskåp eller ett rum.
-3. Bulta fast maskinen i något tungt. Det avskräcker från stöld, men inte från vandalism eller missbruk.
+3. Bulta fast maskinen i något tungt. Det avskräcker från stöld, men inte från vandalism eller missbruk. {#fastbultning}
 4. Skydda strömbrytaren med en säkerhetsanordning.
 5. Ge utrustningen en spårningsenhet, så att ett larm går om den förs ut eller så att den kan följas.
 
@@ -129,7 +129,7 @@ Skyddet ska också gälla kablage, el, ventilation, backupmedia och dokument, oc
 
 ## Återställning efter fysiska incidenter
 
-- **Redundans** är det viktigaste. Den ångrar inte ett brott mot confidentiality, som stulna data eller dokument, men den gör att förlorade data kan återställas.
+- **Redundans** är det viktigaste. Den ångrar inte ett brott mot confidentiality, som stulna data eller dokument, men den gör att förlorade data kan återställas. {#redundans}
 - Viktiga data bör finnas **off site**, uppdaterade så nära realtid som kostnaden motiverar, till exempel med krypterade backuper över ett privat nät eller internet.
 - I de mest kritiska fallen kan man ha en **hot site**: en anläggning på annan plats som kan ta över driften direkt, med en nästan aktuell kopia av data.
 - Vatten, rök och brand kan lämna farliga rester som måste saneras innan driften kan börja igen, ofta av utomstående specialister.
@@ -145,7 +145,7 @@ Physical security blir effektivare med en central plats för alla larm och centr
 
 Bokens exempel: Bob är inloggad på företagets trådlösa nät, men passersystemet säger att han aldrig gått in i byggnaden. Tillsammans tyder händelserna på att någon kapat hans konto.
 
-**PIV.** Integrationen kräver gemensamma standarder. Den amerikanska standarden **FIPS 201** definierar PIV för federalt anställda och konsulter, och den är en användbar riktlinje även för andra. Kärnan är **PIV-kortet**, ett smartkort med både kontakt och kontaktlöst gränssnitt. Det innehåller uppgifter om innehavaren, certifikat, kryptografiska nycklar, biometri och en PIN, och klarar därför upp till tre faktorer (se kapitlet om user authentication). Uppgifterna på kortet är digitalt signerade, så det går att kontrollera att de kommer från en betrodd källa och inte har ändrats.
+**PIV.** Integrationen kräver gemensamma standarder. Den amerikanska standarden **FIPS 201** definierar PIV för federalt anställda och konsulter, och den är en användbar riktlinje även för andra. Kärnan är **PIV-kortet**, ett smartkort med både kontakt och kontaktlöst gränssnitt. Det innehåller uppgifter om innehavaren, certifikat, kryptografiska nycklar, biometri och en PIN, och klarar därför upp till tre faktorer (se kapitlet om user authentication). Uppgifterna på kortet är digitalt signerade, så det går att kontrollera att de kommer från en betrodd källa och inte har ändrats. {#piv-kort}
 
 | Delsystem | Gör |
 |---|---|
@@ -162,7 +162,7 @@ En vinst med integrationen är att all åtkomst, till både lokaler och system, 
 | **Unrestricted** | inget säkerhetsintresse | – |
 | **Controlled** | buffertzon runt de känsligare områdena, bara för dem som har behov; att komma in ger ingen åtkomst till det skyddade | en |
 | **Limited** | nära det skyddade; fri rörelse här kan ge åtkomst, så eskort och andra begränsningar behövs. Tillträdet bygger ofta på grupp eller roll. | två |
-| **Exclusion** | innehåller det skyddade, så fri rörelse ger direkt åtkomst; bara individuell behörighet | tre |
+| **Exclusion** {#exclusion} | innehåller det skyddade, så fri rörelse ger direkt åtkomst; bara individuell behörighet | tre |
 
 I bokens modell ligger områdena inuti varandra, så att en ny faktor läggs till vid varje dörr.
 `,
@@ -209,7 +209,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok16-v06", topic: "bok16-fysisk", difficulty: 1, ...variant("sak-06", "fysisk eller logisk säkerhet"),
+  { id: "sak-bok16-v06", topic: "bok16-fysisk", anchor: "bok16#kryptering-logisk", difficulty: 1, ...variant("sak-06", "fysisk eller logisk säkerhet"),
     question: "The book separates logical security from physical security. Which of these measures is logical security?",
     options: [
       { text: "Bolting a server to a heavy object", explain: "Att bulta fast utrustningen är physical access control. Det avskräcker från stöld, men inte från vandalism eller missbruk." },
@@ -219,7 +219,7 @@ export const questions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-bok16-01", topic: "bok16-fysisk", difficulty: 1,
+  { id: "sak-bok16-01", topic: "bok16-fysisk", anchor: "bok16#tekniska-hot", difficulty: 1,
     question: "In the book's grouping of physical security threats, where do undervoltage, overvoltage and noise belong?",
     options: [
       { text: "Environmental threats", explain: "Environmental threats är förhållanden i miljön, som fel temperatur och fukt, brand och vatten." },
@@ -229,7 +229,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 16 (hotens tre kategorier)", reviewed: false },
 
-  { id: "sak-bok16-02", topic: "bok16-fysisk", difficulty: 2,
+  { id: "sak-bok16-02", topic: "bok16-fysisk", anchor: "bok16#låg-fukt", difficulty: 2,
     question: "According to the book, why is very low humidity a threat to computer equipment?",
     options: [
       { text: "Static electricity builds up and can damage circuits", explain: "Vid låg fukt blir statisk elektricitet ett problem, och en urladdning från en människa kan skada elektroniken." },
@@ -239,7 +239,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 16 (temperatur och fukt)", reviewed: false },
 
-  { id: "sak-bok16-03", topic: "bok16-fysisk", difficulty: 2,
+  { id: "sak-bok16-03", topic: "bok16-fysisk", anchor: "bok16#theft", difficulty: 2,
     question: "Among the book's human-caused physical threats, which category includes eavesdropping and wiretapping?",
     options: [
       { text: "Misuse of resources", explain: "Misuse är när behöriga använder resurserna på fel sätt, eller obehöriga använder dem alls." },
@@ -249,7 +249,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 16 (human-caused threats)", reviewed: false },
 
-  { id: "sak-bok16-04", topic: "bok16-fysisk", difficulty: 2,
+  { id: "sak-bok16-04", topic: "bok16-fysisk", anchor: "bok16#premises", difficulty: 2,
     question: "Which element of information system security protects the people and property of a whole facility, and is often required by law?",
     options: [
       { text: "Logical security", explain: "Logical security skyddar datorbaserade data mot hot via mjukvara och kommunikation." },
@@ -259,7 +259,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 16 (logical, physical och premises security)", reviewed: false },
 
-  { id: "sak-bok16-05", topic: "bok16-fysisk", difficulty: 1,
+  { id: "sak-bok16-05", topic: "bok16-fysisk", anchor: "bok16#redundans", difficulty: 1,
     question: "According to the book, what is the most essential element of recovery from physical security breaches?",
     options: [
       { text: "Redundancy, like off-site copies", explain: "Kopior av viktiga data på annan plats, eller en hot site, gör att förlorade data kan återställas. Redundans ångrar däremot inte en stöld av data." },
@@ -269,7 +269,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 16 (återställning)", reviewed: false },
 
-  { id: "sak-bok16-06", topic: "bok16-fysisk", difficulty: 2,
+  { id: "sak-bok16-06", topic: "bok16-fysisk", anchor: "bok16#exclusion", difficulty: 2,
     question: "In NIST SP 800-116, which protected area contains the security interest itself, so that uncontrolled movement gives direct access?",
     options: [
       { text: "Controlled area", explain: "Ett controlled area är en buffertzon där tillträdet i sig inte ger åtkomst till det skyddade. En faktor räcker." },
@@ -279,7 +279,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 16 (PACS och skyddade områden)", reviewed: false },
 
-  { id: "sak-bok16-07", topic: "bok16-fysisk", difficulty: 2,
+  { id: "sak-bok16-07", topic: "bok16-fysisk", anchor: "bok16#piv-kort", difficulty: 2,
     question: "What is a PIV card in the FIPS 201 standard?",
     options: [
       { text: "A magnetic-strip card that stores only a facility code", explain: "Vanliga passerkort har ofta bara ett kortnummer och en anläggningskod. PIV-kortets uppgifter är dessutom digitalt signerade." },
@@ -288,7 +288,7 @@ export const questions = [
       { text: "A certificate authority that signs the card data", explain: "En certificate authority signerar kortets uppgifter och ingår i systemets kärna, men den är inte själva kortet." },
     ],
     correct: 1, source: "Bokens kapitel 16 (PIV)", reviewed: false },
-  { id: "sak-bok16-08", topic: "bok16-fysisk", difficulty: 1,
+  { id: "sak-bok16-08", topic: "bok16-fysisk", anchor: "bok16#ups", difficulty: 1,
     question: "Which measure does the book recommend against short power interruptions, lasting seconds or minutes?",
     options: [
       { text: "A backup generator that powers the whole site", explain: "En generator är skyddet vid längre avbrott och brownouts. Den hinner inte ta över vid korta avbrott." },
@@ -298,7 +298,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 16 (åtgärder mot technical threats)", reviewed: false },
 
-  { id: "sak-bok16-09", topic: "bok16-fysisk", difficulty: 2,
+  { id: "sak-bok16-09", topic: "bok16-fysisk", anchor: "bok16#fastbultning", difficulty: 2,
     question: "In the book's layered physical access control, what does bolting a computer to a heavy object achieve?",
     options: [
       { text: "It stops theft, vandalism and misuse of the computer", explain: "Fastbultning gör datorn svår att flytta, men hindrar inte att den förstörs eller missbrukas på plats." },

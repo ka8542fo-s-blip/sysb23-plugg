@@ -42,6 +42,8 @@ export const examBank = [
   },
   {
     id: "sak-02",
+    // Egen anchor: varianten frågar om det som INTE är MFA.
+    anchor: "bok3#smartkort-fingeravtryck",
     question: "Which of the following is an example of multi-factor authentication?",
     options: [
       { text: "Username and password" },
@@ -101,6 +103,9 @@ export const examBank = [
   },
   {
     id: "sak-06",
+    // Egen anchor: svaret (kryptering är ingen fysisk kontroll) står i
+    // meningen under datacentermodellen, inte på varianternas rader.
+    anchor: "fo2#kryptering-datalagret",
     question: "Which of the following is NOT an example of a physical security control?",
     options: [
       { text: "Biometric access system" },
@@ -161,6 +166,8 @@ export const examBank = [
   },
   {
     id: "sak-10",
+    // Egen anchor: varianten gäller brandväggens begränsningar.
+    anchor: "bok9#obehoriga-utanfor",
     question: "What does a firewall primarily protect against?",
     options: [
       { text: "Weak password policies" },
@@ -176,6 +183,8 @@ export const examBank = [
   },
   {
     id: "sak-11",
+    // Egen anchor: varianten gäller boot sector infector.
+    anchor: "bok6#file-infector",
     question: "A virus that attaches itself to a legitimate program and can spread when the program is executed is called a:",
     options: [
       { text: "File infector virus" },
@@ -251,6 +260,8 @@ export const examBank = [
   },
   {
     id: "sak-16",
+    // Egen anchor: meningen om att den publika nyckeln är känd av alla.
+    anchor: "bok2#publik-nyckel",
     question: "What does the term \"public key\" refer to in public key cryptography?",
     options: [
       { text: "A key that is known by everyone and used to encrypt messages" },

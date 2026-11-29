@@ -45,7 +45,7 @@ Processen måste **upprepas**, eftersom tekniken och hotbilden ändras snabbt. D
 | Standard | Innehåll |
 |---|---|
 | **ISO/IEC 27000** | översikt och ordlista för serien |
-| **ISO/IEC 27001** | kraven på ett **information security management system (ISMS)**: hur det införs, drivs, övervakas och förbättras |
+| **ISO/IEC 27001** {#iso-27001} | kraven på ett **information security management system (ISMS)**: hur det införs, drivs, övervakas och förbättras |
 | **ISO/IEC 27002** | en **code of practice** med beprövade säkerhetskontroller (hette tidigare ISO 17799) |
 | **ISO/IEC 27005** | riktlinjer för riskhantering inom informationssäkerhet; ersätter delar av den äldre **ISO 13335** |
 
@@ -58,7 +58,7 @@ ISO 31000 betonar att riskhantering upprepas, och ISO 27005 tillämpar det på i
 | Steg | Vad som görs |
 |---|---|
 | **Plan** | ta fram policy, mål och rutiner, gör riskbedömningen och planera riskbehandlingen: välj kontroller eller acceptera risken |
-| **Do** | genomför planen för riskbehandlingen, alltså inför kontrollerna |
+| **Do** {#pdca-do} | genomför planen för riskbehandlingen, alltså inför kontrollerna |
 | **Check** | övervaka planen och håll den aktuell |
 | **Act** | förbättra processen efter incidenter, granskningar eller förändringar |
 
@@ -68,7 +68,7 @@ Sedan börjar cykeln om.
 
 | Begrepp | Anger |
 |---|---|
-| **Security objectives** | vilka resultat IT-säkerheten ska uppnå |
+| **Security objectives** {#mål-strategier-policy} | vilka resultat IT-säkerheten ska uppnå |
 | **Security strategies** | hur målen ska nås |
 | **Organizational security policy** | vad som behöver göras: målen, strategierna och processen för att nå dem |
 
@@ -76,7 +76,7 @@ Målen bygger på vilken roll IT spelar i verksamheten: vilka beslut hänger på
 
 Policyn är oftast en samling dokument. Den bör bland annat ta upp syfte och omfattning, lagkrav, säkerhetskraven, vem som ansvarar för vad, hur risk hanteras, utbildning, informationsklassning, kontinuitetsplanering, incidenthantering och hur policyn ses över. Listan är bredare än de tre delar Föreläsning 2 tar upp. Att policyn anger mål och ansvar var svaret på en av förra årets tentafrågor.
 
-Policyn behöver högsta ledningens fulla stöd, annars får säkerheten för lite resurser. Det övergripande ansvaret bör ligga på en person, en **organizational IT security officer**. Större organisationer har också **IT project security officers** för viktiga projekt och system.
+Policyn behöver högsta ledningens fulla stöd, annars får säkerheten för lite resurser. Det övergripande ansvaret bör ligga på en person, en **organizational IT security officer**. Större organisationer har också **IT project security officers** för viktiga projekt och system. {#ledningens-stöd}
 
 ## Fyra angreppssätt för riskbedömning
 
@@ -91,12 +91,12 @@ Att granska varje tillgång och varje tänkbar risk går inte, och alla risker k
 
 | Angreppssätt | Fördel | Nackdel |
 |---|---|---|
-| Baseline | billigt; samma åtgärder fungerar på många system | tar ingen hänsyn till organisationens egen riskexponering; nivån kan bli för hög eller för låg |
+| Baseline {#baseline-nackdel} | billigt; samma åtgärder fungerar på många system | tar ingen hänsyn till organisationens egen riskexponering; nivån kan bli för hög eller för låg |
 | Informal | snabbt och billigt; mer träffsäkert än baseline | risker kan missas, och resultatet färgas av analytikernas åsikter |
 | Detailed | grundligast och ger starkast motivering för kostnaderna | kostar mycket tid, resurser och expertis, och skyddet kan dröja |
 | Combined | rimligt skydd snabbt, och resurserna hamnar där de behövs | blir den översiktliga analysen fel kan viktiga system vara sårbara ett tag |
 
-**ISO 13335 anser att combined approach är mest kostnadseffektivt för de flesta organisationer.**
+**ISO 13335 anser att combined approach är mest kostnadseffektivt för de flesta organisationer.** {#combined}
 
 **Detailed Risk Approach** i Föreläsning 2 är samma sak som bokens detailed risk analysis. Boken nämner samma standarder för den: ISO 27005, ISO 31000, NIST SP 800-30 och SASN13, som i boken är en handbok om säkerhetsrisker från Standards Australia och Standards New Zealand.
 
@@ -112,7 +112,7 @@ Stegen liknar riskbedömningens fyra steg i Föreläsning 2, men boken börjar m
 | 4. **Evaluate risks** | jämför risknivån med vad organisationen accepterar |
 | 5. **Risk treatment** | bestäm vad som ska göras med de för höga riskerna |
 
-**Kontexten.** Organisationens riskexponering, lagkrav och analysens gränser bestäms. Högsta ledningen fastställer organisationens **risk appetite**, den risknivå den ser som acceptabel. En bank vill ofta ha låg risk, medan en tillverkare med en ny produkt kan ta större risker för att vinna försprång.
+**Kontexten.** Organisationens riskexponering, lagkrav och analysens gränser bestäms. Högsta ledningen fastställer organisationens **risk appetite**, den risknivå den ser som acceptabel. En bank vill ofta ha låg risk, medan en tillverkare med en ny produkt kan ta större risker för att vinna försprång. {#risk-appetite}
 
 **Tillgångarna.** En **asset** är allt som har värde för organisationen och behöver skyddas: hårdvara, mjukvara, data, dokumentation och människor. Säkerhetsexperterna intervjuar personalen för att hitta de viktigaste.
 
@@ -122,7 +122,7 @@ Stegen liknar riskbedömningens fyra steg i Föreläsning 2, men boken börjar m
 |---|---|
 | **Threat** | möjligheten att en **threat source** utnyttjar en sårbarhet i en tillgång och skadar ägaren |
 | **Vulnerability** | en brist eller svaghet i en tillgångs design, implementation eller drift som ett hot kan utnyttja |
-| **Risk** | sannolikheten att ett hot utnyttjar en sårbarhet, kombinerad med hur allvarliga följderna blir |
+| **Risk** {#risk-definition} | sannolikheten att ett hot utnyttjar en sårbarhet, kombinerad med hur allvarliga följderna blir |
 | **Control** | en åtgärd som gör sårbarheter svårare att utnyttja (se kapitlet om säkerhetskontroller, planer och rutiner) |
 
 En sårbarhet skadar inte i sig: **det är kombinationen av hot och sårbarhet som skapar en risk.** En threat source kan vara naturlig, som brand eller översvämning (se kapitlet om fysisk säkerhet och infrastruktur), eller mänsklig, och avsiktlig eller oavsiktlig.
@@ -135,7 +135,7 @@ Helst skulle risk räknas som sannolikhet × kostnad, men exakta värden går s�
 |---|---|---|
 | Anger | hur sannolikt det är att hotet inträffar och skadar | hur hårt organisationen drabbas om det inträffar |
 | Skala | Rare, Unlikely, Possible, Likely, Almost Certain | Insignificant, Minor, Moderate, Major, Catastrophic, Doomsday |
-| Bedöms av | den som gör riskanalysen (risk analyst) | tillgångarnas ägare och ledningen |
+| Bedöms av {#bedöms-av} | den som gör riskanalysen (risk analyst) | tillgångarnas ägare och ledningen |
 
 - **Consequence är oberoende av likelihood.** Ett sällsynt hot med allvarliga följder är ändå en risk.
 - Följden gäller **hela organisationen**, inte bara systemet. En server som brinner är en småsak om data finns på annat håll, men en katastrof om den hade de enda kopiorna.
@@ -154,7 +154,7 @@ Risker under den nivå organisationen accepterar godtas utan åtgärd; de över 
 | **Risk acceptance** | ledningen godtar en högre risk än vanligt, oftast för att åtgärden kostar för mycket, och tar ansvaret om den inträffar |
 | **Risk avoidance** | organisationen avstår från verksamheten eller systemet som skapar risken |
 | **Risk transfer** | ansvaret delas med en tredje part, genom försäkring, avtal eller partnerskap |
-| **Reduce consequence** | skadan blir mindre och återhämtningen snabb: backup på annan plats, disaster recovery plan, data på flera platser |
+| **Reduce consequence** {#reduce-consequence} | skadan blir mindre och återhämtningen snabb: backup på annan plats, disaster recovery plan, data på flera platser |
 | **Reduce likelihood** | sårbarheten blir svårare att utnyttja: brandväggar, access tokens, regler för lösenord |
 
 För de två sista väljs kontroller; hur det går till, och vad residual risk är, står i kapitlet om säkerhetskontroller, planer och rutiner. Blanda inte ihop alternativen med countermeasure matrix i Föreläsning 2 (deterrence, prevention, detection, remedies).
@@ -212,7 +212,7 @@ export const glossary = [
 const T = "bok14-riskhantering";
 
 export const questions = [
-  { id: "sak-bok14-01", topic: T, difficulty: 1,
+  { id: "sak-bok14-01", topic: T, anchor: "bok14#combined", difficulty: 1,
     question: "According to ISO 13335, which risk assessment approach is the most cost-effective for most organizations?",
     options: [
       { text: "Baseline approach", explain: "Baseline ger en grundnivå av kontroller till låg kostnad, men tar ingen hänsyn till organisationens egen riskexponering. Den passar små organisationer med små resurser." },
@@ -222,7 +222,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 14 (de fyra angreppssätten)", reviewed: false },
 
-  { id: "sak-bok14-02", topic: T, difficulty: 2,
+  { id: "sak-bok14-02", topic: T, anchor: "bok14#baseline-nackdel", difficulty: 2,
     question: "What is the major disadvantage of the baseline approach to risk assessment?",
     options: [
       { text: "It takes a lot of time, resources and expertise", explain: "Det är nackdelen med detailed risk analysis, som dessutom kan fördröja skyddet." },
@@ -232,7 +232,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 14 (baseline approach)", reviewed: false },
 
-  { id: "sak-bok14-03", topic: T, difficulty: 2,
+  { id: "sak-bok14-03", topic: T, anchor: "bok14#reduce-consequence", difficulty: 2,
     question: "Which of these is an example of the risk treatment alternative \"reduce consequence\"?",
     options: [
       { text: "Taking out insurance against a data breach", explain: "Försäkring är risk transfer: ansvaret för risken delas med en tredje part." },
@@ -242,7 +242,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 14 (riskbehandling)", reviewed: false },
 
-  { id: "sak-bok14-04", topic: T, difficulty: 2,
+  { id: "sak-bok14-04", topic: T, anchor: "bok14#pdca-do", difficulty: 2,
     question: "In the Plan-Do-Check-Act model for information security risk management, what happens in the Do step?",
     options: [
       { text: "The risk treatment plan is implemented", explain: "Do är att genomföra planen för riskbehandlingen, alltså att införa de valda kontrollerna." },
@@ -252,7 +252,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 14 (Plan-Do-Check-Act)", reviewed: false },
 
-  { id: "sak-bok14-05", topic: T, difficulty: 3,
+  { id: "sak-bok14-05", topic: T, anchor: "bok14#bedöms-av", difficulty: 3,
     question: "In a detailed risk analysis, who should decide how severe the consequence of a threat would be?",
     options: [
       { text: "The risk analyst doing the analysis", explain: "Den som gör riskanalysen bedömer likelihood. Consequence ska bygga på ägarnas och ledningens bedömning, inte analytikerns." },
@@ -262,7 +262,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 14 (likelihood och consequence)", reviewed: false },
 
-  { id: "sak-bok14-06", topic: T, difficulty: 2,
+  { id: "sak-bok14-06", topic: T, anchor: "bok14#iso-27001", difficulty: 2,
     question: "Which standard in the ISO 27000 series specifies the requirements for an information security management system (ISMS)?",
     options: [
       { text: "ISO/IEC 27002", explain: "ISO/IEC 27002 är en code of practice med beprövade säkerhetskontroller. Den hette tidigare ISO 17799." },
@@ -272,7 +272,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 14 (ISO 27000-serien)", reviewed: false },
 
-  { id: "sak-bok14-07", topic: T, difficulty: 1,
+  { id: "sak-bok14-07", topic: T, anchor: "bok14#risk-definition", difficulty: 1,
     question: "How does the book define risk in a security risk assessment?",
     options: [
       { text: "How likely a threat exploits a weakness, combined with the harm", explain: "Risk kombinerar sannolikheten att ett hot utnyttjar en sårbarhet med hur allvarliga följderna blir för ägaren." },
@@ -282,7 +282,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 14 (asset, threat, vulnerability, risk)", reviewed: false },
 
-  { id: "sak-bok14-08", topic: T, difficulty: 1,
+  { id: "sak-bok14-08", topic: T, anchor: "bok14#risk-appetite", difficulty: 1,
     question: "What is an organization's risk appetite?",
     options: [
       { text: "How likely it is that a threat occurs and causes harm", explain: "Det är likelihood, som bedöms på en skala från Rare till Almost Certain." },
@@ -291,7 +291,7 @@ export const questions = [
       { text: "How hard the organization is hit if a threat occurs", explain: "Det är consequence, som tillgångarnas ägare och ledningen bedömer." },
     ],
     correct: 1, source: "Bokens kapitel 14 (risk appetite)", reviewed: false },
-  { id: "sak-bok14-09", topic: "bok14-riskhantering", difficulty: 2,
+  { id: "sak-bok14-09", topic: "bok14-riskhantering", anchor: "bok14#mål-strategier-policy", difficulty: 2,
     question: "How do security objectives, security strategies and the organizational security policy differ in the book?",
     options: [
       { text: "Objectives: what to achieve; strategies: how; policy: what must be done", explain: "Målen anger vilka resultat IT-säkerheten ska uppnå, strategierna hur de ska nås, och policyn vad som behöver göras för att nå dem." },
@@ -301,7 +301,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 14 (organisationens mål och säkerhetspolicy)", reviewed: false },
 
-  { id: "sak-bok14-10", topic: "bok14-riskhantering", difficulty: 1,
+  { id: "sak-bok14-10", topic: "bok14-riskhantering", anchor: "bok14#ledningens-stöd", difficulty: 1,
     question: "Why does the book stress that the IT security policy needs full support from senior management?",
     options: [
       { text: "Because only managers may read the policy documents", explain: "Policyn ska tvärtom vara känd i organisationen, och de anställda ska följa den." },

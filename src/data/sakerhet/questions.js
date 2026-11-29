@@ -35,7 +35,7 @@ const variant = (id, what) => ({ variantOf: id, source: `Variant av en tentafrå
 
 const lectureQuestions = [
   // ── Föreläsning 1: informationssäkerhet i det digitala samhället ─────────
-  { id: "sak-fo1-01", topic: "digitalt", difficulty: 1,
+  { id: "sak-fo1-01", topic: "digitalt", anchor: "fo1#exempelfrågan", difficulty: 1,
     question: "Which is the Highest Industry Cost per Data Breach?",
     options: [
       { text: "Healthcare", explain: "I snitt 6,64 miljoner dollar per intrång enligt föreläsningens bild (IBM 2026)." },
@@ -45,7 +45,7 @@ const lectureQuestions = [
     ],
     correct: 0, source: "Föreläsning 1 (lärarens exempelfråga till tentan)", reviewed: false },
 
-  { id: "sak-fo1-02", topic: "digitalt", difficulty: 2,
+  { id: "sak-fo1-02", topic: "digitalt", anchor: "fo1#dyraste-bransch", difficulty: 2,
     question: "According to the lecture, what is the average cost of a data breach in healthcare?",
     options: [
       { text: "About $664,000 per breach", explain: "En tiondel av rätt belopp. Bilden säger 6,64 miljoner dollar." },
@@ -55,7 +55,7 @@ const lectureQuestions = [
     ],
     correct: 1, source: "Föreläsning 1 (What is at Stake?)", reviewed: false },
 
-  { id: "sak-fo1-03", topic: "digitalt", difficulty: 2,
+  { id: "sak-fo1-03", topic: "digitalt", anchor: "fo1#cyberbrottens-kostnad", difficulty: 2,
     question: "According to the lecture, what was cybercrime expected to cost the global economy in 2025?",
     options: [
       { text: "$1.05 trillion", explain: "En tiondel av rätt belopp." },
@@ -65,7 +65,7 @@ const lectureQuestions = [
     ],
     correct: 2, source: "Föreläsning 1 (What is at Stake?)", reviewed: false },
 
-  { id: "sak-fo1-04", topic: "digitalt", difficulty: 2,
+  { id: "sak-fo1-04", topic: "digitalt", anchor: "fo1#tre-decennier-av-förändring", difficulty: 2,
     question: "According to Castells, which of these is NOT one of the three big changes of the last three decades?",
     options: [
       { text: "The networked society", explain: "En av de tre: den nya sociala strukturen." },
@@ -75,7 +75,7 @@ const lectureQuestions = [
     ],
     correct: 3, source: "Föreläsning 1 (Castells 1996, 2009)", reviewed: false },
 
-  { id: "sak-fo1-05", topic: "digitalt", difficulty: 1,
+  { id: "sak-fo1-05", topic: "digitalt", anchor: "fo1#därför-cia-triaden", difficulty: 1,
     question: "Which three aspects make up the CIA triad (Wylder, 2004)?",
     options: [
       { text: "Confidentiality, integrity and authenticity", explain: "Authenticity är en egen egenskap i boken, inte ett av CIA:s tre ben." },
@@ -85,7 +85,7 @@ const lectureQuestions = [
     ],
     correct: 1, source: "Föreläsning 1 (Wylder 2004)", reviewed: false },
 
-  { id: "sak-fo1-06", topic: "digitalt", difficulty: 1,
+  { id: "sak-fo1-06", topic: "digitalt", anchor: "fo1#zuboff", difficulty: 1,
     question: "Which author does the lecture connect to surveillance capitalism (\"Google is watching you\")?",
     options: [
       { text: "Castells (2009)", explain: "Castells står för de tre förändringarna: nätverkssamhället, informationskapitalismen och internet." },
@@ -95,7 +95,7 @@ const lectureQuestions = [
     ],
     correct: 3, source: "Föreläsning 1 (de växande utmaningarna)", reviewed: false },
 
-  { id: "sak-fo1-07", topic: "digitalt", difficulty: 1,
+  { id: "sak-fo1-07", topic: "digitalt", anchor: "fo1#dean-webb", difficulty: 1,
     question: "Which rising challenge does the lecture connect to Dean & Webb (2011)?",
     options: [
       { text: "Information overload", explain: "Dean & Webb står för informationsöverflödet." },
@@ -105,7 +105,7 @@ const lectureQuestions = [
     ],
     correct: 0, source: "Föreläsning 1 (de växande utmaningarna)", reviewed: false },
 
-  { id: "sak-fo1-08", topic: "digitalt", difficulty: 2,
+  { id: "sak-fo1-08", topic: "digitalt", anchor: "fo1#internetanvändare", difficulty: 2,
     question: "About how many people used the internet in October 2026, according to the lecture?",
     options: [
       { text: "5.81 billion (69.9 %)", explain: "Det är antalet identiteter i sociala medier." },
@@ -115,7 +115,7 @@ const lectureQuestions = [
     ],
     correct: 2, source: "Föreläsning 1 (DataReportal oktober 2026)", reviewed: false },
 
-  { id: "sak-fo1-09", topic: "digitalt", difficulty: 2,
+  { id: "sak-fo1-09", topic: "digitalt", anchor: "fo1#utmaningarna-hänger-ihop", difficulty: 2,
     question: "What does Kandinsky's Composition VIII stand for in the lecture?",
     options: [
       { text: "Attacks always spread faster than the defences that are built against them", explain: "Föreläsningen säger inte det. Målningen står för att utmaningarna hänger ihop." },
@@ -126,7 +126,7 @@ const lectureQuestions = [
     correct: 1, source: "Föreläsning 1 (avslutningen)", reviewed: false },
 
   // ── Föreläsning 2: risk, tillit, privacy och zero trust ──────────────────
-  { id: "sak-fo2-v04", topic: "risk-privacy", difficulty: 2, ...variant("sak-04", "RTO"),
+  { id: "sak-fo2-v04", topic: "risk-privacy", anchor: "fo2#rto", difficulty: 2, ...variant("sak-04", "RTO"),
     question: "The lecture says post-attack disruption complicates the Recovery Time Objective (RTO). What does an RTO set?",
     options: [
       { text: "How quickly an incident must be detected and fully analysed", explain: "Det är Detection and Analysis, det första steget i incidenthanteringen." },
@@ -136,7 +136,7 @@ const lectureQuestions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-fo2-v05", topic: "risk-privacy", difficulty: 2, ...variant("sak-05", "incidenthantering"),
+  { id: "sak-fo2-v05", topic: "risk-privacy", anchor: "fo2#incidentstegen", difficulty: 2, ...variant("sak-05", "incidenthantering"),
     question: "An incident has just been detected and analysed. Which step of the incident response plan comes next?",
     options: [
       { text: "Recovery of the systems", explain: "Återställningen kommer sist, efter containment och eradication." },
@@ -146,7 +146,7 @@ const lectureQuestions = [
     ],
     correct: 1, reviewed: false },
 
-  { id: "sak-fo2-v06", topic: "risk-privacy", difficulty: 1, ...variant("sak-06", "fysiska kontroller"),
+  { id: "sak-fo2-v06", topic: "risk-privacy", anchor: "fo2#physical-security", difficulty: 1, ...variant("sak-06", "fysiska kontroller"),
     question: "Which of these is a physical security control in the lecture's data center security model?",
     options: [
       { text: "AES-256 encryption and HSMs", explain: "Kryptering och HSM ligger i datalagret (data security), inte det fysiska." },
@@ -156,7 +156,7 @@ const lectureQuestions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-fo2-v07", topic: "risk-privacy", difficulty: 2, ...variant("sak-07", "säkerhetspolicy"),
+  { id: "sak-fo2-v07", topic: "risk-privacy", anchor: "fo2#policyns-syfte", difficulty: 2, ...variant("sak-07", "säkerhetspolicy"),
     question: "What is an organizational security policy mainly for?",
     options: [
       { text: "Detecting intrusions while they happen in the network", explain: "Det gör en IDS. Policyn anger mål och ansvar." },
@@ -166,7 +166,7 @@ const lectureQuestions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-fo2-v25", topic: "risk-privacy", difficulty: 3, ...variant("sak-25", "IT security management"),
+  { id: "sak-fo2-v25", topic: "risk-privacy", anchor: "fo2#it-security-management", difficulty: 3, ...variant("sak-25", "IT security management"),
     question: "IT security management aims to keep an organization's assets at which level of security?",
     options: [
       { text: "Appropriate levels, matched to the risks", explain: "Bokens definition säger \"appropriate levels\", alltså säkerhet anpassad efter risken." },
@@ -176,7 +176,7 @@ const lectureQuestions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-fo2-01", topic: "risk-privacy", difficulty: 2,
+  { id: "sak-fo2-01", topic: "risk-privacy", anchor: "fo2#riskstegens-ordning", difficulty: 2,
     question: "In which order do the four steps of the lecture's risk assessment process come?",
     options: [
       { text: "Threats, assets, mitigation, vulnerabilities", explain: "Man måste veta vilka tillgångar man har innan man kan modellera hoten mot dem." },
@@ -186,7 +186,7 @@ const lectureQuestions = [
     ],
     correct: 1, source: "Föreläsning 2 (RISK_ASSESSMENT_V2.0)", reviewed: false },
 
-  { id: "sak-fo2-02", topic: "risk-privacy", difficulty: 2,
+  { id: "sak-fo2-02", topic: "risk-privacy", anchor: "fo2#introna-kontroll", difficulty: 2,
     question: "According to Introna (1997), which of these is one of the three meanings of privacy?",
     options: [
       { text: "Control over company information", explain: "Introna talar om personlig information, inte företagets." },
@@ -196,7 +196,7 @@ const lectureQuestions = [
     ],
     correct: 1, source: "Föreläsning 2 (Introna 1997)", reviewed: false },
 
-  { id: "sak-fo2-03", topic: "risk-privacy", difficulty: 2,
+  { id: "sak-fo2-03", topic: "risk-privacy", anchor: "fo2#security-is-a-feeling-vs-security-is-a-reality", difficulty: 2,
     question: "What does Schneier's \"evolutionary trust\" figure in the lecture show?",
     options: [
       { text: "Trust grows steadily as security tools get better", explain: "Figuren visar ett kretslopp, ingen jämn tillväxt." },
@@ -206,7 +206,7 @@ const lectureQuestions = [
     ],
     correct: 3, source: "Föreläsning 2 (Schneier 2012)", reviewed: false },
 
-  { id: "sak-fo2-04", topic: "risk-privacy", difficulty: 2,
+  { id: "sak-fo2-04", topic: "risk-privacy", anchor: "fo2#site-security", difficulty: 2,
     question: "Which layer of the lecture's data center security model includes mantrap entries and bollards?",
     options: [
       { text: "Site security", explain: "Site security förstärker anläggningens yttre gräns och entréer — stängsel, vakter, pollare och mantrap-entréer. Frågan gäller föreläsningens modell; boken lägger mantrap under physical security." },
@@ -216,7 +216,7 @@ const lectureQuestions = [
     ],
     correct: 0, source: "Föreläsning 2 (Data Center Security Model)", reviewed: false },
 
-  { id: "sak-fo2-05", topic: "risk-privacy", difficulty: 1,
+  { id: "sak-fo2-05", topic: "risk-privacy", anchor: "fo2#zero-trust", difficulty: 1,
     question: "In the lecture's zero trust \"circle of trust\", what lies at the very centre?",
     options: [
       { text: "Data security", explain: "Data security är lagret närmast mitten, men inte mitten själv." },
@@ -226,7 +226,7 @@ const lectureQuestions = [
     ],
     correct: 3, source: "Föreläsning 2 (Zero Trust Methodology)", reviewed: false },
 
-  { id: "sak-fo2-06", topic: "risk-privacy", difficulty: 2,
+  { id: "sak-fo2-06", topic: "risk-privacy", anchor: "fo2#nis2", difficulty: 2,
     question: "According to the lecture, what is NIS2?",
     options: [
       { text: "Guidance on information security risk management", explain: "Det är ISO/IEC 27005." },
@@ -236,7 +236,7 @@ const lectureQuestions = [
     ],
     correct: 1, source: "Föreläsning 2 (Security Standards & Frameworks)", reviewed: false },
 
-  { id: "sak-fo2-07", topic: "risk-privacy", difficulty: 1,
+  { id: "sak-fo2-07", topic: "risk-privacy", anchor: "fo2#tredje-största-ekonomin", difficulty: 1,
     question: "If cybercrime were measured as a country, what would it be according to the lecture?",
     options: [
       { text: "The world's largest economy, well ahead of the U.S. and China", explain: "Bilden säger tredje störst, efter USA och Kina." },
@@ -246,7 +246,7 @@ const lectureQuestions = [
     ],
     correct: 2, source: "Föreläsning 2 (The Hack Apocalyps)", reviewed: false },
 
-  { id: "sak-fo2-08", topic: "risk-privacy", difficulty: 2,
+  { id: "sak-fo2-08", topic: "risk-privacy", anchor: "fo2#doomsday", difficulty: 2,
     question: "On the lecture's risk consequence scale, which rating means \"multiple and continuous security breaches\" with undetermined duration?",
     options: [
       { text: "4 – Major", explain: "Major är pågående systematiska intrång, upp till två månader." },
@@ -256,7 +256,7 @@ const lectureQuestions = [
     ],
     correct: 2, source: "Föreläsning 2 (The Risk Consequence Likelihood)", reviewed: false },
 
-  { id: "sak-fo2-09", topic: "risk-privacy", difficulty: 3,
+  { id: "sak-fo2-09", topic: "risk-privacy", anchor: "fo2#countermeasure-matrix", difficulty: 3,
     question: "In Straub & Welke's model, which four categories make up the countermeasure matrix?",
     options: [
       { text: "Deterrence, prevention, detection and remedies", explain: "Matrisens rader är deterrence, prevention, detection och remedies." },
@@ -266,7 +266,7 @@ const lectureQuestions = [
     ],
     correct: 0, source: "Föreläsning 2 (Straub & Welke)", reviewed: false },
 
-  { id: "sak-fo2-10", topic: "risk-privacy", difficulty: 2,
+  { id: "sak-fo2-10", topic: "risk-privacy", anchor: "fo2#ats-poäng", difficulty: 2,
     question: "What can travellers find out about the risk score the Automated Targeting System (ATS) gives them?",
     options: [
       { text: "The score, but not how it was calculated", explain: "Inte ens poängen lämnas ut; den är konfidentiell." },
@@ -277,7 +277,7 @@ const lectureQuestions = [
     correct: 3, source: "Föreläsning 2 (ATS)", reviewed: false },
 
   // ── Gästföreläsningen: offensiv säkerhet ─────────────────────────────────
-  { id: "sak-alm-v12", topic: "offensiv", difficulty: 1, ...variant("sak-12", "penetrationstest"),
+  { id: "sak-alm-v12", topic: "offensiv", anchor: "alm#pentestets-mål", difficulty: 1, ...variant("sak-12", "penetrationstest"),
     question: "A company lets hired testers break into its systems before real attackers do. What is the main goal?",
     options: [
       { text: "To measure how the systems perform under heavy load", explain: "Det är ett lasttest, inte ett pentest." },
@@ -287,7 +287,7 @@ const lectureQuestions = [
     ],
     correct: 1, reviewed: false },
 
-  { id: "sak-alm-v21", topic: "offensiv", difficulty: 1, ...variant("sak-21", "Active Directory"),
+  { id: "sak-alm-v21", topic: "offensiv", anchor: "alm#active-directory", difficulty: 1, ...variant("sak-21", "Active Directory"),
     question: "In an internal network built around Active Directory, what does Active Directory manage?",
     options: [
       { text: "Traffic between the network and the internet", explain: "Trafiken vid nätverksgränsen filtreras av en brandvägg." },
@@ -297,7 +297,7 @@ const lectureQuestions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-alm-v22", topic: "offensiv", difficulty: 2, ...variant("sak-22", "webbsårbarheter"),
+  { id: "sak-alm-v22", topic: "offensiv", anchor: "alm#tre-vanliga-webbsårbarheter", difficulty: 2, ...variant("sak-22", "webbsårbarheter"),
     question: "Which of these is a common web application vulnerability in the OWASP Top 10?",
     options: [
       { text: "Cross-site scripting (XSS)", explain: "XSS är en av de tre webbsårbarheter gästföreläsningen visade, med broken access control och SQL injection." },
@@ -307,7 +307,7 @@ const lectureQuestions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-alm-01", topic: "offensiv", difficulty: 1,
+  { id: "sak-alm-01", topic: "offensiv", anchor: "alm#govern", difficulty: 1,
     question: "Which NIST function sits in the centre and sets the strategy, policies and responsibilities?",
     options: [
       { text: "Identify", explain: "Identify tar reda på vilka tillgångar som behöver skydd." },
@@ -317,7 +317,7 @@ const lectureQuestions = [
     ],
     correct: 2, source: "Gästföreläsningen (NIST:s sex funktioner)", reviewed: false },
 
-  { id: "sak-alm-02", topic: "offensiv", difficulty: 2,
+  { id: "sak-alm-02", topic: "offensiv", anchor: "alm#purple-team", difficulty: 2,
     question: "Which offensive activity did the guest lecture connect to the Detect function?",
     options: [
       { text: "Threat modeling", explain: "Threat modeling hör till Identify." },
@@ -327,7 +327,7 @@ const lectureQuestions = [
     ],
     correct: 1, source: "Gästföreläsningen (offense informs defense)", reviewed: false },
 
-  { id: "sak-alm-03", topic: "offensiv", difficulty: 2,
+  { id: "sak-alm-03", topic: "offensiv", anchor: "alm#tabletop", difficulty: 2,
     question: "Which activity walks through a disruptive attack scenario to test business continuity and recovery decisions?",
     options: [
       { text: "Red team exercise", explain: "Red team är en fullskalig attack som prövar skydd, detektering och incidenthantering tillsammans." },
@@ -337,7 +337,7 @@ const lectureQuestions = [
     ],
     correct: 3, source: "Gästföreläsningen (offense informs defense)", reviewed: false },
 
-  { id: "sak-alm-04", topic: "offensiv", difficulty: 2,
+  { id: "sak-alm-04", topic: "offensiv", anchor: "alm#privilege-escalation", difficulty: 2,
     question: "In the anatomy of a cyber attack, what is \"privilege escalation\"?",
     options: [
       { text: "Keeping access to the environment over time", explain: "Det är persistence, steg 4." },
@@ -347,7 +347,7 @@ const lectureQuestions = [
     ],
     correct: 2, source: "Gästföreläsningen (anatomy of a cyber attack)", reviewed: false },
 
-  { id: "sak-alm-05", topic: "offensiv", difficulty: 2,
+  { id: "sak-alm-05", topic: "offensiv", anchor: "alm#sqli", difficulty: 2,
     question: "Besides prepared statements, which fix against SQL injection did the guest lecture recommend?",
     options: [
       { text: "Allowlist expected input", explain: "\"Use prepared statements / Allowlist expected input\"." },
@@ -357,7 +357,7 @@ const lectureQuestions = [
     ],
     correct: 0, source: "Gästföreläsningen (SQL injection)", reviewed: false },
 
-  { id: "sak-alm-06", topic: "offensiv", difficulty: 2,
+  { id: "sak-alm-06", topic: "offensiv", anchor: "alm#identity-security", difficulty: 2,
     question: "What did the guest lecture mean by \"cloud security is identity security\"?",
     options: [
       { text: "The cloud provider is responsible for all of the security in the cloud", explain: "Leverantören skyddar plattformen, men konfigurationen och data är kundens ansvar." },
@@ -367,7 +367,7 @@ const lectureQuestions = [
     ],
     correct: 1, source: "Gästföreläsningen (cloud security)", reviewed: false },
 
-  { id: "sak-alm-07", topic: "offensiv", difficulty: 1,
+  { id: "sak-alm-07", topic: "offensiv", anchor: "alm#tillstånd", difficulty: 1,
     question: "According to the guest lecture, what must always be in place before security testing?",
     options: [
       { text: "A completed ISO 27005 risk analysis", explain: "Föreläsningen kräver tillstånd, inte en viss riskanalys." },

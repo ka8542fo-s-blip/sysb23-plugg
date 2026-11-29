@@ -63,19 +63,19 @@ Attackerna delas in i tre klasser:
 
 | Klass | Hur angriparen får ut data | Typer |
 |---|---|---|
-| **Inband attack** | i samma kanal som injektionen; resultatet visas direkt på webbsidan | tautology, end-of-line comment, piggybacked queries |
+| **Inband attack** {#inband} | i samma kanal som injektionen; resultatet visas direkt på webbsidan | tautology, end-of-line comment, piggybacked queries |
 | **Inferential attack** | inga data överförs; angriparen skickar särskilda frågor och drar slutsatser av hur servern beter sig | illegal/logically incorrect queries, blind SQL injection |
 | **Out-of-band attack** | i en annan kanal, till exempel ett mejl med frågans resultat; används när servern fritt får skicka trafik utåt | |
 
 | Typ | Vad angriparen gör |
 |---|---|
-| **Tautology** | gör ett villkor alltid sant, så att alla rader returneras, till exempel förbi en lösenordskontroll |
+| **Tautology** {#tautology} | gör ett villkor alltid sant, så att alla rader returneras, till exempel förbi en lösenordskontroll |
 | **End-of-line comment** | sätter en kommentar efter sin indata, så att resten av den legitima frågan inte körs |
 | **Piggybacked queries** | lägger egna frågor efter den avsedda i samma sträng |
 | **Illegal/logically incorrect queries** | framkallar fel; utförliga felsidor avslöjar databasens typ och struktur inför andra attacker |
 | **Blind SQL injection** | ställer sant/falskt-frågor och ser hur sidan reagerar |
 
-**Blind SQL injection** låter enligt boken angripare "infer the data present in a database system" även när systemet inte visar några felmeddelanden. Är det injicerade påståendet sant fungerar sidan som vanligt; är det falskt ser sidan annorlunda ut, fast utan felmeddelande. Det var svaret på en av förra årets tentafrågor (på tentan felstavat "bling SQL injection"). Skillnaden mot illegal queries är just felmeddelandena: där läcker de, i blind SQL injection finns inga.
+**Blind SQL injection** låter enligt boken angripare "infer the data present in a database system" även när systemet inte visar några felmeddelanden. Är det injicerade påståendet sant fungerar sidan som vanligt; är det falskt ser sidan annorlunda ut, fast utan felmeddelande. Det var svaret på en av förra årets tentafrågor (på tentan felstavat "bling SQL injection"). Skillnaden mot illegal queries är just felmeddelandena: där läcker de, i blind SQL injection finns inga. {#blind-sql-injection}
 
 ## Motåtgärder mot SQL injection
 
@@ -87,7 +87,7 @@ Attackerna är så många och varierade att ingen enskild åtgärd räcker. Boke
 | **Detection** | upptäcker attacker | signature-based (kända attackmönster), anomaly-based (avvikelser från normalt beteende), code analysis (en testsvit av SQLi-attacker) |
 | **Run-time prevention** | kontrollerar frågorna medan systemet kör | jämför varje fråga med en modell av förväntade frågor |
 
-**Parameterized query insertion** är det som gästföreläsningen kallade **prepared statements**: utvecklaren anger frågans struktur och skickar värdena separat, så att indata inte kan ändra strukturen. Det var svaret på en av förra årets tentafrågor. De felaktiga alternativen var att kryptera frågorna, ta automatisk backup och stänga av loggningen, och inget av dem påverkar hur frågan tolkas.
+**Parameterized query insertion** är det som gästföreläsningen kallade **prepared statements**: utvecklaren anger frågans struktur och skickar värdena separat, så att indata inte kan ändra strukturen. Det var svaret på en av förra årets tentafrågor. De felaktiga alternativen var att kryptera frågorna, ta automatisk backup och stänga av loggningen, och inget av dem påverkar hur frågan tolkas. {#prepared-statements}
 
 ## Åtkomstkontroll i databasen
 
@@ -103,13 +103,13 @@ Tre administrativa policyer:
 
 **GRANT och REVOKE.** SQL har två kommandon för rättigheter: GRANT ger rättigheter eller en roll, och REVOKE tar tillbaka dem. Typiska rättigheter är select, insert, update, delete och references. Med **grant option** får mottagaren själv ge rättigheten vidare.
 
-**Cascading authorizations.** Grant option gör att en rättighet kan spridas i en kedja av användare, och återkallelsen sprids på samma sätt. I de flesta system gäller: när A återkallar en rättighet försvinner också det som getts vidare, utom rättigheter som hade funnits även om A:s tilldelning aldrig skett.
+**Cascading authorizations.** Grant option gör att en rättighet kan spridas i en kedja av användare, och återkallelsen sprids på samma sätt. I de flesta system gäller: när A återkallar en rättighet försvinner också det som getts vidare, utom rättigheter som hade funnits även om A:s tilldelning aldrig skett. {#cascading-authorizations}
 
 **RBAC passar databaser.** En databas betjänar ofta dussintals applikationer, och varje uppgift kräver sina egna rättigheter. Roller gör administrationen enklare och säkrare än att ge varje användare alla rättigheter direkt (se Föreläsning 2 och kapitlet om access control).
 
 ## Inference
 
-**Inference** är att ställa frågor man har rätt att ställa och ur de tillåtna svaren dra slutsatser om information man inte har rätt till. Problemet uppstår när flera uppgifter tillsammans är känsligare än var för sig. Angriparen kan använda okänsliga data och **metadata**, alltså kunskap om samband mellan uppgifterna. Vägen som den skyddade informationen läcker genom kallas **inference channel**.
+**Inference** är att ställa frågor man har rätt att ställa och ur de tillåtna svaren dra slutsatser om information man inte har rätt till. Problemet uppstår när flera uppgifter tillsammans är känsligare än var för sig. Angriparen kan använda okänsliga data och **metadata**, alltså kunskap om samband mellan uppgifterna. Vägen som den skyddade informationen läcker genom kallas **inference channel**. {#inference-definition}
 
 **Exempel:** rollen Clerk får se namn och löner var för sig, men vem som har vilken lön får bara Administrator se. Läggs anställningsdatumet i lönetabellen uppstår en inference channel: anställningsdatum är lätt att ta reda på, så Clerk kan lista ut vems lönen är.
 
@@ -133,7 +133,7 @@ Databasen skyddas av flera lager: brandväggar, autentisering, allmän access co
 
 Två nackdelar:
 
-- **Key management:** behöriga användare och applikationer måste få nycklarna till just de delar de har rätt till, vilket är komplicerat när många använder databasen.
+- **Key management:** behöriga användare och applikationer måste få nycklarna till just de delar de har rätt till, vilket är komplicerat när många använder databasen. {#key-management}
 - **Inflexibility:** det blir svårare att söka bland posterna när databasen är krypterad.
 
 Läggs databasen ut hos en tjänsteleverantör kan den krypteras utan att leverantören får nycklarna; klienten krypterar frågorna och dekrypterar svaren.
@@ -152,7 +152,7 @@ Boken beskriver samma fyra lager som data center-modellen i Föreläsning 2: sit
 |---|---|---|
 | **1** | en enda väg för kraft och kyla, inga redundanta komponenter; störs av planerade och oplanerade händelser och måste stängas helt för underhåll | 99,671 % / 28,8 timmar |
 | **2** | en enda väg men med redundanta komponenter; underhåll av kraftvägen kräver driftstopp | 99,741 % / 22,0 timmar |
-| **3** | flera vägar för kraft och kyla men bara en aktiv; planerat underhåll utan avbrott, men oplanerade händelser stör fortfarande | 99,982 % / 1,6 timmar |
+| **3** {#tier-3} | flera vägar för kraft och kyla men bara en aktiv; planerat underhåll utan avbrott, men oplanerade händelser stör fortfarande | 99,982 % / 1,6 timmar |
 | **4** | flera aktiva vägar; planerat arbete stör inte, och anläggningen klarar minst en värsta tänkbara oplanerad händelse | 99,995 % / 0,4 timmar |
 `,
 };
@@ -205,7 +205,7 @@ export const glossary = [
 const T = "bok5-databas";
 
 export const questions = [
-  { id: "sak-bok5-v01", topic: T, difficulty: 1, ...variant("sak-01", "prepared statements mot SQL injection"),
+  { id: "sak-bok5-v01", topic: T, anchor: "bok5#prepared-statements", difficulty: 1, ...variant("sak-01", "prepared statements mot SQL injection"),
     question: "Which SQL injection countermeasure sends the query structure and the user's values separately, so input cannot change the query?",
     options: [
       { text: "Prepared statements (parameterized queries)", explain: "Bokens parameterized query insertion: strukturen anges först och värdena skickas för sig, så indata aldrig blir kod." },
@@ -215,7 +215,7 @@ export const questions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-bok5-v23", topic: T, difficulty: 2, ...variant("sak-23", "blind SQL injection som inferential attack"),
+  { id: "sak-bok5-v23", topic: T, anchor: "bok5#blind-sql-injection", difficulty: 2, ...variant("sak-23", "blind SQL injection som inferential attack"),
     question: "What characterizes a blind SQL injection attack?",
     options: [
       { text: "Descriptive error pages reveal the database structure", explain: "Det är illegal/logically incorrect queries. Där läcker felmeddelandena; i blind SQL injection visas inga." },
@@ -225,7 +225,7 @@ export const questions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-bok5-01", topic: T, difficulty: 2,
+  { id: "sak-bok5-01", topic: T, anchor: "bok5#inband", difficulty: 2,
     question: "In an inband SQL injection attack, how does the attacker get the data?",
     options: [
       { text: "Through another channel, such as an e-mail", explain: "Det är en out-of-band attack, som används när servern fritt får skicka trafik utåt." },
@@ -235,7 +235,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 5 (inband, inferential och out-of-band)", reviewed: false },
 
-  { id: "sak-bok5-02", topic: T, difficulty: 1,
+  { id: "sak-bok5-02", topic: T, anchor: "bok5#tautology", difficulty: 1,
     question: "Which type of SQL injection makes a condition in the query always true, so that every row is returned?",
     options: [
       { text: "Tautology attack", explain: "Villkoret blir en tautologi, alltid sant, till exempel så att en lösenordskontroll inte stoppar något." },
@@ -245,7 +245,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 5 (tautology)", reviewed: false },
 
-  { id: "sak-bok5-03", topic: T, difficulty: 2,
+  { id: "sak-bok5-03", topic: T, anchor: "bok5#inference-definition", difficulty: 2,
     question: "In database security, what is inference?",
     options: [
       { text: "Asking true/false questions through injected SQL", explain: "Det är blind SQL injection, en SQLi-attack. Inference kräver ingen injektion." },
@@ -255,7 +255,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 5 (inference)", reviewed: false },
 
-  { id: "sak-bok5-04", topic: T, difficulty: 2,
+  { id: "sak-bok5-04", topic: T, anchor: "bok5#key-management", difficulty: 2,
     question: "Which disadvantage of database encryption is about giving authorized users and applications the right decryption keys?",
     options: [
       { text: "The inflexibility problem", explain: "Inflexibility är den andra nackdelen: det blir svårare att söka bland krypterade poster." },
@@ -265,7 +265,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 5 (databaskryptering)", reviewed: false },
 
-  { id: "sak-bok5-05", topic: T, difficulty: 3,
+  { id: "sak-bok5-05", topic: T, anchor: "bok5#cascading-authorizations", difficulty: 3,
     question: "A user got an access right with the grant option and passed it on. What usually happens to the passed-on rights if the user's right is revoked?",
     options: [
       { text: "They remain, since only that one user's right is revoked", explain: "Återkallelsen sprids i kedjan, precis som tilldelningen gjorde." },
@@ -275,7 +275,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 5 (cascading authorizations)", reviewed: false },
 
-  { id: "sak-bok5-06", topic: T, difficulty: 2,
+  { id: "sak-bok5-06", topic: T, anchor: "bok5#tier-3", difficulty: 2,
     question: "Which TIA-942 data center tier allows planned maintenance without disruption, but can still be disrupted by unplanned events?",
     options: [
       { text: "Tier 1", explain: "En enda väg för kraft och kyla utan redundans; måste stängas helt för underhåll. 99,671 % tillgänglighet." },

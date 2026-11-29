@@ -36,7 +36,7 @@ De fem **essential characteristics**:
 | **Rapid elasticity** | resurserna utökas och minskas efter behov, till exempel många servrar under en uppgift |
 | **Measured service** | användningen (lagring, processorkraft, bandbredd) mäts automatiskt, så att både leverantör och kund ser den |
 | **On-demand self-service** | kunden tar själv fram resurser, som servertid och lagring, utan någon människa hos leverantören |
-| **Resource pooling** | leverantörens resurser delas mellan många kunder i en multi-tenant-modell; kunden vet oftast inte exakt var de finns |
+| **Resource pooling** {#resource-pooling} | leverantörens resurser delas mellan många kunder i en multi-tenant-modell; kunden vet oftast inte exakt var de finns |
 
 ## Tjänstemodellerna: SaaS, PaaS och IaaS
 
@@ -50,7 +50,7 @@ Leverantören står alltid för den fysiska infrastrukturen. Uppåt i stacken ta
 
 | | Leverantören sköter | Kunden sköter |
 |---|---|---|
-| **IaaS** | servrar, lagring, nät och anläggningen, plus hypervisorn som kör de virtuella maskinerna | operativsystem och applikationer, ibland vissa nätfunktioner som värdbrandväggar |
+| **IaaS** {#iaas-ansvar} | servrar, lagring, nät och anläggningen, plus hypervisorn som kör de virtuella maskinerna | operativsystem och applikationer, ibland vissa nätfunktioner som värdbrandväggar |
 | **PaaS** | dessutom körmiljö, databaser, bibliotek och annan middleware | sina egna applikationer: utveckla, testa, driftsätta och förvalta dem |
 | **SaaS** | dessutom applikationerna: driftsättning, konfiguration, underhåll och uppdateringar | användningen, och inställningar för de egna användarna |
 
@@ -62,7 +62,7 @@ Säkerhetsansvaret följer samma mönster. Kunderna ansvarar för säkerheten p�
 |---|---|---|
 | **Public cloud** | allmänheten eller en stor bransch; ägs av ett företag som säljer molntjänster | leverantören ansvarar för infrastrukturen och för kontrollen av data och drift; billigt, men säkerheten är den största oron |
 | **Private cloud** | en organisation, i dess egen IT-miljö; förvaltas internt eller av tredje part | främsta skälet är säkerhet, till exempel kontroll över var data lagras |
-| **Community cloud** | flera oberoende organisationer med liknande krav, till exempel inom vården | begränsad åtkomst som ett privat moln, delade resurser som ett publikt |
+| **Community cloud** {#community-cloud} | flera oberoende organisationer med liknande krav, till exempel inom vården | begränsad åtkomst som ett privat moln, delade resurser som ett publikt |
 | **Hybrid cloud** | två eller fler moln som förblir separata men binds samman så att data och applikationer kan flyttas | känsliga data i den privata delen, mindre känsliga i den publika |
 
 Bokens jämförelse i korthet:
@@ -98,7 +98,7 @@ Säkerhetskontrollerna i molnet liknar dem i all annan IT, men driftsformen ger 
 | Hot | Kärnan |
 |---|---|
 | **Abuse and nefarious use of cloud computing** | det är lätt att registrera sig, ibland gratis, så angripare använder molnet för spam, skadlig kod och DoS-attacker |
-| **Insecure interfaces and APIs** | kunderna sköter tjänsterna via leverantörens gränssnitt och API:er, så tjänstens säkerhet hänger på dem |
+| **Insecure interfaces and APIs** {#insecure-apis} | kunderna sköter tjänsterna via leverantörens gränssnitt och API:er, så tjänstens säkerhet hänger på dem |
 | **Malicious insiders** | kunden ger leverantören stort förtroende, och vissa roller, som leverantörens systemadministratörer, är högrisk |
 | **Shared technology issues** | IaaS-kunder delar komponenter, som processorcache, som inte byggts för att hålla kunder isolerade |
 | **Data loss or leakage** | för många kunder den allvarligaste följden av ett intrång |
@@ -116,11 +116,11 @@ Data kan förstöras på många sätt, till exempel om poster raderas utan backu
 | Upplägg | varje kund får en egen DBMS på en egen virtuell maskin | kunderna delar en färdig miljö, och varje kunds data märks med ett kund-id |
 | Kontroll | kunden styr själv roller, behörigheter och annan säkerhetsadministration | det ser ut som en egen instans, men kunden förlitar sig på att leverantören håller miljön säker |
 
-Data ska skyddas **at rest**, **in transit** och **in use**, och åtkomsten ska kontrolleras. För lagrade data är det ideala att kunden själv krypterar databasen och att leverantören aldrig får nyckeln. Då kan leverantören inte läsa data, men data kan fortfarande förstöras eller göras otillgängliga. Databaskryptering förklaras i kapitlet om databas- och datacentersäkerhet.
+Data ska skyddas **at rest**, **in transit** och **in use**, och åtkomsten ska kontrolleras. För lagrade data är det ideala att kunden själv krypterar databasen och att leverantören aldrig får nyckeln. Då kan leverantören inte läsa data, men data kan fortfarande förstöras eller göras otillgängliga. Databaskryptering förklaras i kapitlet om databas- och datacentersäkerhet. {#data-at-rest}
 
 ## Security as a service
 
-**Security as a service** är ett paket säkerhetstjänster från en leverantör som tar över mycket av säkerhetsansvaret från företaget. I molnet kallas det **cloud security as a service (SecaaS)** och är en del av leverantörens SaaS-utbud. Tjänsterna levereras via molnet, till molnbaserade system eller till kundens egna lokala system.
+**Security as a service** är ett paket säkerhetstjänster från en leverantör som tar över mycket av säkerhetsansvaret från företaget. I molnet kallas det **cloud security as a service (SecaaS)** och är en del av leverantörens SaaS-utbud. Tjänsterna levereras via molnet, till molnbaserade system eller till kundens egna lokala system. {#secaas}
 
 CSA delar in SecaaS i tio kategorier: identity and access management, data loss prevention, web security, e-mail security, security assessments, intrusion management, SIEM, encryption, business continuity and disaster recovery samt network security. De som är lättast att blanda ihop:
 
@@ -153,7 +153,7 @@ IoT delas i fyra nivåer, från enheterna in mot centrum:
 | Nivå | Vad som finns där |
 |---|---|
 | **Edge** | nätet av IoT-enheter, alltså sensorer och aktuatorer, och **gateways** som översätter mellan enheternas protokoll och näten ovanför |
-| **Fog** | bearbetning nära sensorerna, som gör stora dataflöden till information och minskar datamängden innan den lagras; kallas ibland edge computing level |
+| **Fog** {#fog} | bearbetning nära sensorerna, som gör stora dataflöden till information och minskar datamängden innan den lagras; kallas ibland edge computing level |
 | **Core** | stamnätet (**backbone network**) som förbinder utspridda fog-nät med varandra och med andra nät |
 | **Cloud** | lagring och bearbetning av de samlade datamängderna, och applikationerna som styr enheterna och analyserar data |
 
@@ -164,7 +164,7 @@ Fog är molnets motsats: molnet är centralt med hög latens, fog ligger ute vid
 Boken kallar IoT kanske det mest komplexa och outvecklade området inom nätsäkerhet. Mirai-attacken 2016 visade varför: ett botnät av hundratusentals kapade IoT-enheter störde internet på USA:s östkust (se kapitlet om denial-of-service-attacker).
 
 - **Enheter med små resurser** (constrained devices) har oftast inga säkerhetsfunktioner alls. En gateway kan skydda kommunikationen in mot de centrala systemen, men enheterna bakom den ligger utanför den skyddade zonen.
-- **Patching vulnerability:** inbyggda enheter är fulla av sårbarheter, och det finns inget bra sätt att patcha dem. Chiptillverkarna vill tillverka snabbt och billigt, enhetstillverkarna bryr sig om enhetens funktion, och slutanvändaren kan ofta inte patcha. Via en sensor kan en angripare mata in falska data, via en aktuator påverka maskiner.
+- **Patching vulnerability:** inbyggda enheter är fulla av sårbarheter, och det finns inget bra sätt att patcha dem. Chiptillverkarna vill tillverka snabbt och billigt, enhetstillverkarna bryr sig om enhetens funktion, och slutanvändaren kan ofta inte patcha. Via en sensor kan en angripare mata in falska data, via en aktuator påverka maskiner. {#patching}
 
 Standarden ITU-T Y.2066 sammanfattar säkerhetskraven: säker kommunikation, säker datahantering, säkra tjänster, samordnade säkerhetspolicyer, **mutual authentication and authorization** innan en enhet eller användare släpps in, och **security audit**, så att varje åtkomst går att spåra.
 
@@ -217,7 +217,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok13-v24", topic: "bok13-moln", difficulty: 1, ...variant("sak-24", "ett av CSA:s största molnhot"),
+  { id: "sak-bok13-v24", topic: "bok13-moln", anchor: "bok13#insecure-apis", difficulty: 1, ...variant("sak-24", "ett av CSA:s största molnhot"),
     question: "Which of these is on the Cloud Security Alliance's list of top cloud-specific security threats?",
     options: [
       { text: "Phishing e-mails sent to staff", explain: "Phishing hotar alla organisationer, med eller utan moln. Det är inget molnspecifikt hot och står inte på CSA:s lista." },
@@ -227,7 +227,7 @@ export const questions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-bok13-01", topic: "bok13-moln", difficulty: 1,
+  { id: "sak-bok13-01", topic: "bok13-moln", anchor: "bok13#resource-pooling", difficulty: 1,
     question: "Which essential characteristic of cloud computing means that the provider's resources are shared among many consumers and assigned dynamically, often without the consumer knowing their exact location?",
     options: [
       { text: "Resource pooling", explain: "Leverantörens resurser delas mellan många kunder i en multi-tenant-modell och fördelas efter efterfrågan." },
@@ -237,7 +237,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 13 (NIST:s väsentliga egenskaper)", reviewed: false },
 
-  { id: "sak-bok13-02", topic: "bok13-moln", difficulty: 2,
+  { id: "sak-bok13-02", topic: "bok13-moln", anchor: "bok13#iaas-ansvar", difficulty: 2,
     question: "In the infrastructure as a service (IaaS) model, what does the customer control?",
     options: [
       { text: "Only the use of the provider's finished applications", explain: "Det är SaaS, där leverantören sköter applikationerna och kunden bara använder dem och ställer in dem för sina användare." },
@@ -247,7 +247,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 13 (ansvaret i tjänstemodellerna)", reviewed: false },
 
-  { id: "sak-bok13-03", topic: "bok13-moln", difficulty: 2,
+  { id: "sak-bok13-03", topic: "bok13-moln", anchor: "bok13#community-cloud", difficulty: 2,
     question: "What characterizes a community cloud?",
     options: [
       { text: "It is run inside a single organization's own IT environment", explain: "Det är ett private cloud. Ett community cloud delas av flera oberoende organisationer." },
@@ -257,7 +257,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 13 (driftsmodellerna)", reviewed: false },
 
-  { id: "sak-bok13-04", topic: "bok13-moln", difficulty: 2,
+  { id: "sak-bok13-04", topic: "bok13-moln", anchor: "bok13#data-at-rest", difficulty: 2,
     question: "According to the book, what is the ideal protection for a client's data at rest in the cloud?",
     options: [
       { text: "The client encrypts it and the provider never gets the key", explain: "Så länge nyckeln är säker kan leverantören inte läsa data. Data kan ändå förstöras eller göras otillgängliga." },
@@ -267,7 +267,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 13 (dataskydd i molnet)", reviewed: false },
 
-  { id: "sak-bok13-05", topic: "bok13-moln", difficulty: 2,
+  { id: "sak-bok13-05", topic: "bok13-moln", anchor: "bok13#secaas", difficulty: 2,
     question: "What is cloud security as a service (SecaaS)?",
     options: [
       { text: "An independent party that audits cloud providers", explain: "Det är en cloud auditor, en av aktörerna i NIST:s referensarkitektur. Granskningar av tredje part är bara en av SecaaS-kategorierna." },
@@ -277,7 +277,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 13 (security as a service)", reviewed: false },
 
-  { id: "sak-bok13-06", topic: "bok13-moln", difficulty: 2,
+  { id: "sak-bok13-06", topic: "bok13-moln", anchor: "bok13#fog", difficulty: 2,
     question: "In the IoT, which level processes data close to the sensors, turning large data flows into smaller amounts of information for storage?",
     options: [
       { text: "The edge level", explain: "Edge är själva nätet av IoT-enheter och gateways. Fog kallas visserligen ibland edge computing level, men bearbetningen sker i fog-nivån." },
@@ -287,7 +287,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 13 (IoT:s nivåer)", reviewed: false },
 
-  { id: "sak-bok13-07", topic: "bok13-moln", difficulty: 2,
+  { id: "sak-bok13-07", topic: "bok13-moln", anchor: "bok13#patching", difficulty: 2,
     question: "What is meant by the patching vulnerability of IoT devices?",
     options: [
       { text: "Patches are often used to spread malware to the devices", explain: "Boken säger inget om att patchar sprider skadlig kod. Problemet är att patchar saknas eller inte går att installera." },

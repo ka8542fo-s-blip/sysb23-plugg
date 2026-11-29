@@ -43,7 +43,7 @@ I OWASP:s lista från 2021 över de största riskerna i webbapplikationer låg b
 - **Object:** en resurs vars åtkomst kontrolleras, till exempel filer, poster, kataloger, brevlådor och program.
 - **Access right:** hur ett subject får använda ett objekt. Typiska rättigheter är read, write, execute, delete, create och search. Write omfattar read.
 
-Enkla system delar in subjekten i tre klasser med olika rättigheter:
+Enkla system delar in subjekten i tre klasser med olika rättigheter: {#tre-klasser}
 
 | Klass | Vem |
 |---|---|
@@ -58,12 +58,12 @@ I UNIX syns klasserna direkt: varje fil har read-, write- och execute-bitar för
 | Policy | Beslutet bygger på | Vem eller vad bestämmer |
 |---|---|---|
 | **Discretionary access control (DAC)** | identiteten hos den som begär åtkomst, och regler om vad den får göra | den som har en rättighet, oftast ägaren, kan efter eget val ge andra åtkomst |
-| **Mandatory access control (MAC)** | **security labels** på resurserna (hur känsliga de är) jämförs med **security clearances** hos subjekten (vad de är behöriga till) | systemets regler; den som har clearance kan inte på eget initiativ släppa in någon annan |
+| **Mandatory access control (MAC)** {#mac-policy} | **security labels** på resurserna (hur känsliga de är) jämförs med **security clearances** hos subjekten (vad de är behöriga till) | systemets regler; den som har clearance kan inte på eget initiativ släppa in någon annan |
 | **Role-based access control (RBAC)** | rollerna användarna har, och regler om vad varje roll får göra | rättigheterna sitter på rollen; användarna tilldelas roller |
 | **Attribute-based access control (ABAC)** | attribut hos användaren, resursen och miljön | regler som prövar attributen vid varje begäran |
 
 - DAC är det traditionella sättet. MAC växte fram ur militärens krav på informationssäkerhet. RBAC och ABAC har blivit allt vanligare.
-- **I DAC är det ägaren som bestämmer.** Det var svaret på en av förra årets tentafrågor. "Discretionary" betyder just att den som har rättigheten själv väljer om andra ska få den.
+- **I DAC är det ägaren som bestämmer.** Det var svaret på en av förra årets tentafrågor. "Discretionary" betyder just att den som har rättigheten själv väljer om andra ska få den. {#discretionary}
 - **RBAC bygger på roller**, inte på användarens identitet. Det var också svaret på en av förra årets tentafrågor. De felaktiga alternativen var de andra policyerna: klassificeringsnivåer (MAC), identitet (DAC) och tid på dygnet (ett villkor i ABAC).
 
 ## DAC: access matrix, ACL och capability ticket
@@ -73,13 +73,13 @@ En **access matrix** är DAC:s grundmodell. Subjekten står på ena ledden och o
 | | **Access control list (ACL)** | **Capability ticket** |
 |---|---|---|
 | Matrisen delad | per kolumn | per rad |
-| Gäller | ett objekt: vilka användare som får nå det och hur | en användare: vilka objekt och operationer hen får |
+| Gäller {#acl-capability} | ett objekt: vilka användare som får nå det och hur | en användare: vilka objekt och operationer hen får |
 | Lätt att se | vilka som har åtkomst till en viss resurs | vilka rättigheter en viss användare har |
 | Svårt att se | vad en viss användare får nå | vilka som har åtkomst till en viss resurs |
 
 Capability tickets kan lånas ut eller ges bort och sprids i systemet. Därför är de en större säkerhetsrisk än ACL:er och måste vara omöjliga att förfalska, till exempel genom att operativsystemet håller dem åt användarna.
 
-En **protection domain** är en mängd objekt tillsammans med rättigheterna till dem. I matrisen motsvarar en rad en domän. Poängen är att en process kan få en egen domän med bara en del av användarens rättigheter, till exempel ett program man inte litar helt på. Så hålls rättigheterna så små som möjligt.
+En **protection domain** är en mängd objekt tillsammans med rättigheterna till dem. I matrisen motsvarar en rad en domän. Poängen är att en process kan få en egen domän med bara en del av användarens rättigheter, till exempel ett program man inte litar helt på. Så hålls rättigheterna så små som möjligt. {#protection-domain}
 
 Skillnaden mellan **user mode** och **kernel mode** i ett operativsystem är en form av protection domain. Bara i kernel mode får privilegierade instruktioner köras och skyddat minne användas.
 
@@ -94,7 +94,7 @@ Den tidiga modellen för MAC är **Bell-LaPadula (BLP)**. Den skyddar confidenti
 | **No read up** | ett subject får bara läsa objekt på samma eller lägre nivå | simple security property |
 | **No write down** | ett subject får bara skriva till objekt på samma eller högre nivå | \\*-property (star property) |
 
-- No write down hindrar att någon läcker hemlig information genom att kopiera den till ett objekt med lägre klassning, där personer med lägre clearance sedan kan läsa den.
+- No write down hindrar att någon läcker hemlig information genom att kopiera den till ett objekt med lägre klassning, där personer med lägre clearance sedan kan läsa den. {#no-write-down}
 - Att skriva uppåt är alltså tillåtet, men inte att läsa uppåt.
 - BLP har också plats för DAC: ägaren får ge andra åtkomst, men bara inom MAC-reglerna. Organisationens policy går före ägarens val.
 
@@ -104,7 +104,7 @@ I dag finns MAC till exempel i SELinux. Windows har **Mandatory Integrity Contro
 
 Föreläsning 2 tar upp RBAC i säkerhetspolicyns access management, där den tillsammans med MFA upprätthåller principle of least privilege. Boken lägger till hur modellen är uppbyggd.
 
-- En roll är en arbetsuppgift (job function) i organisationen. Rättigheterna knyts till rollerna, och användarna tilldelas roller efter sitt ansvar.
+- En roll är en arbetsuppgift (job function) i organisationen. Rättigheterna knyts till rollerna, och användarna tilldelas roller efter sitt ansvar. {#roll-arbetsuppgift}
 - Användare och roller har ett många-till-många-förhållande, liksom roller och rättigheter. Användarna byts ofta, rollerna sällan.
 - Varje roll ska bara ha de rättigheter den behöver, så RBAC passar bra för least privilege.
 
@@ -127,7 +127,7 @@ Boken beskriver fyra modeller som bygger på varandra: **RBAC0** är grundmodell
 
 | Constraint | Innebär |
 |---|---|
-| **Mutually exclusive roles** | en användare får bara ha en av rollerna i en viss mängd, permanent eller under en session. Det stöder **separation of duties** och gör det svårare för personer med olika uppgifter att samarbeta för att kringgå policyn. |
+| **Mutually exclusive roles** {#mutually-exclusive-roles} | en användare får bara ha en av rollerna i en viss mängd, permanent eller under en session. Det stöder **separation of duties** och gör det svårare för personer med olika uppgifter att samarbeta för att kringgå policyn. |
 | **Cardinality** | ett tak för antal, till exempel att bara en person får ha rollen avdelningschef, eller hur många roller en användare får ha |
 | **Prerequisite role** | en användare får en roll bara om hen redan har en viss annan roll |
 
@@ -139,7 +139,7 @@ ABAC prövar regler mot attribut. Det finns tre typer av attribut:
 |---|---|---|
 | **Subject attributes** | den som begär åtkomst | id, namn, organisation och befattning; även rollen kan ses som ett attribut |
 | **Object attributes** | resursen | ett dokuments titel, ämne, datum och författare, ofta hämtade ur metadata |
-| **Environment attributes** | sammanhanget kring begäran | datum och tid, pågående virus- eller hackeraktivitet, nätets säkerhetsnivå (internet eller intranät) |
+| **Environment attributes** {#environment-attributes} | sammanhanget kring begäran | datum och tid, pågående virus- eller hackeraktivitet, nätets säkerhetsnivå (internet eller intranät) |
 
 - **Styrkan** är flexibilitet. Reglerna kan kombinera hur många attribut som helst (fine-grained access control), och ABAC kan genomdriva både DAC, MAC och RBAC.
 - **Kostnaden** är komplexitet och prestanda, eftersom attributen prövas vid varje åtkomst. Därför var webbtjänster först med ABAC, och intresset är stort för molntjänster.
@@ -205,7 +205,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok4-v13", topic: "bok4-access", difficulty: 1, ...variant("sak-13", "RBAC bygger på roller"),
+  { id: "sak-bok4-v13", topic: "bok4-access", anchor: "bok4#roll-arbetsuppgift", difficulty: 1, ...variant("sak-13", "RBAC bygger på roller"),
     question: "Which access control policy attaches access rights to job functions and then assigns users to them?",
     options: [
       { text: "Discretionary access control (DAC)", explain: "DAC bygger på användarens identitet, och ägaren ger själv andra åtkomst." },
@@ -215,7 +215,7 @@ export const questions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-bok4-v14", topic: "bok4-access", difficulty: 2, ...variant("sak-14", "vem som bestämmer i DAC"),
+  { id: "sak-bok4-v14", topic: "bok4-access", anchor: "bok4#discretionary", difficulty: 2, ...variant("sak-14", "vem som bestämmer i DAC"),
     question: "Why is discretionary access control (DAC) called \"discretionary\"?",
     options: [
       { text: "The owner can give others access by their own choice", explain: "Den som har en rättighet, oftast ägaren, kan efter eget val ge andra åtkomst." },
@@ -225,7 +225,7 @@ export const questions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-bok4-01", topic: "bok4-access", difficulty: 1,
+  { id: "sak-bok4-01", topic: "bok4-access", anchor: "bok4#tre-klasser", difficulty: 1,
     question: "Basic access control systems define three classes of subject. Which are they?",
     options: [
       { text: "User, role and session", explain: "Tre av RBAC-grundmodellens fyra entiteter; den fjärde är permission." },
@@ -235,7 +235,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 4 (owner, group och world)", reviewed: false },
 
-  { id: "sak-bok4-02", topic: "bok4-access", difficulty: 2,
+  { id: "sak-bok4-02", topic: "bok4-access", anchor: "bok4#acl-capability", difficulty: 2,
     question: "In discretionary access control, what does a capability ticket specify?",
     options: [
       { text: "The users who may access one object, and how", explain: "Det är en access control list (ACL), alltså matrisen uppdelad per kolumn." },
@@ -245,7 +245,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 4 (ACL och capability ticket)", reviewed: false },
 
-  { id: "sak-bok4-03", topic: "bok4-access", difficulty: 2,
+  { id: "sak-bok4-03", topic: "bok4-access", anchor: "bok4#protection-domain", difficulty: 2,
     question: "What is a protection domain in access control?",
     options: [
       { text: "A set of objects together with access rights to them", explain: "I access matrix motsvarar en rad en domän, och en process kan få en domän med bara en del av användarens rättigheter." },
@@ -255,7 +255,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 4 (protection domain)", reviewed: false },
 
-  { id: "sak-bok4-04", topic: "bok4-access", difficulty: 2,
+  { id: "sak-bok4-04", topic: "bok4-access", anchor: "bok4#no-write-down", difficulty: 2,
     question: "In the Bell-LaPadula model, what does the \"no write down\" rule prevent?",
     options: [
       { text: "Reading objects above the subject's own clearance", explain: "Det är den andra regeln, no read up (simple security property)." },
@@ -265,7 +265,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 4 (Bell-LaPadula)", reviewed: false },
 
-  { id: "sak-bok4-05", topic: "bok4-access", difficulty: 2,
+  { id: "sak-bok4-05", topic: "bok4-access", anchor: "bok4#mutually-exclusive-roles", difficulty: 2,
     question: "Which RBAC constraint lets a user hold only one role in a given set, to support separation of duties?",
     options: [
       { text: "Cardinality constraint", explain: "Cardinality sätter ett tak för antal, till exempel hur många användare en roll får ha." },
@@ -275,7 +275,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 4 (role constraints)", reviewed: false },
 
-  { id: "sak-bok4-06", topic: "bok4-access", difficulty: 1,
+  { id: "sak-bok4-06", topic: "bok4-access", anchor: "bok4#environment-attributes", difficulty: 1,
     question: "In attribute-based access control (ABAC), which of these are environment attributes?",
     options: [
       { text: "A user's identifier, organization and job title", explain: "Det är subject attributes, som beskriver den som begär åtkomst." },
@@ -284,7 +284,7 @@ export const questions = [
       { text: "The current time, hacker activity and network used", explain: "Environment attributes beskriver sammanhanget kring begäran, inte användaren eller resursen." },
     ],
     correct: 3, source: "Bokens kapitel 4 (ABAC:s attribut)", reviewed: false },
-  { id: "sak-bok4-07", topic: "bok4-access", difficulty: 1,
+  { id: "sak-bok4-07", topic: "bok4-access", anchor: "bok4#mac-policy", difficulty: 1,
     question: "In mandatory access control (MAC), what decides whether a subject may access an object?",
     options: [
       { text: "The object's owner, who may grant access to anyone else", explain: "Det är discretionary access control (DAC): den som har en rättighet kan själv ge den vidare." },
@@ -294,7 +294,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 4 (MAC)", reviewed: false },
 
-  { id: "sak-bok4-08", topic: "bok4-access", difficulty: 2,
+  { id: "sak-bok4-08", topic: "bok4-access", anchor: "bok4#acl-capability", difficulty: 2,
     question: "What is an access control list (ACL)?",
     options: [
       { text: "A ticket held by a user, listing the objects it may access", explain: "Det är en capability ticket: access matrix uppdelad per rad, alltså per subjekt." },

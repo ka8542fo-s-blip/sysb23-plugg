@@ -95,8 +95,8 @@ Föreläsningen ställer 90-talets cd-skiva mot 20-talets smartklocka: då låg 
 
 | Utmaning | Föreläsningen hänvisar till |
 |---|---|
-| Information overload | Dean & Webb (2011) |
-| Surveillance capitalism ("Google is watching you"), nu förstärkt av AI | Zuboff (2020) |
+| Information overload {#dean-webb} | Dean & Webb (2011) |
+| Surveillance capitalism ("Google is watching you"), nu förstärkt av AI {#zuboff} | Zuboff (2020) |
 | Cyber attacks | Siponen (2013) |
 | Autonoma AI-agenter som själva tar sig in i andra organisationers system | OpenAI/Hugging Face-incidenten, utredd av METR och Redwood Research (2026) |
 
@@ -104,15 +104,15 @@ Hugging Face-incidenten är samma händelse som inlämningsuppgiften om etisk re
 
 ## Vad står på spel?
 
-Föreläsningens exempelfråga till tentan gällde de här siffrorna: *"Which is the Highest Industry Cost per Data Breach?"* Svaret är **Healthcare**, med i snitt 6,64 miljoner dollar per dataintrång. Bilden ger inga siffror för andra branscher.
+Föreläsningens exempelfråga till tentan gällde de här siffrorna: *"Which is the Highest Industry Cost per Data Breach?"* Svaret är **Healthcare**, med i snitt 6,64 miljoner dollar per dataintrång. Bilden ger inga siffror för andra branscher. {#exempelfrågan}
 
 | Mått | Siffra |
 |---|---|
 | Världens befolkning | 8,322 miljarder |
 | Världsekonomin | cirka 108 biljoner euro per år (IMF 2026) |
-| Cyberbrottens kostnad | 10,5 biljoner dollar 2025, väntas bli 15,63 biljoner 2029 |
-| Dyraste bransch per dataintrång | Healthcare, i snitt 6,64 miljoner dollar (IBM 2026) |
-| Internetanvändare | 6,15 miljarder, 73,9 % av befolkningen (oktober 2026) |
+| Cyberbrottens kostnad {#cyberbrottens-kostnad} | 10,5 biljoner dollar 2025, väntas bli 15,63 biljoner 2029 |
+| Dyraste bransch per dataintrång {#dyraste-bransch} | Healthcare, i snitt 6,64 miljoner dollar (IBM 2026) |
+| Internetanvändare {#internetanvändare} | 6,15 miljarder, 73,9 % av befolkningen (oktober 2026) |
 | Identiteter i sociala medier | 5,81 miljarder, 69,9 % |
 | Användare av generativ AI per månad | 3,24 miljarder, 38,9 % |
 | Unika mobilabonnenter | 5,86 miljarder, 70,4 % |
@@ -158,7 +158,7 @@ Föreläsningen slutar med Kandinskys målning *Composition VIII* (1923) och upp
 
 ## Riskbedömningens fyra steg
 
-Föreläsningen kallar processen RISK_ASSESSMENT_V2.0, "standard framework for digital vulnerability assessment":
+Föreläsningen kallar processen RISK_ASSESSMENT_V2.0, "standard framework for digital vulnerability assessment": {#riskstegens-ordning}
 
 | Steg | Vad man gör |
 |---|---|
@@ -169,7 +169,7 @@ Föreläsningen kallar processen RISK_ASSESSMENT_V2.0, "standard framework for d
 
 Ordningen är logisk: man måste veta vad man har innan man kan fråga vem som vill åt det, var det är svagt och vad som ska göras.
 
-Riskbedömningen är en del av **IT security management**. Bokens definition, som var svaret på en av förra årets tentafrågor: den formella process som tar fram och upprätthåller *lämpliga* säkerhetsnivåer ("appropriate levels") för organisationens tillgångar. Det sker genom att bevara sex egenskaper: confidentiality, integrity, availability, accountability, authenticity och reliability. "Lämpliga" betyder anpassade efter risken, inte så höga som möjligt.
+Riskbedömningen är en del av **IT security management**. Bokens definition, som var svaret på en av förra årets tentafrågor: den formella process som tar fram och upprätthåller *lämpliga* säkerhetsnivåer ("appropriate levels") för organisationens tillgångar. Det sker genom att bevara sex egenskaper: confidentiality, integrity, availability, accountability, authenticity och reliability. "Lämpliga" betyder anpassade efter risken, inte så höga som möjligt. {#it-security-management}
 
 ## Security is a feeling vs. security is a reality
 
@@ -190,7 +190,7 @@ Attack och försvar driver alltså varandra framåt.
 | Fråga | Svar |
 |---|---|
 | Kan du få veta vilken bedömning du fick? | Nej. |
-| Kan du få veta din poäng? | Nej, den är konfidentiell. |
+| Kan du få veta din poäng? {#ats-poäng} | Nej, den är konfidentiell. |
 | Kan du ifrågasätta den? | Nästan omöjligt, eftersom systemet är byggt för minimal transparens. |
 
 **Tim Berners-Lee** (Web Summit) har en vision om en "pro-human web" med **data wallets**, där människor själva har sina data.
@@ -200,7 +200,7 @@ Attack och försvar driver alltså varandra framåt.
 **Introna (1997)** ger privacy tre betydelser:
 
 1. ingen åtkomst till personen eller den personliga sfären (no access to the person or personal realm)
-2. kontroll över personlig information (control over personal information)
+2. kontroll över personlig information (control over personal information) {#introna-kontroll}
 3. frihet från andras bedömning och granskning (freedom from judgement or scrutiny by others)
 
 **Acquisti m.fl. (2022) i Science:**
@@ -224,7 +224,7 @@ Attack och försvar driver alltså varandra framåt.
 
 ## The Hack Apocalyps
 
-Enligt Cybersecurity Ventures kostade cyberbrott världen 10,5 biljoner dollar 2025. Mätt som ett land vore cyberbrott **världens tredje största ekonomi, efter USA och Kina**. Bilden räknar upp fyra sorters skada:
+Enligt Cybersecurity Ventures kostade cyberbrott världen 10,5 biljoner dollar 2025. Mätt som ett land vore cyberbrott **världens tredje största ekonomi, efter USA och Kina**. Bilden räknar upp fyra sorters skada: {#tredje-största-ekonomin}
 
 | Skada | Exempel på bilden |
 |---|---|
@@ -237,8 +237,8 @@ Bilden ger Excel som exempel på file infector-virus. **Boken säger något anna
 
 Två begrepp på bilden är gamla tentasvar:
 
-- **Detection and Analysis** är det första steget i en incidentresponsplan. Sedan kommer containment (begränsa), eradication (ta bort orsaken) och recovery (återställa).
-- **Recovery Time Objective (RTO)** är den längsta tid en tjänst får vara nere efter ett avbrott innan den måste vara återställd. RTO hör till kontinuitetsplaneringen.
+- **Detection and Analysis** är det första steget i en incidentresponsplan. Sedan kommer containment (begränsa), eradication (ta bort orsaken) och recovery (återställa). {#incidentstegen}
+- **Recovery Time Objective (RTO)** är den längsta tid en tjänst får vara nere efter ett avbrott innan den måste vara återställd. RTO hör till kontinuitetsplaneringen. {#rto}
 
 ## Rollbaserad åtkomst
 
@@ -267,7 +267,7 @@ Under rubriken "Can Interventions with Awareness help?" visar föreläsningen **
 4. Planning decision
 5. Security implementation
 
-Runt faserna står en Goodhue–Straub-modell, en Security Action Cycle, ett Security Awareness Program och en **Countermeasure Matrix** med raderna **deterrence, prevention, detection och remedies** (avskräcka, förebygga, upptäcka, åtgärda).
+Runt faserna står en Goodhue–Straub-modell, en Security Action Cycle, ett Security Awareness Program och en **Countermeasure Matrix** med raderna **deterrence, prevention, detection och remedies** (avskräcka, förebygga, upptäcka, åtgärda). {#countermeasure-matrix}
 
 ## Organisationens säkerhetspolicy
 
@@ -279,7 +279,7 @@ En **Organizational Security Policy** är ett ramverk för att skydda informatio
 | 2. Data encryption | känsliga data skyddas **at rest** och **in transit** med starka kryptoprotokoll och hardware security modules (HSM) |
 | 3. Incident response | formella rutiner för att upptäcka, rapportera och hantera intrång, så att påverkan och återställningstid blir så små som möjligt |
 
-Policyn anger vad som ska skyddas, målen och vem som ansvarar. Utbildning och tekniska skydd är åtgärder som följer av den.
+Policyn anger vad som ska skyddas, målen och vem som ansvarar. Utbildning och tekniska skydd är åtgärder som följer av den. {#policyns-syfte}
 
 ## Standarder och ramverk
 
@@ -288,7 +288,7 @@ Policyn anger vad som ska skyddas, målen och vem som ansvarar. Utbildning och t
 | **ISO/IEC 27005** | vägledning för riskhantering inom informationssäkerhet |
 | **ISO 31000** | riktlinjer för hur organisationer hanterar risk |
 | **NIST** | Cybersecurity Framework för kritisk infrastruktur |
-| **NIS2** | EU-gemensam lagstiftning om cybersäkerhet |
+| **NIS2** {#nis2} | EU-gemensam lagstiftning om cybersäkerhet |
 | **SASN** | på bilden "Security Architecture for Smart Networks" |
 
 Mini-uppgiften: en formell riskanalys drivs ofta av en **Detailed Risk Approach**, vägledd av ISO 27005, ISO 31000, NIST SP 800-30 och SASN13. Standarderna hjälper organisationen med allt från kostnad–nytta-analys till styrning, regelefterlevnad och medvetenhet. (I boken står SASN13 för en handbok om säkerhetsrisker från Standards Australia och Standards New Zealand.)
@@ -304,7 +304,7 @@ Mini-uppgiften: en formell riskanalys drivs ofta av en **Detailed Risk Approach*
 | 3 | Moderate | begränsade systematiska intrång, upp till två veckor |
 | 4 | Major | pågående systematiska intrång, upp till två månader |
 | 5 | Catastrophic | katastrofalt intrång som kan leda till politisk debatt och brottsutredning, tre månader eller mer |
-| 6 | Doomsday | flera och fortlöpande intrång, brottsutredning internt som berör högsta ledningen, obestämd tid |
+| 6 {#doomsday} | Doomsday | flera och fortlöpande intrång, brottsutredning internt som berör högsta ledningen, obestämd tid |
 
 ## Data center security model
 
@@ -312,10 +312,10 @@ Mini-uppgiften: en formell riskanalys drivs ofta av en **Detailed Risk Approach*
 |---|---|---|
 | **Data security** | skydda data mot obehörig åtkomst och manipulation | AES-256-kryptering, RBAC, Database Activity Monitoring, HSM |
 | **Network security** | skydda data i transit och dela upp nätet | NGFW, mikrosegmentering, IDS/IPS, TLS 1.3, DDoS-skydd |
-| **Physical security** | begränsa åtkomsten till hårdvara, servrar och lagringsmedia | biometriska läsare, serverburar, CCTV, märkning av utrustning |
-| **Site security** | förstärka anläggningens yttre gräns och entréer | stängsel, beväpnade vakter, pollare, mantrap-entréer |
+| **Physical security** {#physical-security} | begränsa åtkomsten till hårdvara, servrar och lagringsmedia | biometriska läsare, serverburar, CCTV, märkning av utrustning |
+| **Site security** {#site-security} | förstärka anläggningens yttre gräns och entréer | stängsel, beväpnade vakter, pollare, mantrap-entréer |
 
-Kryptering är alltså en kontroll i datalagret, inte en fysisk kontroll. Det var svaret på en av förra årets tentafrågor.
+Kryptering är alltså en kontroll i datalagret, inte en fysisk kontroll. Det var svaret på en av förra årets tentafrågor. {#kryptering-datalagret}
 
 **Mantrap skiljer sig mellan källorna.** Bilden lägger mantrap-entréer under site security. Bokens fyrlagermodell (bokens kapitel 5) lägger mantrap under physical security, alltså skyddet av själva datacentret. Gäller frågan föreläsningens modell är svaret site security, gäller den bokens är det physical security.
 
@@ -352,7 +352,7 @@ Kryptering är alltså en kontroll i datalagret, inte en fysisk kontroll. Det va
 - **Offensiv säkerhet förbättrar försvaret** i varje funktion, genom att någon tänker som en angripare.
 - **Riktiga attacker följer en förutsägbar kedja** i åtta steg.
 - **Pentester täcker webbapplikationer, interna nät och moln.**
-- **Allt sker med tillstånd:** "Security testing is always done with explicit permission and within legal boundaries."
+- **Allt sker med tillstånd:** "Security testing is always done with explicit permission and within legal boundaries." {#tillstånd}
 
 ## Vad som ska skyddas
 
@@ -366,7 +366,7 @@ Kryptering är alltså en kontroll i datalagret, inte en fysisk kontroll. Det va
 
 | Funktion | Vad den gör |
 |---|---|
-| **Govern** (i mitten) | sätter strategi, policyer och ansvar för riskhanteringen |
+| **Govern** (i mitten) {#govern} | sätter strategi, policyer och ansvar för riskhanteringen |
 | **Identify** | tar reda på vilka tillgångar som behöver skydd |
 | **Protect** | inför och testar förebyggande kontroller, patchhantering och åtkomstkontroll |
 | **Detect** | övervakar tillgångarna efter misstänkt och skadligt beteende |
@@ -381,11 +381,11 @@ Angriparens tänkande kan användas i funktionerna:
 |---|---|---|
 | Identify | **Threat modeling** | kartlägger kritiska tillgångar, användare och processer, troliga hotaktörer och deras mål, och realistiska attackvägar; prioriterar det som ska åtgärdas först |
 | Protect | **Pentesting** | hittar svagheter som går att utnyttja innan angriparna gör det, testar om kontrollerna fungerar i praktiken och åtgärdar de svagheter som betyder mest |
-| Detect | **Purple team exercise** | efterliknar en angripare medan försvararna ser på och förbättrar sig; kontrollerar att verktygen ger användbara larm |
-| Recover | **Cyber crisis tabletop** | går igenom ett störande attackscenario, till exempel byggt på pentestresultat, och prövar kontinuitet och återställningsbeslut |
+| Detect {#purple-team} | **Purple team exercise** | efterliknar en angripare medan försvararna ser på och förbättrar sig; kontrollerar att verktygen ger användbara larm |
+| Recover {#tabletop} | **Cyber crisis tabletop** | går igenom ett störande attackscenario, till exempel byggt på pentestresultat, och prövar kontinuitet och återställningsbeslut |
 | Alla tillsammans | **Red team exercise** | efterliknar en realistisk motståndare i en fullskalig attack och prövar förebyggande skydd, detektering och incidenthantering samtidigt; mäter om organisationen stoppar angriparen innan målet nås |
 
-Målet med ett pentest är alltså att **hitta sårbarheter som faktiskt går att utnyttja**, inte att åtgärda allt på en gång eller att mäta prestanda.
+Målet med ett pentest är alltså att **hitta sårbarheter som faktiskt går att utnyttja**, inte att åtgärda allt på en gång eller att mäta prestanda. {#pentestets-mål}
 
 ## En attacks anatomi
 
@@ -398,7 +398,7 @@ En attack går i åtta steg, från start till skada (impact):
 | 03 | Initial access | tar sig in i miljön |
 | 04 | Persistence | behåller åtkomsten över tid |
 | 05 | Internal reconnaissance | kartlägger användare, system och data |
-| 06 | Privilege escalation | skaffar mer åtkomst |
+| 06 {#privilege-escalation} | Privilege escalation | skaffar mer åtkomst |
 | 07 | Lateral movement | rör sig mot målet |
 | 08 | Actions on objectives | stjäl, stör eller utpressar |
 
@@ -439,14 +439,14 @@ Ur OWASP Top 10 (2025):
 | Sårbarhet | Exemplet | Åtgärd |
 |---|---|---|
 | **Broken access control** | att byta \`user=erik\` mot \`user=root\` i adressen ger åtkomst till administrationen | kontrollera behörigheten på servern, för varje anrop |
-| **SQL injection (SQLi)** | \`'--\` i adressen gör resten av databasfrågan till en kommentar, så villkoret \`released = 1\` försvinner | **prepared statements** och en **allowlist** för förväntad indata |
+| **SQL injection (SQLi)** {#sqli} | \`'--\` i adressen gör resten av databasfrågan till en kommentar, så villkoret \`released = 1\` försvinner | **prepared statements** och en **allowlist** för förväntad indata |
 | **Cross-site scripting (XSS)** | ett \`<script>\` i adressen visas på sidan och skickar besökaren vidare till en annan webbplats | validera och rensa indata, **encode output** |
 
 **Buffer overflow** hör inte hit. Det är ett minnesfel i program, och förra årets tentor hade det som rätt svar på frågan om vad som *inte* är en vanlig webbsårbarhet. Varför förklaras i bokens kapitel om buffer overflow.
 
 ## Interna nät och Active Directory
 
-Interna nät är organisationens privata nät med interna applikationer, servrar och delade resurser. De byggs ofta kring **Active Directory**, som hanterar användare, enheter, grupper och behörigheter med central autentisering och åtkomstkontroll.
+Interna nät är organisationens privata nät med interna applikationer, servrar och delade resurser. De byggs ofta kring **Active Directory**, som hanterar användare, enheter, grupper och behörigheter med central autentisering och åtkomstkontroll. {#active-directory}
 
 **Varför de är viktiga:** där finns affärskritiska system och data, och ett enda kapat konto kan bli bred åtkomst. Följden kan bli stöld av immateriella rättigheter, störningar, utpressning eller förstörelse.
 
@@ -466,7 +466,7 @@ Problemet med Active Directory är "intended configurations; unintended conseque
 
 ## Molnet
 
-**"Cloud security is identity security":** leverantören skyddar plattformen, och du skyddar din konfiguration och dina data. Användare, tjänstekonton och applikationer har alla behörigheter, och det är dem en angripare är ute efter.
+**"Cloud security is identity security":** leverantören skyddar plattformen, och du skyddar din konfiguration och dina data. Användare, tjänstekonton och applikationer har alla behörigheter, och det är dem en angripare är ute efter. {#identity-security}
 
 En typisk attackväg i molnet har tre steg:
 

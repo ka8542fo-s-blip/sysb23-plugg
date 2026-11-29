@@ -38,11 +38,30 @@ test("en tentafråga utan egen anchor pekar dit dess variant pekar", () => {
   assert.equal(compendiumTarget(course, { id: "x", anchor: "k9#egen" }), null);
 });
 
+// Säkerhet (29 nov 2026): alla frågor i Öva och alla förra årets
+// tentafrågor har ett ställe i Läs, och ingen pekar bara på kapitlets början.
+test("sakerhet: varje fråga och tentafråga har ett ställe i Läs", () => {
+  const course = courses.find((item) => item.id === "sakerhet");
+  const chapterOf = Object.fromEntries(course.topics.map((topic) => [topic.id, topic.chapter]));
+  for (const question of course.questions) {
+    const target = compendiumTarget(course, question);
+    assert.ok(target, `${question.id}: ingen anchor`);
+    assert.equal(target.chapterId, chapterOf[question.topic], `${question.id}: pekar på ett annat kapitel än frågans`);
+    assert.ok(target.id, `${question.id}: bara kapitlets början`);
+  }
+  assert.equal(course.examBank.length, 26);
+  for (const question of course.examBank) {
+    const target = compendiumTarget(course, question);
+    assert.ok(target?.id, `${question.id}: inget ställe (egen anchor eller via en variant)`);
+  }
+});
+
 // Alla delkurser: varje anchor som finns pekar på ett id som finns i
 // kapitlet, och inget kapitel har två likadana id:n.
 for (const course of courses) {
   const chapters = new Map((course.chapters || []).map((chapter) => [chapter.id, chapter]));
-  const withAnchor = (course.questions || []).filter((question) => question.anchor);
+  // Frågorna i Öva och tentafrågornas egna anchors (examBank).
+  const withAnchor = [...(course.questions || []), ...(course.examBank || [])].filter((question) => question.anchor);
   if (withAnchor.length === 0) continue;
 
   test(`${course.id}: varje anchor finns i sitt kapitel`, () => {

@@ -19,7 +19,7 @@ export const chapter = {
 ## Kärnan
 
 - **Intrusion detection** samlar in och analyserar information från datorer och nät för att hitta möjliga intrång. En IDS upptäcker och larmar, men stoppar inte attacken; det gör en IPS.
-- **En IDS har tre delar:** sensors som samlar data, analyzers som avgör om det är ett intrång och ett user interface.
+- **En IDS har tre delar:** sensors som samlar data, analyzers som avgör om det är ett intrång och ett user interface. {#tre-delar}
 - **Den kan titta på tre ställen:** på en enskild värd (host-based), på trafiken i nätet (network-based) eller på båda samtidigt (distributed eller hybrid).
 - **Två sätt att analysera:** anomaly detection jämför med normalt beteende och kan hitta okända attacker; signature/heuristic detection jämför med kända attacker.
 - **Ingen IDS är exakt.** Angripare och vanliga användare beter sig delvis likadant, så det blir både falsklarm (false positives) och missade intrång (false negatives).
@@ -32,7 +32,7 @@ Boken delar in angriparna, **intruders**, i fyra klasser efter vad som driver de
 | Klass | Drivs av | Typiska angrepp |
 |---|---|---|
 | **Cyber criminals** | pengar; enskilda eller organiserad brottslighet | identitetsstöld, datastöld, företagsspionage och utpressning |
-| **Activists** (hacktivists) | sociala eller politiska frågor; kunskapen kan vara låg | vandaliserade webbplatser, denial of service och läckta data som skadar målet |
+| **Activists** (hacktivists) {#activists} | sociala eller politiska frågor; kunskapen kan vara låg | vandaliserade webbplatser, denial of service och läckta data som skadar målet |
 | **State-sponsored organizations** | spionage eller sabotage på uppdrag av en regering | dolda angrepp under lång tid; kallas också APT (se kapitlet om malicious software) |
 | **Others** | teknisk utmaning och anseende bland andra hackare | klassiska hackare och hobbyhackare med färdiga verktyg |
 
@@ -71,7 +71,7 @@ Ett **intrusion detection system (IDS)** utför den funktionen och har tre logis
 
 En IDS gör nytta på tre sätt: ju tidigare ett intrång upptäcks, desto mindre skada och desto snabbare återställning; en IDS kan avskräcka; och den samlar kunskap om angreppstekniker som stärker skyddet.
 
-**En IDS upptäcker, loggar och larmar, men stoppar inte.** Det var svaret på en av förra årets tentafrågor. Ett system som också försöker blockera är en **intrusion prevention system (IPS)**, se kapitlet om firewalls och intrusion prevention. I Föreläsning 2 ligger IDS/IPS i data center-modellens nätverkslager, och i gästföreläsningen hör övervakningen till funktionen Detect, där purple team-övningar kontrollerar att larmen fungerar.
+**En IDS upptäcker, loggar och larmar, men stoppar inte.** Det var svaret på en av förra årets tentafrågor. Ett system som också försöker blockera är en **intrusion prevention system (IPS)**, se kapitlet om firewalls och intrusion prevention. I Föreläsning 2 ligger IDS/IPS i data center-modellens nätverkslager, och i gästföreläsningen hör övervakningen till funktionen Detect, där purple team-övningar kontrollerar att larmen fungerar. {#ids-larmar}
 
 ## Host-based, network-based och distributed IDS
 
@@ -79,7 +79,7 @@ IDS:er delas in efter vilka data de analyserar:
 
 | Typ | Övervakar | Styrka och svaghet |
 |---|---|---|
-| **Host-based IDS (HIDS)** | händelser på en enskild värd: systemanrop, loggfiler, ändringar i viktiga filer (med checksummor) och, i Windows, registret | upptäcker både externa och interna intrång, vilket varken en NIDS eller en brandvägg kan |
+| **Host-based IDS (HIDS)** {#hids} | händelser på en enskild värd: systemanrop, loggfiler, ändringar i viktiga filer (med checksummor) och, i Windows, registret | upptäcker både externa och interna intrång, vilket varken en NIDS eller en brandvägg kan |
 | **Network-based IDS (NIDS)** | trafiken vid utvalda punkter i nätet, paket för paket, i nätverks-, transport- och applikationsprotokollen | sitter oftast vid perimetern, i eller intill brandväggen, och letar efter angrepp utifrån; ser allt mindre av innehållet när mer trafik krypteras |
 | **Distributed or hybrid IDS** | data från många sensorer, både på värdar och i nätet, samlade i en central analyzer | ser mer än en enskild sensor; när många sensorer ser samma sak kan den larma tidigt med liten risk för falsklarm |
 
@@ -92,11 +92,11 @@ Intrusion detection bygger på antagandet att en angripare beter sig mätbart an
 | Fel | Vad som händer | Blir vanligare när |
 |---|---|---|
 | **False positive** | falsklarm: en behörig användare pekas ut som angripare | IDS:en tolkar angriparbeteende brett för att fånga fler |
-| **False negative** | en verklig angripare upptäcks inte | IDS:en tolkar snävt för att slippa falsklarm |
+| **False negative** {#false-negative} | en verklig angripare upptäcks inte | IDS:en tolkar snävt för att slippa falsklarm |
 
 Målet är en hög **detection rate** (andelen attacker som upptäcks) och en låg **false alarm rate**. Upptäcks för få intrång ger systemet en falsk trygghet. Blir det för många falsklarm börjar administratörerna strunta i dem.
 
-**Base-rate fallacy** förklarar varför det är så svårt: verkliga intrång är få jämfört med all legitim användning. Då blir andelen falsklarm hög, om inte testet skiljer extremt skarpt mellan angripare och användare.
+**Base-rate fallacy** förklarar varför det är så svårt: verkliga intrång är få jämfört med all legitim användning. Då blir andelen falsklarm hög, om inte testet skiljer extremt skarpt mellan angripare och användare. {#base-rate}
 
 Det är också svårare att upptäcka en **insider**, en behörig användare som gör något obehörigt, eftersom skillnaden mot normalt beteende är liten.
 
@@ -106,7 +106,7 @@ Det är också svårare att upptäcka en **insider**, en behörig användare som
 |---|---|---|
 | Utgår från | normalt beteende hos legitima användare | kända skadliga mönster (signatures) eller regler för kända attacker (heuristics) |
 | Hur | en modell av normalt beteende byggs i en training phase; i en detection phase jämförs det som händer med modellen | det som händer jämförs med mönstren och reglerna |
-| Okända attacker | kan upptäcka zero-day-attacker | upptäcker bara attacker den har mönster eller regler för |
+| Okända attacker {#okanda-attacker} | kan upptäcka zero-day-attacker | upptäcker bara attacker den har mönster eller regler för |
 | Nackdel | svårt att samla in och analysera data, och många falsklarm | nya mönster måste hela tiden tas fram för ny malware |
 
 Signature/heuristic detection kallas också **misuse detection**. Den är snabb och billig att köra och därför mycket använd, till exempel i antivirusprogram (se kapitlet om malicious software) och i NIDS:er.
@@ -125,7 +125,7 @@ En NIDS använder båda: signaturer för kända angrepp mot protokollen och brot
 
 | Sensor | Hur den sitter | Följd |
 |---|---|---|
-| **Inline sensor** | trafiken måste passera genom den, antingen inbyggd i till exempel en brandvägg eller fristående | kan blockera en attack och gör då både intrusion detection och intrusion prevention |
+| **Inline sensor** {#inline-sensor} | trafiken måste passera genom den, antingen inbyggd i till exempel en brandvägg eller fristående | kan blockera en attack och gör då både intrusion detection och intrusion prevention |
 | **Passive sensor** | övervakar en kopia av trafiken, till exempel via en tap på kabeln | vanligast; effektivare eftersom den inte fördröjer trafiken, men kan inte stoppa något |
 
 Placeringen avgör vad sensorn ser. En vanlig plats är precis innanför den externa brandväggen, där den ser angrepp som tagit sig förbi brandväggen. Utanför brandväggen ser den all ofiltrerad trafik, och vid interna nät ser den även behöriga användare som gör obehöriga saker.
@@ -145,7 +145,7 @@ En honeypot har inget produktionsvärde, så ingen behörig har anledning att an
 | Typ | Vad det är | För- och nackdelar |
 |---|---|---|
 | **Low-interaction honeypot** | programvara som efterliknar vissa tjänster eller system tillräckligt för en trovärdig första kontakt, utan att köra dem fullt ut | mindre realistisk, men räcker för att upptäcka angripare i attackens tidiga steg och varna, ofta som del av en distribuerad IDS |
-| **High-interaction honeypot** | ett riktigt system med operativsystem, tjänster och applikationer, försett med övervakning | mer realistisk och kan uppta angriparen länge, men kräver mer resurser och kan, om den tas över, användas för att angripa andra system |
+| **High-interaction honeypot** {#high-interaction} | ett riktigt system med operativsystem, tjänster och applikationer, försett med övervakning | mer realistisk och kan uppta angriparen länge, men kräver mer resurser och kan, om den tas över, användas för att angripa andra system |
 
 Utanför den externa brandväggen ökar honeypoten inte risken för det interna nätet men fångar knappast insiders. Inne i det interna nätet fångar den interna angrepp, men en övertagen honeypot kan då angripa andra interna system. Den kan också stå i DMZ:n.
 `,
@@ -196,7 +196,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok8-v15", topic: "bok8-ids", difficulty: 1, ...variant("sak-15", "IDS upptäcker och larmar"),
+  { id: "sak-bok8-v15", topic: "bok8-ids", anchor: "bok8#ids-larmar", difficulty: 1, ...variant("sak-15", "IDS upptäcker och larmar"),
     question: "A company installs an intrusion detection system (IDS) on its database servers. What will the IDS mainly do?",
     options: [
       { text: "Block every attack it finds before any harm is done", explain: "Att blockera angrepp är vad en IPS gör. En IDS huvuduppgift är att upptäcka, logga och larma." },
@@ -206,7 +206,7 @@ export const questions = [
     ],
     correct: 3, reviewed: false },
 
-  { id: "sak-bok8-01", topic: "bok8-ids", difficulty: 1,
+  { id: "sak-bok8-01", topic: "bok8-ids", anchor: "bok8#tre-delar", difficulty: 1,
     question: "Which three logical components make up an intrusion detection system?",
     options: [
       { text: "Signatures, heuristics and anomaly models", explain: "Det är sätt att analysera data i en IDS, inte dess delar." },
@@ -216,7 +216,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 8 (IDS:ens tre delar)", reviewed: false },
 
-  { id: "sak-bok8-02", topic: "bok8-ids", difficulty: 2,
+  { id: "sak-bok8-02", topic: "bok8-ids", anchor: "bok8#false-negative", difficulty: 2,
     question: "An administrator tightens the IDS's definition of intruder behavior to cut down on false alarms. What is the likely side effect?",
     options: [
       { text: "More real intruders slip through as false negatives", explain: "En snäv tolkning ger färre falsklarm men fler false negatives, alltså angripare som inte upptäcks." },
@@ -226,7 +226,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 8 (false positives och false negatives)", reviewed: false },
 
-  { id: "sak-bok8-03", topic: "bok8-ids", difficulty: 2,
+  { id: "sak-bok8-03", topic: "bok8-ids", anchor: "bok8#base-rate", difficulty: 2,
     question: "What does the base-rate fallacy imply for intrusion detection?",
     options: [
       { text: "New attacks have no signatures, so they are missed", explain: "Det är signature detection:s svaghet mot zero-day-attacker, inte base-rate fallacy." },
@@ -236,7 +236,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 8 (base-rate fallacy)", reviewed: false },
 
-  { id: "sak-bok8-04", topic: "bok8-ids", difficulty: 2,
+  { id: "sak-bok8-04", topic: "bok8-ids", anchor: "bok8#okanda-attacker", difficulty: 2,
     question: "What is the main advantage of anomaly detection over signature or heuristic detection?",
     options: [
       { text: "It is cheaper to run in time and resources", explain: "Låg kostnad i tid och resurser är tvärtom signature detection:s fördel." },
@@ -246,7 +246,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 8 (anomaly och signature detection)", reviewed: false },
 
-  { id: "sak-bok8-05", topic: "bok8-ids", difficulty: 2,
+  { id: "sak-bok8-05", topic: "bok8-ids", anchor: "bok8#hids", difficulty: 2,
     question: "What can a host-based IDS (HIDS) do that a network-based IDS or a firewall cannot?",
     options: [
       { text: "Inspect all traffic at the network perimeter", explain: "Att övervaka trafiken vid perimetern är vad en NIDS gör, ofta i eller intill brandväggen." },
@@ -256,7 +256,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 8 (HIDS och NIDS)", reviewed: false },
 
-  { id: "sak-bok8-06", topic: "bok8-ids", difficulty: 2,
+  { id: "sak-bok8-06", topic: "bok8-ids", anchor: "bok8#inline-sensor", difficulty: 2,
     question: "What can an inline NIDS sensor do that a passive sensor cannot?",
     options: [
       { text: "Watch a copy of the traffic without delaying it", explain: "Det är den passiva sensorn, som ser en kopia av trafiken och därför inte fördröjer den." },
@@ -266,7 +266,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 8 (inline och passive sensor)", reviewed: false },
 
-  { id: "sak-bok8-07", topic: "bok8-ids", difficulty: 2,
+  { id: "sak-bok8-07", topic: "bok8-ids", anchor: "bok8#high-interaction", difficulty: 2,
     question: "Which is a drawback of a high-interaction honeypot compared with a low-interaction one?",
     options: [
       { text: "If compromised, it can be used to attack others", explain: "Ett riktigt system kan, om angriparen tar över det, användas för att angripa andra system. Det kräver också mer resurser." },
@@ -275,7 +275,7 @@ export const questions = [
       { text: "Real users often reach it as part of normal work", explain: "En honeypot har inget produktionsvärde, så ingen behörig har anledning att använda den. Därför är all trafik dit misstänkt." },
     ],
     correct: 0, source: "Bokens kapitel 8 (honeypots)", reviewed: false },
-  { id: "sak-bok8-08", topic: "bok8-ids", difficulty: 1,
+  { id: "sak-bok8-08", topic: "bok8-ids", anchor: "bok8#activists", difficulty: 1,
     question: "Which of the book's classes of intruders is mainly driven by social or political causes?",
     options: [
       { text: "Cyber criminals and organized crime", explain: "De drivs av pengar: identitetsstöld, datastöld och utpressning." },

@@ -38,9 +38,9 @@ Sedan **payload** (nyttolast), vad malware gör när den har kommit fram:
 
 | Nyttolast | Exempel | Hotar främst |
 |---|---|---|
-| **System corruption** | förstörda data, ransomware, fysisk skada | integrity |
+| **System corruption** {#system-corruption} | förstörda data, ransomware, fysisk skada | integrity |
 | **Attack agent** | datorn blir en bot (zombie) i ett botnet | integrity och availability |
-| **Information theft** | keyloggers, phishing, spyware | confidentiality |
+| **Information theft** {#information-theft} | keyloggers, phishing, spyware | confidentiality |
 | **Stealthing** | backdoors och rootkits som döljer intrånget | integrity |
 
 Två äldre indelningar dyker också upp: om malware behöver ett **värdprogram** (virus) eller är fristående (maskar, trojaner, bots), och om den **kopierar sig själv** (virus, maskar) eller inte (trojaner, spam).
@@ -74,8 +74,8 @@ Boken klassar virus längs två oberoende axlar. Den första är **målet**, all
 
 | Typ | Infekterar |
 |---|---|
-| **Boot sector infector** | master boot record eller boot record; sprids när datorn startas från den infekterade disken |
-| **File infector** | filer som operativsystemet räknar som körbara, alltså program |
+| **Boot sector infector** {#boot-sector} | master boot record eller boot record; sprids när datorn startas från den infekterade disken |
+| **File infector** {#file-infector} | filer som operativsystemet räknar som körbara, alltså program |
 | **Macro virus** | makro- eller skriptkod i dokument, till exempel Word-, Excel- och PDF-filer |
 | **Multipartite virus** | flera sorters filer på flera sätt, så alla ställen måste rensas |
 
@@ -92,7 +92,7 @@ Den andra axeln är **hur viruset gömmer sig**:
 | **Polymorphic virus** | gör kopior som fungerar likadant men har olika bitmönster, så signaturen varierar; delen som gör om koden kallas mutation engine |
 | **Metamorphic virus** | skriver om sig själv helt vid varje infektion och kan ändra både utseende och beteende |
 
-Polymorphic byter alltså **utseende** men gör samma sak. Metamorphic kan byta **både utseende och beteende**.
+Polymorphic byter alltså **utseende** men gör samma sak. Metamorphic kan byta **både utseende och beteende**. {#poly-meta}
 
 ## Maskar och drive-by-downloads
 
@@ -101,9 +101,9 @@ En **worm** (mask) är ett fristående program som **själv letar upp** nya dato
 | | Virus | Worm |
 |---|---|---|
 | Värdprogram | behövs; viruset är parasitiskt | behövs inte; masken kör självständigt |
-| Spridning | när någon kör den infekterade koden | masken söker själv upp nya maskiner |
+| Spridning {#mask-mot-virus} | när någon kör den infekterade koden | masken söker själv upp nya maskiner |
 
-**Zero-day exploit:** för att överraska så mycket som möjligt utnyttjar masken en okänd sårbarhet, som omvärlden upptäcker först när masken släpps. Ingen har då hunnit skydda sig. Det var svaret på en av förra årets tentafrågor. Stuxnet, som upptäcktes 2010 och angrep industriella styrsystem, använde fyra zero-day exploits.
+**Zero-day exploit:** för att överraska så mycket som möjligt utnyttjar masken en okänd sårbarhet, som omvärlden upptäcker först när masken släpps. Ingen har då hunnit skydda sig. Det var svaret på en av förra årets tentafrågor. Stuxnet, som upptäcktes 2010 och angrep industriella styrsystem, använde fyra zero-day exploits. {#zero-day}
 
 **Drive-by-download:** kod på en kapad webbplats utnyttjar en sårbarhet i webbläsaren eller ett tillägg och installerar malware när sidan visas, utan att användaren vet om det. Skillnaden mot en mask: en drive-by-download sprider sig inte aktivt, utan **väntar** på att användare besöker sidan. En **watering-hole attack** är en riktad variant, där angriparen kapar sajter som de utvalda offren brukar besöka.
 
@@ -114,7 +114,7 @@ Det tredje spridningssättet lurar användaren att själv hjälpa till.
 - **Spam** är oönskad massutskickad e-post, i dag oftast skickad av botnät. Den kan bära bilagor med malware, trojaner eller länkar till phishing.
 - En **Trojan horse** är ett program som är, eller ser ut att vara, användbart men har dold kod som gör något oönskat när det körs (se Föreläsning 2). Ett vanligt exempel är program som utger sig för att vara antivirus. Trojanen kan behålla programmets funktion och göra något skadligt vid sidan om, ändra funktionen eller ersätta den helt.
 
-En trojan kan installera sig genom en sårbarhet, som en mask, men **trojaner kopierar sig inte själva**. På mobiler sprids det mesta skadliga som trojanska appar. Försvaret mot social engineering är främst medvetenhet och utbildning.
+En trojan kan installera sig genom en sårbarhet, som en mask, men **trojaner kopierar sig inte själva**. På mobiler sprids det mesta skadliga som trojanska appar. Försvaret mot social engineering är främst medvetenhet och utbildning. {#trojan-kopierar-inte}
 
 ## Nyttolasterna
 
@@ -133,7 +133,7 @@ En trojan kan installera sig genom en sårbarhet, som en mask, men **trojaner ko
 | **Keylogger** | fångar tangenttryckningar, ofta bara kring ord som "login" och "password" |
 | **Spyware** | övervakar mer: surfande, omdirigering till falska sidor, ändrade data |
 | **Phishing** | e-post som utger sig för att komma från en betrodd källa och lockar till en falsk inloggningssida; går brett till många, ofta via botnät |
-| **Spear-phishing** | samma bedrägeri, men mottagaren är noga utforskad och mejlet skräddarsytt för just hen; används vid spionage och bedrägerier |
+| **Spear-phishing** {#spear-phishing} | samma bedrägeri, men mottagaren är noga utforskad och mejlet skräddarsytt för just hen; används vid spionage och bedrägerier |
 
 Skillnaden mellan phishing och spear-phishing gäller alltså **vem** som är målet. När data förs ut obehörigt kallas det **data exfiltration**.
 
@@ -149,7 +149,7 @@ En **advanced persistent threat (APT)** är välfinansierade, ihärdiga angrepp 
 | Ord | Betyder |
 |---|---|
 | **Advanced** | ett brett urval av intrångstekniker och malware, egenutvecklad vid behov; delarna är noga valda för målet men inte nödvändigtvis tekniskt avancerade |
-| **Persistent** | angreppen pågår målmedvetet under lång tid mot det valda målet, tills de lyckas |
+| **Persistent** {#apt-persistent} | angreppen pågår målmedvetet under lång tid mot det valda målet, tills de lyckas |
 | **Threat** | angriparna är organiserade, kapabla och välfinansierade, och människor är aktivt inblandade |
 
 Typiska grepp är spear-phishing, drive-by-downloads från kapade sajter och angrepp via leverantörskedjan (supply chain).
@@ -214,7 +214,7 @@ export const glossary = [
 const T = "bok6-malware";
 
 export const questions = [
-  { id: "sak-bok6-v11", topic: T, difficulty: 1, ...variant("sak-11", "virusklassning efter mål"),
+  { id: "sak-bok6-v11", topic: T, anchor: "bok6#boot-sector", difficulty: 1, ...variant("sak-11", "virusklassning efter mål"),
     question: "A virus that infects the master boot record and spreads when the computer is started from the infected disk is called a:",
     options: [
       { text: "File infector virus", explain: "Ett file infector virus infekterar körbara program och sprids när programmet körs, inte när datorn startas." },
@@ -224,7 +224,7 @@ export const questions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-bok6-v09", topic: T, difficulty: 2, ...variant("sak-09", "zero-day exploit"),
+  { id: "sak-bok6-v09", topic: T, anchor: "bok6#zero-day", difficulty: 2, ...variant("sak-09", "zero-day exploit"),
     question: "A worm exploits a vulnerability that nobody knew about until the worm was launched. What does the book call this?",
     options: [
       { text: "Zero-day exploit", explain: "Sårbarheten är okänd tills attacken startar, så ingen har hunnit skydda sig mot den." },
@@ -234,7 +234,7 @@ export const questions = [
     ],
     correct: 0, reviewed: false },
 
-  { id: "sak-bok6-01", topic: T, difficulty: 2,
+  { id: "sak-bok6-01", topic: T, anchor: "bok6#två-indelningar-spridning-och-nyttolast", difficulty: 2,
     question: "Which of these is NOT one of the book's three broad ways in which malware propagates?",
     options: [
       { text: "Infected content", explain: "Det första spridningssättet: virus som fäster vid körbart innehåll." },
@@ -244,7 +244,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 6 (spridningssätt)", reviewed: false },
 
-  { id: "sak-bok6-02", topic: T, difficulty: 1,
+  { id: "sak-bok6-02", topic: T, anchor: "bok6#mask-mot-virus", difficulty: 1,
     question: "What mainly distinguishes a worm from a virus?",
     options: [
       { text: "A worm must attach itself to a host program", explain: "Det är viruset som är parasitiskt och fäster vid ett värdprogram; masken kör självständigt." },
@@ -254,7 +254,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 6 (mask mot virus)", reviewed: false },
 
-  { id: "sak-bok6-03", topic: T, difficulty: 3,
+  { id: "sak-bok6-03", topic: T, anchor: "bok6#poly-meta", difficulty: 3,
     question: "How does a metamorphic virus differ from a polymorphic virus?",
     options: [
       { text: "It encrypts its body with a new random key for every copy", explain: "Det beskriver ett encrypted virus. Polymorfiska virus kan också använda kryptering, så det skiljer inte de två åt." },
@@ -264,7 +264,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 6 (virusklassning efter hur viruset gömmer sig)", reviewed: false },
 
-  { id: "sak-bok6-04", topic: T, difficulty: 2,
+  { id: "sak-bok6-04", topic: T, anchor: "bok6#apt-persistent", difficulty: 2,
     question: "In an advanced persistent threat (APT), what does \"persistent\" refer to?",
     options: [
       { text: "Determined attacks on a chosen target over a long period", explain: "Angreppen pågår målmedvetet, ofta i smyg, mot det valda målet tills de lyckas." },
@@ -274,7 +274,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 6 (advanced persistent threat)", reviewed: false },
 
-  { id: "sak-bok6-05", topic: T, difficulty: 2,
+  { id: "sak-bok6-05", topic: T, anchor: "bok6#spear-phishing", difficulty: 2,
     question: "What makes spear-phishing different from ordinary phishing?",
     options: [
       { text: "It is sent to huge numbers of users, often via a botnet", explain: "Det beskriver vanlig phishing, som räknar med att några av de många mottagarna nappar." },
@@ -284,7 +284,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 6 (phishing och spear-phishing)", reviewed: false },
 
-  { id: "sak-bok6-06", topic: T, difficulty: 2,
+  { id: "sak-bok6-06", topic: T, anchor: "bok6#system-corruption", difficulty: 2,
     question: "Ransomware encrypts the victim's files and demands payment for the key. Which of the book's payload categories does it belong to?",
     options: [
       { text: "Information theft payload", explain: "Information theft samlar in data åt angriparen, som keyloggers och spyware gör. Ransomware låser data i stället." },
@@ -293,7 +293,7 @@ export const questions = [
       { text: "Stealthing payload", explain: "Stealthing döljer att systemet är infekterat, med backdoors och rootkits." }
     ],
     correct: 1, source: "Bokens kapitel 6 (nyttolaster)", reviewed: false },
-  { id: "sak-bok6-07", topic: "bok6-malware", difficulty: 1,
+  { id: "sak-bok6-07", topic: "bok6-malware", anchor: "bok6#trojan-kopierar-inte", difficulty: 1,
     question: "What distinguishes a Trojan horse from a virus or a worm?",
     options: [
       { text: "It does not replicate itself; it relies on tricking the user", explain: "En trojan ser användbar ut men har dold skadlig kod. Den sprids genom social engineering och kopierar sig inte själv." },
@@ -303,7 +303,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 6 (trojaner och social engineering)", reviewed: false },
 
-  { id: "sak-bok6-08", topic: "bok6-malware", difficulty: 1,
+  { id: "sak-bok6-08", topic: "bok6-malware", anchor: "bok6#information-theft", difficulty: 1,
     question: "Malware that records keystrokes to steal passwords belongs to which of the book's payload categories?",
     options: [
       { text: "System corruption payload", explain: "System corruption förstör eller låser data och system, till exempel ransomware." },

@@ -40,7 +40,7 @@ Processen är cyklisk. Implementeringen är do-steget i plan-do-check-act-modell
 
 ## Vad en security control är
 
-Boken definierar en control som en "action, device, procedure, or other measure" som minskar risk på ett av tre sätt:
+Boken definierar en control som en "action, device, procedure, or other measure" som minskar risk på ett av tre sätt: {#control-definition}
 
 1. den eliminerar eller förhindrar ett säkerhetsbrott
 2. den minskar skadan som brottet kan orsaka
@@ -56,9 +56,9 @@ Boken delar in kontrollerna på två sätt samtidigt: efter klass och efter funk
 
 | Klass | Handlar om | Exempel på kontrollfamiljer i NIST SP 800-53 |
 |---|---|---|
-| **Management controls** | säkerhetspolicyer, planering, riktlinjer och standarder som styr valet av operativa och tekniska kontroller; frågor som ledningen måste ta hand om | risk assessment, planning, program management, supply chain risk management |
-| **Operational controls** | att policyer och standarder genomförs och används rätt, att driften sköts konsekvent och att brister rättas; rutiner som främst utförs av **människor**, inte av system | awareness and training, configuration management, contingency planning, incident response, maintenance, personnel security, physical and environmental protection |
-| **Technical controls** | rätt användning av säkerhetsfunktionerna i **hårdvara och mjukvara** | access control, identification and authentication, audit and accountability, system and communications protection |
+| **Management controls** {#management} | säkerhetspolicyer, planering, riktlinjer och standarder som styr valet av operativa och tekniska kontroller; frågor som ledningen måste ta hand om | risk assessment, planning, program management, supply chain risk management |
+| **Operational controls** {#operational} | att policyer och standarder genomförs och används rätt, att driften sköts konsekvent och att brister rättas; rutiner som främst utförs av **människor**, inte av system | awareness and training, configuration management, contingency planning, incident response, maintenance, personnel security, physical and environmental protection |
+| **Technical controls** {#technical} | rätt användning av säkerhetsfunktionerna i **hårdvara och mjukvara** | access control, identification and authentication, audit and accountability, system and communications protection |
 
 Ett sätt att hålla isär dem:
 
@@ -74,7 +74,7 @@ Varje klass kan innehålla kontroller med tre olika funktioner:
 
 | Funktion | Vad den gör |
 |---|---|
-| **Supportive controls** | genomgripande, generella tekniska grundfunktioner som hänger ihop med och används av många andra kontroller |
+| **Supportive controls** {#supportive} | genomgripande, generella tekniska grundfunktioner som hänger ihop med och används av många andra kontroller |
 | **Preventative controls** | hindrar att säkerhetsbrott uppstår, genom att stoppa försök att bryta mot policyn eller utnyttja en sårbarhet |
 | **Detection and recovery controls** | reagerar på ett brott: varnar för brott eller försök till brott och ger sätt att återställa de resurser som gått förlorade |
 
@@ -106,11 +106,11 @@ Resurserna räcker sällan till allt. Ledningen gör därför en **cost-benefit 
 | inte sänker risken tillräckligt | använd fler eller andra kontroller |
 | sänker risken tillräckligt och är mest kostnadseffektiv | använd den |
 
-**Residual risk** är den risk som finns kvar när de valda kontrollerna är på plats. Målet är en acceptabel risknivå, inte noll risk. Vad en kontroll kostar är lätt att räkna ut, men vad det kostar att avstå är oklart. Därför är valet till slut ett affärsbeslut, där ledningen också tar ställning till den kvarvarande risken.
+**Residual risk** är den risk som finns kvar när de valda kontrollerna är på plats. Målet är en acceptabel risknivå, inte noll risk. Vad en kontroll kostar är lätt att räkna ut, men vad det kostar att avstå är oklart. Därför är valet till slut ett affärsbeslut, där ledningen också tar ställning till den kvarvarande risken. {#residual-risk}
 
 ## Plan och implementering
 
-En **IT security plan** är ett dokument som anger vad som ska göras, vilka resurser som behövs och vem som ansvarar. Målet är att rätta bristerna i organisationens riskprofil i tid. Enligt NIST SP 800-30 ska planen innehålla:
+En **IT security plan** är ett dokument som anger vad som ska göras, vilka resurser som behövs och vem som ansvarar. Målet är att rätta bristerna i organisationens riskprofil i tid. Enligt NIST SP 800-30 ska planen innehålla: {#security-plan}
 
 - riskerna (kombinationer av tillgång, hot och sårbarhet)
 - rekommenderade kontroller från riskbedömningen
@@ -155,14 +155,14 @@ Incident handling tas upp i Föreläsning 2 som tredje delen av säkerhetspolicy
 | | **Change management** | **Configuration management** |
 |---|---|---|
 | Frågan | vad händer om vi gör den här ändringen? | hur ser varje system ut, och vad har ändrats? |
-| Gör | prövar föreslagna ändringar, innan de genomförs, för deras följder för både säkerhet och drift | håller register över varje systems konfiguration, med versioner av hårdvara och mjukvara, och över ändringarna |
+| Gör {#change-config-gör} | prövar föreslagna ändringar, innan de genomförs, för deras följder för både säkerhet och drift | håller register över varje systems konfiguration, med versioner av hårdvara och mjukvara, och över ändringarna |
 | Används till | att godkänna, testa och dokumentera ändringar | att återställa system efter ett fel och se vilka patchar och uppgraderingar som gäller ett visst system |
 
 Båda är allmänna systemadministrationsprocesser som påverkar säkerheten. De överlappar därför IT security management och måste samspela med den.
 
 Ändringar kan bero på till exempel användares önskemål, nya hot eller patchar från leverantörer. Två svåra lägen:
 
-- **Patchar:** att testa en patch först tar tid och lämnar sårbarheten öppen under tiden. Att installera direkt ger snabbare skydd men kan få andra delar av systemet att sluta fungera. Ledningen måste avgöra om availability eller security går först.
+- **Patchar:** att testa en patch först tar tid och lämnar sårbarheten öppen under tiden. Att installera direkt ger snabbare skydd men kan få andra delar av systemet att sluta fungera. Ledningen måste avgöra om availability eller security går först. {#patchar}
 - **Ändringar som sänker säkerheten:** ibland kräver verksamheten en ändring som gör systemet mindre säkert. Då ska skälen, följderna för säkerheten och ledningens godkännande dokumenteras.
 
 I en formell process dokumenteras och testas varje ändring innan den genomförs, och berörd dokumentation uppdateras.
@@ -211,7 +211,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok15-01", topic: "bok15-kontroller", difficulty: 1,
+  { id: "sak-bok15-01", topic: "bok15-kontroller", anchor: "bok15#control-definition", difficulty: 1,
     question: "How does the book define a security control (safeguard)?",
     options: [
       { text: "A measure reducing risk by preventing, limiting or reporting a breach", explain: "En control är en åtgärd, anordning eller rutin som förhindrar ett brott, minskar skadan eller upptäcker och rapporterar det." },
@@ -221,7 +221,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 15 (vad en control är)", reviewed: false },
 
-  { id: "sak-bok15-02", topic: "bok15-kontroller", difficulty: 2,
+  { id: "sak-bok15-02", topic: "bok15-kontroller", anchor: "bok15#operational", difficulty: 2,
     question: "What characterizes operational controls?",
     options: [
       { text: "Security functions built into the hardware and software in use", explain: "Det är technical controls, som bygger på säkerhetsfunktioner i systemen." },
@@ -231,7 +231,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 15 (operational controls)", reviewed: false },
 
-  { id: "sak-bok15-03", topic: "bok15-kontroller", difficulty: 1,
+  { id: "sak-bok15-03", topic: "bok15-kontroller", anchor: "bok15#technical", difficulty: 1,
     question: "Access control, identification and authentication, and audit and accountability are control families in which class?",
     options: [
       { text: "Management controls", explain: "Management controls omfattar till exempel risk assessment, planning och program management." },
@@ -241,7 +241,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 15 (technical controls)", reviewed: false },
 
-  { id: "sak-bok15-04", topic: "bok15-kontroller", difficulty: 2,
+  { id: "sak-bok15-04", topic: "bok15-kontroller", anchor: "bok15#supportive", difficulty: 2,
     question: "In the book's categories, what is a supportive control?",
     options: [
       { text: "A control that blocks attempts to exploit a vulnerability", explain: "Det är en preventative control, som hindrar att brottet uppstår." },
@@ -251,7 +251,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 15 (kontrollernas funktioner)", reviewed: false },
 
-  { id: "sak-bok15-05", topic: "bok15-kontroller", difficulty: 2,
+  { id: "sak-bok15-05", topic: "bok15-kontroller", anchor: "bok15#residual-risk", difficulty: 2,
     question: "In the selection of controls, what is meant by residual risk?",
     options: [
       { text: "The risk level measured before any new controls are chosen", explain: "Det är utgångsläget från riskbedömningen. Residual risk är det som återstår efter kontrollerna." },
@@ -261,7 +261,7 @@ export const questions = [
     ],
     correct: 2, source: "Bokens kapitel 15 (residual risk)", reviewed: false },
 
-  { id: "sak-bok15-06", topic: "bok15-kontroller", difficulty: 1,
+  { id: "sak-bok15-06", topic: "bok15-kontroller", anchor: "bok15#security-plan", difficulty: 1,
     question: "According to the book, what does an IT security plan document?",
     options: [
       { text: "What will be done, the resources needed and who is responsible", explain: "Planen tar också upp risker, prioritet, valda kontroller, datum och krav på underhåll." },
@@ -271,7 +271,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 15 (IT security plan)", reviewed: false },
 
-  { id: "sak-bok15-07", topic: "bok15-kontroller", difficulty: 2,
+  { id: "sak-bok15-07", topic: "bok15-kontroller", anchor: "bok15#change-config-gör", difficulty: 2,
     question: "What is configuration management concerned with?",
     options: [
       { text: "Reviewing proposed changes for their effect on systems", explain: "Det är change management, som prövar en ändring innan den genomförs." },
@@ -281,7 +281,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 15 (change och configuration management)", reviewed: false },
 
-  { id: "sak-bok15-08", topic: "bok15-kontroller", difficulty: 3,
+  { id: "sak-bok15-08", topic: "bok15-kontroller", anchor: "bok15#patchar", difficulty: 3,
     question: "If patches are applied without testing them first, what must management weigh, according to the book?",
     options: [
       { text: "Whether confidentiality or integrity has the higher priority", explain: "Frågan gäller inte de två. Otestade patchar kan få annat att sluta fungera, medan testning lämnar sårbarheten öppen längre." },
@@ -290,7 +290,7 @@ export const questions = [
       { text: "Whether availability or security has the higher priority", explain: "Direkt installation ger snabbare skydd men kan orsaka fel och förlorad funktion, så ledningen avgör vad som går först." },
     ],
     correct: 3, source: "Bokens kapitel 15 (change management och patchar)", reviewed: false },
-  { id: "sak-bok15-09", topic: "bok15-kontroller", difficulty: 1,
+  { id: "sak-bok15-09", topic: "bok15-kontroller", anchor: "bok15#management", difficulty: 1,
     question: "Security policies, planning, guidelines and standards that steer the choice of other controls belong to which class of control?",
     options: [
       { text: "Management controls", explain: "Management controls är de frågor ledningen måste ta hand om, som säkerhetspolicyn, och de styr valet av operativa och tekniska kontroller." },

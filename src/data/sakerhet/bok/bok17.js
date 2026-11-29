@@ -49,7 +49,7 @@ Vad en anställd behöver lära sig beror på rollen. Boken beskriver en **learn
 
 | Nivå | För vem | Vad den ger |
 |---|---|---|
-| **Security awareness** | alla anställda, också de som inte använder IT | förklarar och främjar säkerhet, skapar ansvar och informerar om säkerhetsnyheter |
+| **Security awareness** {#awareness} | alla anställda, också de som inte använder IT | förklarar och främjar säkerhet, skapar ansvar och informerar om säkerhetsnyheter |
 | **Cybersecurity basics and literacy** | alla som på något sätt använder IT-system, också inhyrd personal | säkra vanor och en gemensam grund av termer och begrepp |
 | **Role-based security training** | de som har en funktion i IT-systemen, inte bara är användare | kunskaper och färdigheter för just den rollen |
 | **Security education and certification** | de som har särskilt ansvar för säkerheten | samlad kunskap och tvärvetenskaplig förståelse |
@@ -64,7 +64,7 @@ De två mittersta nivåerna är training. Boken jämför de tre slagen:
 | Prov | sant/falskt, flerval | problemlösning | essä |
 | Verkar på | kort sikt | medellång sikt | lång sikt |
 
-**Den viktigaste skillnaden mellan awareness och training:** awareness riktar uppmärksamheten mot en fråga, training lär ut färdigheter så att någon kan utföra en viss uppgift.
+**Den viktigaste skillnaden mellan awareness och training:** awareness riktar uppmärksamheten mot en fråga, training lär ut färdigheter så att någon kan utföra en viss uppgift. {#awareness-training}
 
 **Awareness** ska nå alla, eftersom fysisk säkerhet, besökare, sociala medier och social engineering angår alla. Programmet ska pågå hela tiden och följas upp, och målet är en säkerhetskultur i hela organisationen. Föreläsning 2 visar ett security awareness program runt Straub & Welkes modell, och i kapitlet Säkerhetskontroller, planer och rutiner hör awareness and training till implementeringen.
 
@@ -91,18 +91,18 @@ Den anställda skriver under ett anställningsavtal med ett sekretessavtal (**co
 | Princip | Innebär |
 |---|---|
 | **Least privilege** | var och en får minsta åtkomst som jobbet kräver, både logiskt och fysiskt (se Föreläsning 2) |
-| **Separation of duties** | den som kontrollerar missbruk ska inte själv kunna missbruka; har samma person både säkerhetsåtkomst och ansvar för granskningen kan hen bryta mot policyn och sopa igen spåren |
+| **Separation of duties** {#separation-of-duties} | den som kontrollerar missbruk ska inte själv kunna missbruka; har samma person både säkerhetsåtkomst och ansvar för granskningen kan hen bryta mot policyn och sopa igen spåren |
 | **Limited reliance on key employees** | ingen ska ha unik kunskap som organisationen inte klarar sig utan |
 | **Dual operator policy** | vissa uppgifter kräver två personer; i **two-person control** godkänner två anställda varandras arbete |
 | **Mandatory vacations** | obligatorisk semester avslöjar bedrägeri och förskingring; banker kräver ofta minst fem arbetsdagar i följd |
 
-**När anställningen upphör** ska personen tas bort från alla listor över behörig åtkomst, och för IT-personal ska man kontrollera att inga egna administratörskonton (rogue admin accounts) har skapats. Vakterna får veta att personen inte får komma in, koder, lås och passerkort ändras vid behov (se kapitlet Fysisk säkerhet och infrastruktur), och id-kort och utrustning lämnas tillbaka.
+**När anställningen upphör** ska personen tas bort från alla listor över behörig åtkomst, och för IT-personal ska man kontrollera att inga egna administratörskonton (rogue admin accounts) har skapats. Vakterna får veta att personen inte får komma in, koder, lås och passerkort ändras vid behov (se kapitlet Fysisk säkerhet och infrastruktur), och id-kort och utrustning lämnas tillbaka. {#upphör}
 
 ## Acceptable use policy
 
 En **acceptable use policy (AUP)** beskriver hur användarna får använda organisationens tillgångar: vad som är tillåtet och vad som inte är det. Den gäller alla anställda med åtkomst till någon tillgång, och att skriva under att man läst och godtar den bör vara ett villkor för anställningen.
 
-Arbetet följer fem steg: riskbedömning, skriva policyn, sprida den, följa upp efterlevnaden och genomdriva den konsekvent och rättvist. En tydlig policy som genomdrivs kan minska organisationens ansvar om en anställd bryter mot den och kunddata läcker.
+Arbetet följer fem steg: riskbedömning, skriva policyn, sprida den, följa upp efterlevnaden och genomdriva den konsekvent och rättvist. En tydlig policy som genomdrivs kan minska organisationens ansvar om en anställd bryter mot den och kunddata läcker. {#aup-ansvar}
 
 Policyn anger syfte och omfattning, reglerna och följderna av att bryta mot dem. E-post, internet och sociala medier regleras här:
 
@@ -110,7 +110,7 @@ Policyn anger syfte och omfattning, reglerna och följderna av att bryta mot dem
 |---|---|
 | Allmän användning | skydda företagets information, använda gott omdöme vid privat användning |
 | Säkerhet | mobila enheter följer BYOD-policyn, lösenord följer lösenordspolicyn, stor försiktighet med e-postbilagor |
-| Otillåtet i system och nät | kopiera upphovsrättsskyddat material, avslöja sitt lösenord eller låta andra använda kontot, kringgå autentisering |
+| Otillåtet i system och nät {#otillåtet-system} | kopiera upphovsrättsskyddat material, avslöja sitt lösenord eller låta andra använda kontot, kringgå autentisering |
 | Otillåtet i e-post | trakasserier, spam, förfalskade e-posthuvuden |
 | Bloggar och sociala medier | tillåtet om det sker professionellt och inte stör arbetet; förbjudet att skada företagets rykte eller låta egna åsikter framstå som företagets |
 
@@ -148,13 +148,13 @@ Enligt NIST ger en förmåga att hantera incidenter fyra fördelar: man svarar s
 
 **Upptäcka.** Personalen ska veta vem de ska rapportera till. Automatiska verktyg är system integrity verification tools (kontrollerar att viktiga filer inte ändrats), log analysis tools, IDS och IPS (se kapitlen om intrusion detection och om firewalls och intrusion prevention).
 
-**Triage.** Alla rapporter, via e-post, helpdesk eller IDS, går till en enda kontaktpunkt. Triage ber vid behov om mer information, avgör om incidenten är ny eller del av en pågående och lämnar den vidare i prioritetsordning.
+**Triage.** Alla rapporter, via e-post, helpdesk eller IDS, går till en enda kontaktpunkt. Triage ber vid behov om mer information, avgör om incidenten är ny eller del av en pågående och lämnar den vidare i prioritetsordning. {#triage}
 
 **Åtgärda.** Rutinerna ska tala om hur man hittar orsaken och återhämtar sig med minsta möjliga skada, till exempel genom att filtrera trafik, patcha och bygga om system. De ska också peka ut vilka chefer som fattar de svåra besluten, som att koppla bort organisationen från internet när en mask sprids via e-post. Organisationen bestämmer i förväg när en incident ska rapporteras till polisen eller ett **CERT** (computer emergency response team). Ska bevisen användas i domstol måste insamlingen och förvaringen dokumenteras.
 
-**Dokumentera.** Efteråt tar man reda på vilken sårbarhet som låg bakom, skriver ner vad som hände och ser över riskbedömningen och kontrollerna. En incident kan vara ren otur, men oftare visar den att riskbilden har ändrats. IT security management är alltså en cykel; i kapitlet Säkerhetskontroller, planer och rutiner är incident handling en del av uppföljningen.
+**Dokumentera.** Efteråt tar man reda på vilken sårbarhet som låg bakom, skriver ner vad som hände och ser över riskbedömningen och kontrollerna. En incident kan vara ren otur, men oftare visar den att riskbilden har ändrats. IT security management är alltså en cykel; i kapitlet Säkerhetskontroller, planer och rutiner är incident handling en del av uppföljningen. {#dokumentera}
 
-**Samma ordning som i Föreläsning 2.** Där är **Detection and Analysis** det första steget, följt av containment, eradication och recovery. Att Detection and Analysis kommer först var svaret på en av förra årets tentafrågor. Boken använder inte de orden, men också där kommer upptäckten först, och CSIRT:s fyra uppgifter följer ungefär samma ordning: upptäcka, begränsa skadan, åtgärda svagheten och återställa.
+**Samma ordning som i Föreläsning 2.** Där är **Detection and Analysis** det första steget, följt av containment, eradication och recovery. Att Detection and Analysis kommer först var svaret på en av förra årets tentafrågor. Boken använder inte de orden, men också där kommer upptäckten först, och CSIRT:s fyra uppgifter följer ungefär samma ordning: upptäcka, begränsa skadan, åtgärda svagheten och återställa. {#samma-ordning}
 `,
 };
 
@@ -201,7 +201,7 @@ export const glossary = [
 ];
 
 export const questions = [
-  { id: "sak-bok17-v05", topic: "bok17-personal", difficulty: 1, ...variant("sak-05", "incidenthanteringens första steg"),
+  { id: "sak-bok17-v05", topic: "bok17-personal", anchor: "bok17#samma-ordning", difficulty: 1, ...variant("sak-05", "incidenthanteringens första steg"),
     question: "In the book's account of how an organization manages security incidents, which activity comes first?",
     options: [
       { text: "Sorting and prioritizing the incoming reports", explain: "Det är triage, som tar emot rapporterna när en möjlig incident redan har upptäckts." },
@@ -211,7 +211,7 @@ export const questions = [
     ],
     correct: 2, reviewed: false },
 
-  { id: "sak-bok17-01", topic: "bok17-personal", difficulty: 1,
+  { id: "sak-bok17-01", topic: "bok17-personal", anchor: "bok17#awareness", difficulty: 1,
     question: "Which level of the IT learning continuum must reach all employees, including those who do not use IT systems?",
     options: [
       { text: "Security awareness programs", explain: "Awareness ska nå alla, eftersom ämnen som fysisk säkerhet, besökare och social engineering angår alla anställda." },
@@ -221,7 +221,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 17 (lärandets fyra nivåer)", reviewed: false },
 
-  { id: "sak-bok17-02", topic: "bok17-personal", difficulty: 2,
+  { id: "sak-bok17-02", topic: "bok17-personal", anchor: "bok17#awareness-training", difficulty: 2,
     question: "According to the book, what is the most significant difference between security awareness and security training?",
     options: [
       { text: "Awareness teaches skills; training directs attention to issues", explain: "Tvärtom: det är training som lär ut färdigheter och awareness som riktar uppmärksamheten." },
@@ -231,7 +231,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 17 (awareness och training)", reviewed: false },
 
-  { id: "sak-bok17-03", topic: "bok17-personal", difficulty: 2,
+  { id: "sak-bok17-03", topic: "bok17-personal", anchor: "bok17#separation-of-duties", difficulty: 2,
     question: "Which personnel security principle says that one person should not have both security access and audit responsibilities?",
     options: [
       { text: "Least privilege", explain: "Least privilege ger var och en minsta åtkomst som jobbet kräver. Den delar inte upp kontroll och utförande mellan personer." },
@@ -241,7 +241,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 17 (principer under anställningen)", reviewed: false },
 
-  { id: "sak-bok17-04", topic: "bok17-personal", difficulty: 1,
+  { id: "sak-bok17-04", topic: "bok17-personal", anchor: "bok17#upphör", difficulty: 1,
     question: "From a security point of view, which action belongs to the termination of employment?",
     options: [
       { text: "Removing the person from all authorized access lists", explain: "När anställningen upphör tas alla behörigheter bort och all utrustning lämnas tillbaka. För IT-personal kontrolleras också att inga egna administratörskonton har skapats." },
@@ -251,7 +251,7 @@ export const questions = [
     ],
     correct: 0, source: "Bokens kapitel 17 (anställningens tre skeden)", reviewed: false },
 
-  { id: "sak-bok17-05", topic: "bok17-personal", difficulty: 2,
+  { id: "sak-bok17-05", topic: "bok17-personal", anchor: "bok17#otillåtet-system", difficulty: 2,
     question: "Which of these does a typical acceptable use policy (AUP) list as unacceptable use?",
     options: [
       { text: "Blogging in a professional and responsible way", explain: "Bloggning är tillåten om den sker professionellt och inte stör arbetet. Förbjudet är att skada företagets rykte." },
@@ -261,7 +261,7 @@ export const questions = [
     ],
     correct: 3, source: "Bokens kapitel 17 (acceptable use policy)", reviewed: false },
 
-  { id: "sak-bok17-06", topic: "bok17-personal", difficulty: 2,
+  { id: "sak-bok17-06", topic: "bok17-personal", anchor: "bok17#triage", difficulty: 2,
     question: "In computer security incident handling, what does the triage function do?",
     options: [
       { text: "Scans critical system files for unauthorized changes", explain: "Det gör system integrity verification tools, ett av de automatiska verktygen för att upptäcka incidenter." },
@@ -271,7 +271,7 @@ export const questions = [
     ],
     correct: 1, source: "Bokens kapitel 17 (triage)", reviewed: false },
 
-  { id: "sak-bok17-07", topic: "bok17-personal", difficulty: 3,
+  { id: "sak-bok17-07", topic: "bok17-personal", anchor: "bok17#dokumentera", difficulty: 3,
     question: "According to the book, what should happen after a security incident has been handled?",
     options: [
       { text: "Delete the collected evidence once systems are restored", explain: "Bevisen kan behövas om incidenten polisanmäls, och då måste insamlingen och förvaringen vara dokumenterad." },
@@ -280,7 +280,7 @@ export const questions = [
       { text: "Close the case, since most incidents are one-off events", explain: "En incident kan vara ren otur, men oftare visar den att organisationens riskbild har ändrats." },
     ],
     correct: 2, source: "Bokens kapitel 17 (efter incidenten)", reviewed: false },
-  { id: "sak-bok17-08", topic: "bok17-personal", difficulty: 2,
+  { id: "sak-bok17-08", topic: "bok17-personal", anchor: "bok17#aup-ansvar", difficulty: 2,
     question: "According to the book, why should an organization enforce its acceptable use policy consistently and fairly?",
     options: [
       { text: "So that employees never need security awareness training", explain: "AUP:n och awareness kompletterar varandra; programmet för awareness ska pågå hela tiden." },
