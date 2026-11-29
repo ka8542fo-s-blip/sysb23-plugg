@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 861 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
+- **Test:** `npm test` = 801 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -1076,69 +1076,62 @@ hämtar `TIMEEDIT_URL` (repovariabel), kör parserns test, normaliserar via
 - **Inte byggt:** rensning av filer vars text har ändrats (de ligger kvar
   i `public/audio` och i manifestet tills någon tar bort dem).
 
-## Säkerhet på engelska (2026-11-29)
+## Kompendiet på engelska (Säkerhet, 2026-11-29)
 
-Tentan i Säkerhet är helt på engelska, så kompendiet, Öva och resten går att
-läsa på engelska. Bara Säkerhet; ingen annan delkurs har engelsk text eller
-växel.
+Tentan i Säkerhet är helt på engelska, så KOMPENDIET går att läsa på
+engelska. Bara kompendiet och bara Säkerhet: allt annat (flikarna och
+gränssnittet, Öva, Begrepp, Ordlistan, Essä, Tenta, Uppgifter, Hem, Schema)
+är alltid svenska. (Kasper ändrade omfånget 29 nov: först byggdes engelska
+även för Öva-förklaringar, ordlista, ämnen, tentafrågor, essäer och
+etiketter; det togs bort samma dag och finns bara i git-historiken,
+commit 36eb36f–55059a1.)
 
 - **Växeln** (`components/LanguageToggle.jsx`): 🇸🇪 Svenska [brytare]
-  English 🇬🇧, i sidhuvudet bredvid temaknappen och i Läs bredvid "Lyssna på
-  kapitlet". Syns bara i delkurser med `en` i manifestet. Valet sparas per
-  delkurs i `sysb23:sprak` och gäller tills man byter.
-- **Mekanismen** (`lib/courseLanguage.js`): App hämtar delkursen och
-  `localizeCourse(course, lang)` lägger de engelska texterna över de
-  svenska på ett ställe, så att Läs, Öva, sökningen, ordlistan och
-  uppläsningen får engelskan utan ändringar i varje vy. Id:na är desamma i
-  båda språken, så lästa kapitel, Öva-status och svar påverkas inte. Saknas
-  en engelsk text visas den svenska; ett kapitel utan engelska märks
-  `untranslated` och visar en notis. Gränssnittets etiketter står i
-  `lib/uiText.js` (läsvyn, innehållsförteckningen) och flikarna i
-  `VIEW_LABELS_EN` i Nav.jsx.
+  English 🇬🇧, i Läs › Kompendium: överst i översikten och vid kapitlet
+  bredvid "Lyssna på kapitlet". Inte i sidhuvudet. Syns bara i delkurser
+  med `en` i manifestet. Valet sparas per delkurs i `sysb23:sprak` och
+  gäller tills man byter; App håller det i `LanguageContext`.
+- **Vad som byts** (`lib/courseLanguage.js`, `compendiumIn(course, lang)`):
+  sammanfattningens och kapitlens `title`, `lead` och `body` (med
+  tabeller), kompendiets intro (`readingIntro`, lästiden på engelska) och
+  tentainfo-rutan (`examNote`). KnowledgeHub använder det för översikten,
+  kapitelvyn och sökningens kapiteldel. Etiketter, kapitlens `label`,
+  "Kärnan i korthet" och "Se upp för" (ämnenas keyPoints och pitfalls),
+  Begrepp och Ordlistan är svenska.
 - **Texterna** ligger i `src/data/sakerhet/en/`, en fil per kapitel
-  (`fo1.js`, `bok4.js` …) med kapitlets `label`, `examArea`, `title`,
-  `lead`, `sources` och `body`, ämnets `name`, `summary`, `keyPoints`
-  och `pitfalls`, ordlistans definitioner (nycklade på termen) och Öva-
-  förklaringarna (en per alternativ, i alternativens ordning). `summary.js`
-  har sammanfattningen, introt och tentainfon. `en/index.js` samlar dem.
+  (`fo1.js`, `bok4.js` …) med `chapter = { id, title, lead, body }`;
+  `summary.js` har också `intro` och `examNote`. `en/index.js` samlar dem.
 - **Ankarna:** en engelsk rubrik bär den svenska rubrikens id som markör,
   `## The core {#kärnan}` (`headingId` i compendiumAnchor.js), och
   styckemarkörerna står på samma ställen. "Visa i kompendiet" landar
-  därför rätt i båda språken.
-- **Uppläsningen** läser engelsk text med en engelsk röst (`lang` i
-  useReadAloud): amerikansk engelska. Valet står i `lib/ttsVoices.js`:
-  Edges neurala röster Ava, Andrew, Emma och Brian först, sedan andra
-  neurala, förbättrade röster, beprövade lokala (Samantha, Alex, Daniel …)
-  och Googles nätverksröst sist. macOS skämtröster (Albert, Bubblor …),
-  som Chrome på Mac listar som engelska, väljs aldrig. Ett kapitel som ännu
-  är på svenska läses på svenska.
+  därför rätt oavsett språk.
+- **Uppläsningen** läser varje stycke med rösten för sitt språk: närmaste
+  `lang`-attribut (ChapterView sätter `lang="en"` på titel, ingress och
+  kapiteltext). Engelska: amerikansk engelska, Edges neurala röster Ava,
+  Andrew, Emma och Brian först (`lib/ttsVoices.js`), sedan förbättrade och
+  beprövade lokala röster (Samantha …), Googles nätverksröst sist; macOS
+  skämtröster (Albert, Bubblor …) aldrig. "Kärnan i korthet" läses på
+  svenska. Förgenererat ljud bara för svenska stycken.
 - **Översättningen** gjordes kapitel för kapitel av underagenter med
-  originalformuleringarna ur bilderna och boken, och lästes sedan av Claude
-  mot den svenska texten stycke för stycke (inte av Kasper). Språknivån:
-  tydlig läroboksengelska med korta meningar, bokens och föreläsningarnas
-  termer exakt, ingen ny sakinformation. Svenskspecifika noter är anpassade:
-  "Trillion är biljon" blev "A trillion is a thousand billion", och svenska
-  översättningar av termer i ordlistan och i parenteser är borttagna.
+  originalformuleringarna ur bilderna och boken, och granskades av en
+  annan underagent (bokkapitlen) eller av Claude (sammanfattningen och
+  föreläsningarna) mot den svenska texten stycke för stycke, inte av
+  Kasper. Språknivån: tydlig läroboksengelska med korta meningar, bokens
+  och föreläsningarnas termer exakt, ingen ny sakinformation.
+  Svenskspecifika noter är anpassade ("Trillion är biljon" blev "A
+  trillion is a thousand billion") och svenska ord i parentes efter
+  engelska termer borttagna.
 - **Testet** `scripts/sakerhet-engelska.test.mjs` jämför varje engelsk fil
-  med den svenska: samma ankare, samma rubriker, stycken, punkter och
-  tabellrader, samma tal (medvetna avvikelser i `NUMBER_EXCEPTIONS`),
-  samma ordlistetermer och frågor, och inga svenska rester. `REQUIRED`
-  listar kapitlen som ska finnas. `course-language.test.mjs` testar
-  mekanismen.
-- **Klart (29 nov):** steg 1, sammanfattningen och föreläsning 1, 2 och
-  gästföreläsningen; steg 2, lärarens fokuskapitel 2, 4, 6, 7, 9, 10, 14,
-  15 och 16; steg 3, övriga bokkapitel 1, 3, 5, 8, 13, 17 och 19. Varje
-  kapitel med ämne, ordlista och Öva-förklaringar. Bokkapitlen översattes
-  av en underagent per kapitel och granskades av en annan, stycke för
-  stycke mot svenskan och med bokens termer. Steg 4: förklaringarna till
-  förra årets tentafrågor (`en/examBank.js`, sak-01–26), granskade av
-  Claude. Kvar: steg 5 (essäer, Uppgifter, provtentan, källraderna i Öva
-  och övriga etiketter).
-- **Ändras en svensk text** ska den engelska ändras i samma commit; testet
-  fångar ändrade ankare, block, tabellrader och tal, men inte en ändrad
-  mening.
-- **En annan delkurs** får engelska med en `en/`-mapp i samma form, ett
-  `en`-fält i manifestet och ett eget test som `sakerhet-engelska`.
+  med den svenska: samma ankare, rubriker, stycken, punkter och
+  tabellrader, samma tal (medvetna avvikelser i `NUMBER_EXCEPTIONS`), inga
+  svenska rester, och att hela kompendiet och inget annat finns.
+  `course-language.test.mjs` testar mekanismen.
+- **Ändras en svensk kapiteltext** ska den engelska ändras i samma commit;
+  testet fångar ändrade ankare, block, tabellrader och tal, men inte en
+  ändrad mening.
+- **En annan delkurs** får ett engelskt kompendium med en `en/`-mapp i
+  samma form, ett `en`-fält i manifestet och ett test som
+  `sakerhet-engelska`.
 
 ## Lagringsnycklar
 
@@ -1146,7 +1139,7 @@ växel.
 `exams`, `essays`, `settings` (bl.a. `practiceRecent` — per delkurs och
 `"<kurs>:tenta"` —, `practiceOrder`, `practiceTopics`, `practiceScope`,
 `practiceExams`, `practiceExamOrder`), `lasSegment`, `delkurs`, `schemaVy`,
-`upplasningstakt`, `sprak` (språket per delkurs, Säkerhet), `sqlSlump`, `sqlLage`, `sqlOppen`, `sqlHjalp`,
+`upplasningstakt`, `sprak` (kompendiets språk per delkurs, Säkerhet), `sqlSlump`, `sqlLage`, `sqlOppen`, `sqlHjalp`,
 `sqlSlumpUppgift`, `bpmnUppgift` (senast öppna BPMN-uppgiften), `bpmnOrdning`
 ("ordning" | "slump"), `ovaGenomgang` (Genomgång i Öva per delkurs: avbetade
 frågor och fel att göra om; nollställs bara med "Börja om genomgången"),

@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 15 (bok15) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok15 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok15",
-  label: "Book chapter 15",
-  examArea: "Book questions",
   title: "Security controls, plans and procedures",
   lead: "What happens after the risk assessment: what kinds of controls there are, how to select them and write a security plan, and how the work is followed up once the controls are in place.",
-  sources: ["Stallings & Brown ch. 15 (pp. 831–866)"],
   body: `
 ## The core {#kärnan}
 
@@ -161,159 +159,4 @@ Changes can result from, for example, user requests, new threats or patches from
 
 In a formal process, every change is documented and tested before it is implemented, and the related documentation is updated.
 `,
-};
-
-export const topic = {
-  id: "bok15-kontroller",
-  name: "Security controls, plans and procedures",
-  summary: "A security control reduces risk by preventing a security violation, limiting the harm or discovering it. Controls are divided into three classes (management, operational, technical) and three functions (supportive, preventative, detection and recovery). They are selected through a trade-off between cost and risk reduction, written into an IT security plan, implemented with training and followed up with maintenance, security compliance, change and configuration management, and incident handling.",
-  keyPoints: [
-    "Security control: a measure that reduces risk by preventing a violation, limiting the harm or discovering and reporting it; also called a safeguard or countermeasure.",
-    "Management controls: policies, planning, guidelines and standards that influence the selection of other controls.",
-    "Operational controls: procedures carried out mainly by people, for example training and incident handling.",
-    "Technical controls: security capabilities in hardware and software, for example access control and logging.",
-    "The functions: supportive (a foundation that other controls build on), preventative (prevent breaches) and detection and recovery (warn and restore).",
-    "Residual risk: the risk that remains after the selected controls; management chooses an acceptable level after a cost-benefit analysis.",
-    "IT security plan: what will be done, with which resources, by whom and when, for each risk.",
-    "The follow-up: maintenance, security compliance, change and configuration management, and incident handling.",
-    "Change versus configuration management: the first reviews a change before it is made; the second records what each system looks like and what has changed.",
-  ],
-  pitfalls: [
-    "Class and function are two different classifications: management, operational and technical are classes; supportive, preventative, and detection and recovery are functions.",
-    "The book has three functions and no deterrence; the countermeasure matrix in Lecture 2 has four rows (deterrence, prevention, detection, remedies).",
-    "Operational controls are carried out by people, technical controls by hardware and software. Physical and environmental protection counts as operational in the NIST list.",
-    "Change management reviews a change before it is made; configuration management records what the systems look like and what has changed.",
-    "Security compliance is an audit of whether the security plan is followed; maintenance keeps the controls working.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Security control (safeguard, countermeasure)":
-    "An action, device, procedure, or other measure that reduces risk by preventing a security violation, limiting the harm or discovering and reporting it.",
-  "Management control":
-    "Controls that focus on security policies, planning, guidelines and standards and influence the selection of operational and technical controls, for example risk assessment and planning.",
-  "Operational control":
-    "Controls that ensure that policies and standards are correctly implemented and used, and that are carried out mainly by people, for example training, incident handling and physical protection.",
-  "Technical control":
-    "Controls that involve the correct use of the security capabilities in hardware and software, for example access control, authentication and logging.",
-  "Supportive control":
-    "Pervasive, generic, underlying technical capabilities that many other controls build on and use.",
-  "Preventative control":
-    "A control that prevents security breaches from occurring, by inhibiting attempts to violate security policy or exploit a vulnerability.",
-  "Detection and recovery control":
-    "A control that responds to a security breach: it warns of violations or attempted violations and provides means to restore lost resources.",
-  "IT security plan":
-    "A document that states what will be done to correct deficiencies in the risk profile, what resources are needed, who is responsible and when it will happen.",
-  "Implementation plan":
-    "A table that summarizes the security plan for each risk: level of risk, recommended and selected controls, priority, resources, responsible persons and dates.",
-  "Security compliance":
-    "An audit of whether the organization follows its security plan: that policies and plans exist, and that suitable controls were chosen and are maintained and used correctly.",
-  "Change management":
-    "The process that reviews proposed changes to systems, before they are implemented, for their implications for security and operations.",
-  "Configuration management":
-    "The process that keeps track of each system's configuration, with the hardware and software versions, and of the changes to it. Needed to restore systems and to know which patches are relevant.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // How does the book define a security control (safeguard)?
-  "sak-bok15-01": [
-    // A measure reducing risk by preventing, limiting or reporting a breach
-    "A control is an action, device or procedure that prevents a violation, minimizes the harm or discovers and reports it.",
-    // A document stating what will be done, with which resources and by whom
-    "That is an IT security plan, which describes how the selected controls will be implemented.",
-    // An audit that checks whether the organization follows its security plan
-    "That is security compliance, one aspect of the follow-up.",
-    // The level of risk that remains once the chosen measures are in place
-    "That is residual risk, the risk that remains after the controls.",
-  ],
-  // What characterizes operational controls?
-  "sak-bok15-02": [
-    // Security functions built into the hardware and software in use
-    "Those are technical controls, which rely on security capabilities in the systems.",
-    // Policies and standards that guide the choice of other controls
-    "Those are management controls, which influence the selection of operational and technical controls.",
-    // Generic capabilities that many other controls are built upon
-    "Those are supportive controls, a function and not a class.",
-    // Procedures carried out mainly by people rather than by systems
-    "Operational controls ensure that policies are correctly implemented and used, and they are carried out mainly by people.",
-  ],
-  // Access control, identification and authentication, and audit and accountability are control families in which class?
-  "sak-bok15-03": [
-    // Management controls
-    "Management controls include, for example, risk assessment, planning and program management.",
-    // Operational controls
-    "Operational controls include, for example, awareness and training, incident response, and physical and environmental protection.",
-    // Technical controls
-    "All three rely on security capabilities in hardware and software and count as technical controls in NIST SP 800-53.",
-    // Preventative controls
-    "Preventative is a function found within all three classes, not a class in itself.",
-  ],
-  // In the book's categories, what is a supportive control?
-  "sak-bok15-04": [
-    // A control that blocks attempts to exploit a vulnerability
-    "That is a preventative control, which prevents the breach from occurring.",
-    // A generic capability that many other controls rely upon
-    "Supportive controls are pervasive, underlying capabilities that are interrelated with and used by many other controls.",
-    // A control that warns of a breach and restores lost resources
-    "That is a detection and recovery control.",
-    // A policy or standard that steers the choice of other controls
-    "That describes management controls, a class and not a function.",
-  ],
-  // In the selection of controls, what is meant by residual risk?
-  "sak-bok15-05": [
-    // The risk level measured before any new controls are chosen
-    "That is the starting point from the risk assessment. Residual risk is what remains after the controls.",
-    // The risk that is shared with a third party such as an insurer
-    "That is risk transfer, a different way of treating a risk than implementing controls.",
-    // The risk remaining after the selected controls are in place
-    "Management selects the controls that give an acceptable level of risk and decides on the risk that remains.",
-    // The share of risk that a control removes when fully in place
-    "That is the risk reduction, which is weighed against the cost in the cost-benefit analysis.",
-  ],
-  // According to the book, what does an IT security plan document?
-  "sak-bok15-06": [
-    // What will be done, the resources needed and who is responsible
-    "The plan also covers the risks, priority, selected controls, dates and maintenance requirements.",
-    // The hardware and software versions installed on each system
-    "That is configuration management, one aspect of the follow-up.",
-    // Whether the organization's controls follow its security plan
-    "That is checked in security compliance, an audit carried out afterwards.",
-    // How incidents are detected, analysed, contained and recovered from
-    "Those are the steps of incident response (see Lecture 2), not the contents of an IT security plan.",
-  ],
-  // What is configuration management concerned with?
-  "sak-bok15-07": [
-    // Reviewing proposed changes for their effect on systems
-    "That is change management, which reviews a change before it is implemented.",
-    // Tracking each system's configuration and the changes to it
-    "Configuration management records hardware and software versions, so that systems can be restored and the relevant patches can be found.",
-    // Auditing whether the organization follows its security plan
-    "That is security compliance.",
-    // Checking periodically that controls still work as intended
-    "That is maintenance of the controls.",
-  ],
-  // If patches are applied without testing them first, what must management weigh, according to the book?
-  "sak-bok15-08": [
-    // Whether confidentiality or integrity has the higher priority
-    "The question is not about those two. Untested patches can make other things stop working, while testing leaves the vulnerability open longer.",
-    // Whether to accept the risk or to transfer it to an insurer
-    "Risk acceptance and risk transfer are ways of treating a risk (see the chapter on IT security management and risk assessment), not the patch issue.",
-    // Whether to use technical or operational controls instead
-    "The choice of class is not the issue; a patch is a change that change management reviews.",
-    // Whether availability or security has the higher priority
-    "Installing right away gives faster protection but can cause failures and loss of functionality, so management decides which has higher priority.",
-  ],
-  // Security policies, planning, guidelines and standards that steer the choice of other controls belong to which class of control?
-  "sak-bok15-09": [
-    // Management controls
-    "Management controls concern the issues that management needs to address, such as the security policy, and they influence the selection of operational and technical controls.",
-    // Operational controls
-    "Operational controls are procedures carried out mainly by people, such as training and incident handling.",
-    // Technical controls
-    "Technical controls rely on security capabilities in hardware and software, such as access control and logging.",
-    // Supportive controls
-    "Supportive is a function, not a class: underlying technical capabilities that other controls build on.",
-  ],
 };

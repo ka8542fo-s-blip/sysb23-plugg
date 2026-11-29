@@ -1,84 +1,61 @@
-// Språk per delkurs (Säkerhet på engelska, 29 nov 2026). En delkurs med `en`
-// i manifestet kan visas på engelska. localizeCourse lägger de engelska
-// texterna över de svenska på ett enda ställe (App, där delkursen hämtas),
-// så att Läs, Öva, sökningen, ordlistan och uppläsningen får den engelska
-// texten utan ändringar i varje vy. Saknas en engelsk text visas den
-// svenska, och kapitlet märks `untranslated`.
+// Kompendiet på engelska (Säkerhet, 29 nov 2026). Bara KOMPENDIET kan visas
+// på engelska: sammanfattningen och kapitlen (titel, ingress och löptext med
+// tabeller) samt kompendiets översiktstext och tentainfo-rutan i Läs. Allt
+// annat är alltid svenska: flikarna och gränssnittet, Öva, Begrepp,
+// Ordlistan, Essä, Tenta, Uppgifter, Hem och Schema.
 //
-// Id:na är desamma i båda språken, så lästa kapitel, Öva-status och sparade
-// svar påverkas inte av ett språkbyte. Valet sparas per delkurs i
-// sysb23:sprak (KEYS.language) och gäller tills man byter.
+// Växeln (components/LanguageToggle.jsx) sitter i Läs › Kompendium, i
+// översikten och vid kapitlet bredvid "Lyssna på kapitlet". Valet sparas per
+// delkurs i sysb23:sprak (KEYS.language) och gäller tills man byter. Id:na
+// och ankarna är desamma i båda språken (de engelska rubrikerna bär den
+// svenska rubrikens id), så lästa kapitel och "Visa i kompendiet" fungerar
+// oavsett språk. Uppläsningen läser engelsk text med engelsk röst.
 //
-// `en` har formen (se src/data/sakerhet/en/index.js):
-//   { intro, examNote, chapters: { [kapitelId]: { label, examArea, title, lead, sources, body } },
-//     topics: { [ämnesId]: { name, summary, keyPoints, pitfalls } },
-//     glossary: { [term]: definition },
-//     questions: { [frågeId]: [förklaring per alternativ] },
-//     examBank: { [frågeId]: { options?: [förklaring per alternativ], explanation?, note? } } }
+// `en` i manifestet (src/data/sakerhet/en/index.js):
+//   { intro, examNote, chapters: { [kapitelId]: { title, lead, body } } }
 import { createContext, useContext } from "react";
 
-const CHAPTER_FIELDS = ["label", "examArea", "title", "lead", "sources", "body"];
-const TOPIC_FIELDS = ["name", "summary", "keyPoints", "pitfalls"];
+const CHAPTER_FIELDS = ["title", "lead", "body"];
 
 export function hasEnglish(course) {
   return Boolean(course?.en);
 }
 
-function pick(source, fields) {
-  const out = {};
-  for (const field of fields) if (source[field] !== undefined) out[field] = source[field];
-  return out;
-}
-
 function localizeChapter(chapter, text) {
-  if (!text) return { ...chapter, lang: "sv", untranslated: true };
-  return { ...chapter, ...pick(text, CHAPTER_FIELDS), lang: "en" };
-}
-
-// En fråga: en lista är förklaringarna per alternativ, ett objekt kan också
-// ha frågans förklaring och notis (tentafrågorna).
-function localizeQuestion(question, text) {
-  if (!text) return question;
-  const explains = Array.isArray(text) ? text : text.options;
-  const out = { ...question };
-  if (explains && question.options) {
-    out.options = question.options.map((option, i) =>
-      explains[i] !== undefined ? { ...option, explain: explains[i] } : option,
-    );
-  }
-  if (!Array.isArray(text)) Object.assign(out, pick(text, ["explanation", "note"]));
+  if (!text) return { ...chapter, lang: "sv" };
+  const out = { ...chapter, lang: "en" };
+  for (const field of CHAPTER_FIELDS) if (text[field] !== undefined) out[field] = text[field];
   return out;
 }
 
 const cache = new WeakMap();
 
-export function localizeCourse(course, lang) {
-  if (lang !== "en" || !course?.en) return course;
+// Kompendiet i det valda språket: { chapters, summary, intro, examNote, lang }.
+// Id, nummer, ämnen, lästid och allt annat i kapitlen står kvar.
+export function compendiumIn(course, lang) {
+  const swedish = {
+    chapters: course?.chapters || [],
+    summary: course?.summary || null,
+    intro: course?.readingIntro || "",
+    examNote: course?.examNote,
+    lang: "sv",
+  };
+  if (lang !== "en" || !course?.en) return swedish;
   const cached = cache.get(course);
   if (cached) return cached;
   const en = course.en;
-  const chapters = en.chapters || {};
-  const localized = {
-    ...course,
+  const english = {
+    chapters: swedish.chapters.map((chapter) => localizeChapter(chapter, en.chapters?.[chapter.id])),
+    summary: swedish.summary && localizeChapter(swedish.summary, en.chapters?.[swedish.summary.id]),
+    intro: en.intro ?? swedish.intro,
+    examNote: en.examNote ?? swedish.examNote,
     lang: "en",
-    chapters: course.chapters?.map((chapter) => localizeChapter(chapter, chapters[chapter.id])),
-    summary: course.summary ? localizeChapter(course.summary, chapters[course.summary.id]) : course.summary,
-    readingIntro: en.intro ?? course.readingIntro,
-    examNote: en.examNote ?? course.examNote,
-    topics: course.topics?.map((topic) =>
-      en.topics?.[topic.id] ? { ...topic, ...pick(en.topics[topic.id], TOPIC_FIELDS) } : topic,
-    ),
-    glossary: course.glossary?.map((entry) =>
-      en.glossary?.[entry.term] ? { ...entry, definition: en.glossary[entry.term] } : entry,
-    ),
-    questions: course.questions?.map((question) => localizeQuestion(question, en.questions?.[question.id])),
-    examBank: course.examBank?.map((question) => localizeQuestion(question, en.examBank?.[question.id])),
   };
-  cache.set(course, localized);
-  return localized;
+  cache.set(course, english);
+  return english;
 }
 
-// Språket och växeln i hela appen: { lang, setLang, available }.
+// Kompendiets språk i appen: { lang, setLang, available }. App håller valet.
 export const LanguageContext = createContext({ lang: "sv", setLang: () => {}, available: false });
 
 export function useLanguage() {

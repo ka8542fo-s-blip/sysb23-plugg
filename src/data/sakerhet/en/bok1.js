@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 1 (bok1) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok1 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok1",
-  label: "Book chapter 1",
-  examArea: "Book questions",
   title: "Basic concepts: CIA, threats and attacks",
   lead: "The book's first chapter lays the foundation: what computer security should protect, how serious a loss is, what kinds of threats and attacks there are, and which principles guide how the protection is built.",
-  sources: ["Stallings & Brown ch. 1 (pp. 37–79)"],
   body: `
 ## The core {#kärnan}
 
@@ -176,154 +174,4 @@ The book concludes the chapter with a security strategy in three parts:
 2. **Mechanisms:** how does the protection do it?
 3. **Assurance:** does it really work? **Assurance** is the degree of confidence that the system enforces the policy, never a formal proof. **Evaluation** is the examination of a product or system against certain criteria.
 `,
-};
-
-export const topic = {
-  id: "bok1-grunder",
-  name: "Basic concepts: CIA, threats and attacks",
-  summary: "The book defines computer security through the CIA objectives. It divides confidentiality into data confidentiality and privacy, and integrity into data integrity and system integrity, and it adds authenticity and accountability. FIPS 199 rates a loss as low, moderate or high. Threats lead to four threat consequences according to RFC 4949. Attacks are passive or active. Design principles, the attack surface and the attack tree help to build and review the protection.",
-  keyPoints: [
-    "Confidentiality: data confidentiality and privacy, where privacy means that individuals control what is collected and disclosed about them.",
-    "Integrity: data integrity (data are changed only in an authorized manner) and system integrity (the system works without unauthorized manipulation).",
-    "Accountability: every action can be traced to the entity that performed it, which requires logging.",
-    "FIPS 199: three levels, low (limited), moderate (serious) and high (severe or catastrophic).",
-    "RFC 4949: unauthorized disclosure threatens confidentiality, deception threatens integrity, disruption threatens availability or system integrity, and usurpation threatens system integrity.",
-    "Passive attack: release of message contents and traffic analysis; hard to detect, prevented with encryption.",
-    "Active attack: replay, masquerade, modification of messages and denial of service; hard to prevent, so they are detected instead.",
-    "Fail-safe defaults: the default is no access; access requires explicit permission.",
-    "Attack surface and attack tree: the surface shows where the system can be attacked, the tree how an attack goal can be reached.",
-  ],
-  pitfalls: [
-    "Privacy belongs to confidentiality, not to integrity, and it is not an objective of its own.",
-    "Traffic analysis is passive even though the contents are encrypted; replay is active even though it starts with eavesdropping.",
-    "Passive attacks are prevented, while active attacks are detected and dealt with, not the other way around.",
-    "Deception is the consequence; masquerade, falsification and repudiation are the threat actions that lead to it.",
-    "FIPS 199 has three levels (low, moderate, high), not the lecture's six-step consequence scale with Major and Catastrophic.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Data integrity":
-    "The assurance that information and programs are changed only in a specified and authorized manner. One of the two parts of integrity in the book; the other is system integrity.",
-  "System integrity":
-    "The assurance that a system performs its intended function, free from deliberate or inadvertent unauthorized manipulation.",
-  "Authenticity":
-    "The property of being genuine and able to be verified: users are who they say they are, and input comes from a trusted source. FIPS 199 includes it under integrity.",
-  "Passive attack":
-    "An attempt to learn or make use of information without affecting the system, such as release of message contents and traffic analysis. Hard to detect, and usually prevented with encryption.",
-  "Active attack":
-    "An attempt to alter the system or affect its operation: replay, masquerade, modification of messages and denial of service. Hard to prevent completely, so the goal is to detect it and recover.",
-  "Traffic analysis":
-    "A passive attack in which the attacker cannot read the contents but sees who is communicating, how often and how much. According to RFC 4949, it is an example of inference.",
-  "Replay":
-    "An active attack in which data are captured and retransmitted later to produce an unauthorized effect.",
-  "Masquerade":
-    "Posing as someone else, for example with stolen login credentials. Both an active attack and a threat action that leads to deception.",
-  "Unauthorized disclosure":
-    "A threat consequence in RFC 4949: an entity gains unauthorized access to data. It threatens confidentiality. The other three consequences are deception, disruption and usurpation.",
-  "Usurpation":
-    "A threat consequence in RFC 4949: an unauthorized entity takes control of system services or functions, through misappropriation or misuse. It threatens system integrity.",
-  "Inside attack":
-    "An attack by an insider, who is authorized but uses that authorization in a way that has not been approved. The opposite is an outside attack, by an unauthorized user outside the perimeter.",
-  "Fail-safe defaults":
-    "A design principle: the default is no access, and access is based on explicit permission. A mistake then leads to someone being refused access, not let in.",
-  "Separation of privilege":
-    "A design principle: multiple conditions are required for access, such as a password plus a smart card. The term also covers dividing a program so that each part has only the privileges it needs.",
-  "Attack surface":
-    "The vulnerabilities in a system that an attacker can reach and exploit. Divided into network, software and human attack surface.",
-  "Attack tree":
-    "A hierarchical structure of the ways to reach an attack goal: the root is the goal, the leaves are ways to initiate the attack, and the nodes in between are AND-nodes or OR-nodes.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // According to FIPS 199, what does a loss of integrity mean?
-  "sak-bok1-v19": [
-    // Unauthorized disclosure of information to outsiders
-    "Unauthorized disclosure is a loss of confidentiality, not of integrity.",
-    // Disruption of access to information or a system
-    "Disruption of access is a loss of availability.",
-    // Unauthorized modification or destruction of information
-    "This is how FIPS 199 defines a loss of integrity. Integrity protects against exactly that, so that data remain accurate and complete.",
-    // Inability to trace an action back to the person behind it
-    "Being able to trace actions is accountability, one of the two objectives the book adds to CIA.",
-  ],
-  // In the book, privacy (individuals controlling what is collected and shared about them) is part of which security objective?
-  "sak-bok1-v20": [
-    // Confidentiality
-    "The book divides confidentiality into data confidentiality and privacy.",
-    // System integrity
-    "System integrity means that the system works as intended without unauthorized manipulation. It is part of integrity.",
-    // Accountability
-    "Accountability means that actions can be traced to whoever performed them. It is an addition to CIA.",
-    // Authenticity
-    "Authenticity is the property of being genuine and able to be verified; FIPS 199 includes it under integrity.",
-  ],
-  // Which security goal requires that the actions of an entity can be traced uniquely to that entity?
-  "sak-bok1-01": [
-    // Authenticity
-    "Authenticity is about users and input being genuine, not about tracing actions afterward.",
-    // Availability
-    "Availability means that systems work promptly and that authorized users are not denied service.",
-    // Data integrity
-    "Data integrity means that information and programs are changed only in a specified and authorized manner.",
-    // Accountability
-    "The system logs what happens, so that a security breach can be traced to a responsible party. The concept is also part of the definition of IT security management.",
-  ],
-  // Under FIPS 199, which impact level applies when a loss could leave an organization unable to perform one or more of its primary functions?
-  "sak-bok1-02": [
-    // The moderate impact level
-    "At the moderate level, the organization can still perform its primary functions, but significantly less effectively.",
-    // The high impact level
-    "High is a severe or catastrophic effect: primary functions can no longer be performed, and people may die or be seriously injured.",
-    // The low impact level
-    "At the low level, the organization can perform its primary functions, but noticeably less effectively.",
-    // The major impact level
-    "FIPS 199 has only low, moderate and high. Major is a step on the consequence scale in Lecture 2.",
-  ],
-  // In RFC 4949's terms, masquerade, falsification and repudiation are threat actions that lead to which threat consequence?
-  "sak-bok1-03": [
-    // Disruption
-    "Disruption is caused by incapacitation, corruption and obstruction, and it threatens availability or system integrity.",
-    // Usurpation
-    "Usurpation, where an unauthorized entity takes control of the system, is caused by misappropriation and misuse.",
-    // Deception
-    "An authorized entity receives false data and believes it to be true. Deception threatens system integrity or data integrity.",
-    // Exposure
-    "Exposure is not a consequence but a threat action, and it leads to unauthorized disclosure.",
-  ],
-  // Which statement about passive and active attacks matches the book?
-  "sak-bok1-04": [
-    // Passive attacks are hard to detect, so the emphasis is on prevention
-    "Passive attacks alter nothing, so they go unnoticed, but encryption can usually stop them.",
-    // Active attacks are easy to prevent, so the emphasis is on prevention
-    "The opposite is true: active attacks are hard to prevent completely. The goal is to detect them and recover.",
-    // Traffic analysis is an active attack, since it alters the traffic
-    "Traffic analysis is passive: the attacker observes the pattern of the traffic without altering anything.",
-    // Replay is a passive attack, since it only reuses captured data
-    "Replay is active: the data are captured passively but then retransmitted to produce an unauthorized effect.",
-  ],
-  // Which design principle says that access decisions should rest on permission rather than exclusion, so that the default is no access?
-  "sak-bok1-05": [
-    // Least privilege
-    "Least privilege is about how much each user gets: only the privileges the task requires. Making no access the default is the principle of fail-safe defaults.",
-    // Fail-safe defaults
-    "A mistake in a mechanism that gives explicit permission causes someone to be refused access, which is safe and quickly noticed.",
-    // Complete mediation
-    "Complete mediation requires every access to be checked, not that the default is no access.",
-    // Economy of mechanism
-    "Economy of mechanism is about keeping the protection simple and small.",
-  ],
-  // What does the book mean by an attack surface?
-  "sak-bok1-06": [
-    // A hierarchy of the ways an attacker could reach the attack goal
-    "That is an attack tree: the root is the attacker's goal, and the leaves are ways to initiate the attack.",
-    // Several overlapping layers of protection placed around an asset
-    "That is layering, or defense in depth. It complements a smaller attack surface, but it is something else.",
-    // The set of assets that an organization needs to protect from attack
-    "The assets are what needs to be protected; the attack surface is where the system can be attacked.",
-    // Vulnerabilities in a system that an attacker can reach and exploit
-    "For example, open ports, web forms and employees who can be tricked. The surface is divided into network, software and human attack surface.",
-  ],
 };

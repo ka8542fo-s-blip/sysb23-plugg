@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 8 (bok8) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok8 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok8",
-  label: "Book chapter 8",
-  examArea: "Book questions",
   title: "Intrusion detection",
   lead: "Who the intruders are and how they attack, how an IDS is built and where it looks, why it gives false alarms, the difference between anomaly and signature detection, and what a honeypot is for.",
-  sources: ["Stallings & Brown ch. 8 (pp. 417–480)"],
   body: `
 ## The core {#kärnan}
 
@@ -144,165 +142,4 @@ A honeypot has no production value, so no authorized user has any reason to use 
 
 Outside the external firewall, the honeypot does not increase the risk for the internal network, but it can hardly catch insiders. Inside the internal network, it catches internal attacks, but a compromised honeypot can then attack other internal systems. It can also be placed in the DMZ.
 `,
-};
-
-export const topic = {
-  id: "bok8-ids",
-  name: "Intrusion detection",
-  summary: "Intruders are cyber criminals, activists, state-sponsored organizations and others, and an intrusion often follows the same steps. An IDS gathers and analyzes data to identify possible intrusions, with sensors, analyzers and a user interface, on a host, in the network or both. It detects and raises alerts but does not stop the attack. Anomaly detection can find unknown attacks but gives more false alarms; signature/heuristic detection finds only known ones. The trade-off between false positives and false negatives makes it difficult, and honeypots lure attackers to a decoy.",
-  keyPoints: [
-    "Security intrusion: an unauthorized act of bypassing the security mechanisms of a system; intrusion detection is the function that looks for such intrusions.",
-    "Intrusion detection system (IDS): sensors, analyzers and a user interface; detects and raises alerts but does not stop the attack, which is what an IPS does.",
-    "HIDS, NIDS and distributed/hybrid IDS: a single host, the traffic in the network, or data from both combined in a central analyzer.",
-    "False positive and false negative: a false alarm about an authorized user, and an intruder who is not detected.",
-    "Base-rate fallacy: when intrusions are few compared with legitimate use, the false alarm rate is high.",
-    "Anomaly detection: compares with a model of normal behavior; can find zero-day attacks but gives many false alarms.",
-    "Signature/heuristic detection: compares with known patterns and rules; fast and cheap but finds only known attacks.",
-    "Inline and passive sensor: the inline sensor sits in the traffic flow and can block; the passive sensor sees a copy.",
-    "Honeypot: a decoy with no production value; a low-interaction honeypot emulates services, a high-interaction honeypot is a real system.",
-  ],
-  pitfalls: [
-    "An IDS detects and raises alerts; it is an IPS, or an inline sensor, that can stop the traffic.",
-    "A false positive is a false alarm about an authorized user; a false negative is an intruder who is not detected.",
-    "It is anomaly detection that can find zero-day attacks; signature/heuristic detection requires the attack to be known already.",
-    "A HIDS can detect both internal and external intrusions; a NIDS at the perimeter mainly sees attacks from outside.",
-    "A low-interaction honeypot emulates services; it is a high-interaction honeypot that is a real system and can be used against other systems if it is compromised.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Intruder":
-    "Someone who breaks into a system, often referred to as a hacker or cracker. The book divides intruders into cyber criminals, activists, state-sponsored organizations and others.",
-  "Supply-chain attack":
-    "An attack in which the attacker first breaks into a supplier of software or services and then reaches the supplier's customers through it, as in the SolarWinds attack.",
-  "Security intrusion":
-    "An unauthorized act of bypassing the security mechanisms of a system.",
-  "Intrusion detection":
-    "A hardware or software function that gathers and analyzes information from a computer or a network to identify possible security intrusions.",
-  "Intrusion detection system (IDS)":
-    "A system that implements intrusion detection, with three logical components: sensors, analyzers and a user interface. It detects and raises alerts but does not stop the attack itself.",
-  "Host-based IDS (HIDS)":
-    "An IDS that monitors events on a single host, for example system calls, log files and changes to files. It can detect both external and internal intrusions.",
-  "Network-based IDS (NIDS)":
-    "An IDS that monitors the traffic at selected points on a network, packet by packet, and analyzes the network, transport and application protocols.",
-  "False positive":
-    "A false alarm: the IDS identifies an authorized user or harmless activity as an intrusion.",
-  "False negative":
-    "An actual intrusion that the IDS does not detect.",
-  "Base-rate fallacy":
-    "When actual intrusions are few compared with legitimate use, the false alarm rate is high, unless the test is extremely discriminating between intruders and users.",
-  "Anomaly detection":
-    "Detection that compares current behavior with a model of the normal behavior of legitimate users. It can find unknown zero-day attacks but often gives many false alarms.",
-  "Signature detection":
-    "Detection that matches data against a collection of known malicious patterns (signatures). Together with rule-based heuristic identification, it is known as misuse detection, and it finds only known attacks.",
-  "Inline sensor":
-    "A NIDS sensor that the traffic must pass through. It can block an attack and then also performs intrusion prevention.",
-  "Passive sensor":
-    "A NIDS sensor that monitors a copy of the traffic. It does not delay the traffic but cannot stop it, and it is the most common type.",
-  "Honeypot":
-    "A decoy with no production value, designed to lure attackers away from critical systems and collect information about them. It comes in low-interaction and high-interaction variants.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // A company installs an intrusion detection system (IDS) on its database servers. What will the IDS mainly do?
-  "sak-bok8-v15": [
-    // Block every attack it finds before any harm is done
-    "Blocking attacks is what an IPS does. The main task of an IDS is to detect, log and raise alerts.",
-    // Filter traffic to the servers by address and port
-    "Letting traffic through or stopping it by address and port is what a firewall does, for example a packet filter.",
-    // Lure attackers away to a decoy full of fake data
-    "That is a honeypot, a decoy with no production value.",
-    // Detect possible intrusions, log them and alert
-    "An IDS gathers and analyzes data to identify possible intrusions, logs suspicious events and raises alerts. It does not stop the traffic itself.",
-  ],
-  // Which three logical components make up an intrusion detection system?
-  "sak-bok8-01": [
-    // Signatures, heuristics and anomaly models
-    "These are ways in which an IDS analyzes data, not its components.",
-    // Sensors, analyzers and a user interface
-    "The sensors collect data, the analyzers determine whether an intrusion has occurred, and the user interface lets a user view the output and control the system.",
-    // Host-based, network-based and hybrid parts
-    "These are types of IDS, classified by the data they analyze.",
-    // Inline sensors, passive sensors and taps
-    "These are ways of connecting a NIDS sensor to the network, not the logical components of an IDS.",
-  ],
-  // An administrator tightens the IDS's definition of intruder behavior to cut down on false alarms. What is the likely side effect?
-  "sak-bok8-02": [
-    // More real intruders slip through as false negatives
-    "A tight interpretation gives fewer false alarms but more false negatives, that is, intruders who are not detected.",
-    // More legitimate users are flagged as false positives
-    "That happens with a loose interpretation of intruder behavior, not a tight one.",
-    // Zero-day attacks become easier for the IDS to spot
-    "A tighter interpretation means that fewer attacks are detected, not more. Only anomaly detection can find unknown attacks.",
-    // The IDS starts to block traffic instead of alerting
-    "Blocking requires an IPS or an inline sensor; it has nothing to do with how intruder behavior is interpreted.",
-  ],
-  // What does the base-rate fallacy imply for intrusion detection?
-  "sak-bok8-03": [
-    // New attacks have no signatures, so they are missed
-    "That is the weakness of signature detection against zero-day attacks, not the base-rate fallacy.",
-    // Insiders act too much like normal users to be caught
-    "It is true that insiders are hard to detect, but that is because their behavior resembles normal behavior, not because of the base-rate fallacy.",
-    // Rare intrusions lead to a high rate of false alarms
-    "When actual intrusions are few compared with legitimate use, the false alarm rate is high, unless the test is extremely discriminating.",
-    // Encryption hides most packet content from the NIDS
-    "That is a limitation of NIDSs, but it concerns what the sensor can see, not the base-rate fallacy.",
-  ],
-  // What is the main advantage of anomaly detection over signature or heuristic detection?
-  "sak-bok8-04": [
-    // It is cheaper to run in time and resources
-    "On the contrary, low cost in time and resources is the advantage of signature detection.",
-    // It gives fewer false alarms in daily use
-    "On the contrary, anomaly detection often gives many false alarms, which is its major drawback.",
-    // It needs no training on normal behavior
-    "Anomaly detection first builds a model of normal behavior in a training phase.",
-    // It can detect unknown, zero-day attacks
-    "Because it starts from normal behavior and looks for deviations, it can find attacks for which no signature exists.",
-  ],
-  // What can a host-based IDS (HIDS) do that a network-based IDS or a firewall cannot?
-  "sak-bok8-05": [
-    // Inspect all traffic at the network perimeter
-    "Monitoring the traffic at the perimeter is what a NIDS does, often in or next to the firewall.",
-    // Detect both external and internal intrusions
-    "According to the book, this is the primary benefit of a HIDS: it sees what happens on the host, whether the attacker comes from outside or inside.",
-    // Block attacks by dropping packets inline
-    "Dropping packets in the traffic flow requires an IPS or an inline sensor, not a HIDS.",
-    // Find zero-day attacks using known signatures
-    "Signatures exist only for known attacks, so they cannot find zero-day attacks, whatever the type of IDS.",
-  ],
-  // What can an inline NIDS sensor do that a passive sensor cannot?
-  "sak-bok8-06": [
-    // Watch a copy of the traffic without delaying it
-    "That is the passive sensor, which sees a copy of the traffic and therefore does not delay it.",
-    // Use both anomaly and signature detection
-    "A NIDS can use both approaches, no matter how the sensor is connected.",
-    // Block an attack, as traffic passes through it
-    "The traffic must pass through the inline sensor, so it can stop an attack and then also performs intrusion prevention.",
-    // Read the content of all encrypted traffic
-    "Encryption hides the content from all NIDS sensors, inline or passive.",
-  ],
-  // Which is a drawback of a high-interaction honeypot compared with a low-interaction one?
-  "sak-bok8-07": [
-    // If compromised, it can be used to attack others
-    "If an attacker takes over a real system, it can be used to attack other systems. It also requires more resources.",
-    // It is a less realistic target for the attacker
-    "That applies to the low-interaction honeypot, which only emulates services. A real system is more realistic.",
-    // It only spots attackers in the early attack stages
-    "That describes the low-interaction honeypot, which is enough to warn in the early stages of an attack.",
-    // Real users often reach it as part of normal work
-    "A honeypot has no production value, so no authorized user has any reason to use it. That is why all traffic to it is suspect.",
-  ],
-  // Which of the book's classes of intruders is mainly driven by social or political causes?
-  "sak-bok8-08": [
-    // Cyber criminals and organized crime
-    "They are driven by financial reward: identity theft, data theft and data ransoming.",
-    // State-sponsored organizations
-    "They attack on behalf of a government, for espionage or sabotage, often over a long period (APT).",
-    // Hobby hackers seeking status
-    "The Others class: classic hackers and hobby hackers who are driven by technical challenge and reputation.",
-    // Activists, also called hacktivists
-    "They are driven by social or political causes and use attacks such as website defacement, denial of service and leaked data.",
-  ],
 };

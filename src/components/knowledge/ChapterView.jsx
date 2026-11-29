@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MARKER_RE, headingId, headingText, slugify } from "../../lib/compendiumAnchor.js";
-import { uiText } from "../../lib/uiText.js";
 import LanguageToggle from "../LanguageToggle.jsx";
 import { topicLookup } from "../../lib/topicLookup.js";
 import { useReadAloud, ttsSupported, TTS_RATES } from "../../lib/useReadAloud.js";
@@ -15,14 +14,14 @@ import ZachmanFramework from "../zachman/ZachmanFramework.jsx";
 // Visningar som ett modulkort kan be om (`chapter.widget`).
 const WIDGETS = { "zachman-grid": ZachmanFramework };
 
-function RateSelect({ tts, compact = false, t }) {
+function RateSelect({ tts, compact = false }) {
   return (
     <label className="flex items-center gap-1.5 text-sm text-ink/65">
-      {!compact && t.speed}
+      {!compact && "Hastighet"}
       <select
         value={tts.rate}
         onChange={(event) => tts.setRate(Number(event.target.value))}
-        aria-label={t.speedLabel}
+        aria-label="Uppläsningshastighet"
         className="rounded-lg border border-line bg-surface px-2 py-1.5 text-sm"
       >
         {TTS_RATES.map((rate) => (
@@ -77,7 +76,7 @@ function withMarker(children) {
 }
 
 // En rubrik med egen markör ({#id} sist) får markörens id, annars sluggen
-// av texten. Den engelska texten behåller på så sätt de svenska id:na.
+// av texten. Det engelska kompendiet behåller på så sätt de svenska id:na.
 const markdownComponents = {
   h2: ({ children: raw }) => {
     const { id, children } = withMarker(raw);
@@ -331,12 +330,13 @@ export default function ChapterView({
     [chapter.card, chapter.cardAfter, chapter.body],
   );
 
-  // Språket: gränssnittet följer delkursens val, texten och rösten följer
-  // kapitlet (ett kapitel som ännu inte är översatt läses på svenska).
-  const t = uiText(course.lang);
+  // Kompendiets språk (Säkerhet): kapitlets titel, ingress och text kan vara
+  // engelska (chapter.lang, lib/courseLanguage.js). De märks lang="en", och
+  // uppläsningen läser dem med engelsk röst; resten av sidan är svensk.
   const textLang = chapter.lang === "en" ? "en" : "sv";
+  const enLang = textLang === "en" ? "en" : undefined;
   const readColumnRef = useRef(null);
-  const tts = useReadAloud(readColumnRef, { audio: Boolean(course.ttsAudio) && textLang === "sv", lang: textLang });
+  const tts = useReadAloud(readColumnRef, { audio: Boolean(course.ttsAudio) && textLang === "sv" });
   const ttsStop = tts.stop;
   // Byter man kapitel eller språk ska inte förra textens röst fortsätta.
   useEffect(() => ttsStop, [chapter.id, textLang, ttsStop]);
@@ -466,77 +466,79 @@ export default function ChapterView({
       </div>
 
       <button type="button" className="btn-quiet -ml-2" onClick={onBack}>
-        {t.contents}
+        ← Innehållsförteckning
       </button>
 
       <div className="mt-4 lg:mx-auto lg:flex lg:max-w-5xl lg:gap-10">
         {/* data-tts-root: läskolumnen, som scripts/tts-extract.mjs letar upp. */}
-        <div ref={readColumnRef} data-tts-root className="min-w-0 flex-1" lang={textLang === "en" ? "en" : undefined}>
+        <div ref={readColumnRef} data-tts-root className="min-w-0 flex-1">
           <header>
-            {course.lang === "en" && chapter.untranslated && (
-              <p lang="en" className="mb-4 rounded-lg border border-brass/60 px-3 py-2 text-sm text-ink/80" data-tts-skip>
-                {t.untranslated}
-              </p>
-            )}
             <p className="tabular text-[11px] font-medium uppercase tracking-[0.14em] text-brass">
               {/* `label` (valfri): kapitlets egen etikett, t.ex. "Föreläsning 2". */}
-              {chapter.summary ? t.readFirst : chapter.label ?? t.chapterOf(number, total)}
+              {chapter.summary ? "Läs först" : chapter.label ?? `Kapitel ${number} av ${total}`}
             </p>
-            <h1 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">
+            <h1 lang={enLang} className="mt-1 font-display text-3xl leading-tight sm:text-4xl">
               {chapter.title}
             </h1>
             {chapter.lead && (
-              <p className="mt-3 max-w-reading text-[17px] leading-relaxed text-ink/80">
+              <p lang={enLang} className="mt-3 max-w-reading text-[17px] leading-relaxed text-ink/80">
                 {chapter.lead}
               </p>
             )}
             <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1" data-tts-skip>
               <span className="tabular text-sm text-ink/65">
-                {t.minutesReading(chapter.readingMinutes)}
+                {chapter.readingMinutes} min läsning
                 {sources ? ` · ${sources}` : ""}
               </span>
               <ExamAreaTag
                 area={"examArea" in chapter ? chapter.examArea : undefined}
-                lang={course.lang}
               />
-              <FocusTag focus={chapter.focus} lang={course.lang} />
+              <FocusTag focus={chapter.focus} />
             </p>
             {chapter.focus?.length > 0 && (
               <p className="mt-2 max-w-reading text-sm text-pine" data-tts-skip>
-                {t.teacherPoints} {chapter.focus.join(" · ")}
+                Läraren pekar ut inför tentan: {chapter.focus.join(" · ")}
               </p>
             )}
 
-            {/* Språkväxeln (bara i delkurser med engelsk text) står i samma
-                rad som lyssnaknappen; under uppläsning står den kvar ensam. */}
-            {(course.en || (ttsSupported() && tts.status === "idle")) && (
-              <div
-                ref={tts.status === "idle" ? ttsControlsRef : undefined}
-                className="mt-4 flex flex-wrap items-center gap-2"
-                data-tts-skip
-              >
-                <LanguageToggle compact />
-                {ttsSupported() && tts.status === "idle" && (
-                  <>
-                    <button type="button" className="btn-secondary" onClick={tts.play}>
-                      {t.listen}
-                    </button>
-                    <RateSelect tts={tts} t={t} />
-                    {/* Tipset och varningen gäller webbläsarens röst, alltså
-                        delkurser utan förgenererat ljud. Något röstval finns inte. */}
-                    {(!course.ttsAudio || textLang === "en") && <InfoTip term={t.voiceTerm} text={t.voiceTip} />}
-                    {(!course.ttsAudio || textLang === "en") &&
-                      (textLang === "en" ? tts.noEnglishVoice : tts.noSwedishVoice) && (
-                        <span className="text-sm text-ink/65">{t.noVoice}</span>
-                      )}
-                  </>
+            {/* Kompendiets språkväxel (bara delkurser med engelsk text) står i
+                samma rad som lyssnaknappen. */}
+            {course.en && !(ttsSupported() && tts.status === "idle") && (
+              <div className="mt-4" data-tts-skip>
+                <LanguageToggle />
+              </div>
+            )}
+            {ttsSupported() && tts.status === "idle" && (
+              <div ref={ttsControlsRef} className="mt-4 flex flex-wrap items-center gap-2" data-tts-skip>
+                <LanguageToggle />
+                <button type="button" className="btn-secondary" onClick={tts.play}>
+                  ▶ Lyssna på kapitlet
+                </button>
+                <RateSelect tts={tts} />
+                {/* Tipset och varningen gäller webbläsarens röst, alltså
+                    delkurser utan förgenererat ljud. Något röstval finns inte. */}
+                {!course.ttsAudio && (
+                  <InfoTip
+                    term="Naturligare röst"
+                    text="Rösten kommer gratis från din webbläsare och ditt system. Naturligast idag: Microsoft Edge har neurala svenska röster inbyggda. På macOS och iOS kan du ladda ner en förbättrad svensk röst under Inställningar → Hjälpmedel → Uppläst innehåll → Systemröst/Röster — starta sedan om webbläsaren så väljs den automatiskt. Uppläsningen sker helt lokalt, inget skickas någonstans."
+                  />
+                )}
+                {!course.ttsAudio && textLang === "sv" && tts.noSwedishVoice && (
+                  <span className="text-sm text-ink/65">
+                    Ingen svensk röst hittades i webbläsaren — uttalet kan bli fel.
+                  </span>
+                )}
+                {textLang === "en" && tts.noEnglishVoice && (
+                  <span className="text-sm text-ink/65">
+                    Ingen engelsk röst hittades i webbläsaren — uttalet kan bli fel.
+                  </span>
                 )}
               </div>
             )}
 
             {chapter.topics?.length > 0 && !chapter.cardOnly && (
               <div className="mt-4 flex flex-wrap items-center gap-2" data-tts-skip>
-                <span className="text-sm text-ink/65">{t.topicsInChapter}</span>
+                <span className="text-sm text-ink/65">Ämnen i kapitlet:</span>
                 {chapter.topics.map((topicId) => (
                   <button
                     key={topicId}
@@ -560,7 +562,7 @@ export default function ChapterView({
                 aria-expanded={tocOpen}
                 onClick={() => setTocOpen(!tocOpen)}
               >
-                {tocOpen ? t.hideContents : t.inThisChapter}
+                {tocOpen ? "Dölj innehållet" : "I detta kapitel"}
               </button>
               {tocOpen && (
                 <ul className="card mt-2 space-y-1 p-4">
@@ -582,6 +584,7 @@ export default function ChapterView({
 
           <article
             id="kapiteltext"
+            lang={enLang}
             className="mt-8 max-w-[68ch] text-[17px] leading-[1.7] sm:text-[18px]"
           >
             {chapter.card ? (
@@ -617,7 +620,7 @@ export default function ChapterView({
 
           {keyPointGroups.length > 0 && (
             <section className="mt-10 rounded-card border border-correct/30 bg-correct-bg p-5">
-              <h2 className="font-display text-xl text-correct">{t.keyPoints}</h2>
+              <h2 className="font-display text-xl text-correct">Kärnan i korthet</h2>
               {keyPointGroups.map((group) => (
                 <div key={group.topicId} className="mt-4 first:mt-3">
                   {severalPrimary && (
@@ -643,7 +646,7 @@ export default function ChapterView({
 
           {pitfallGroups.length > 0 && (
             <section className="mt-5 rounded-card border border-wrong/30 bg-wrong-bg p-5">
-              <h2 className="font-display text-xl text-wrong">{t.pitfalls}</h2>
+              <h2 className="font-display text-xl text-wrong">Se upp för</h2>
               {pitfallGroups.map((group) => (
                 <div key={group.topicId} className="mt-4 first:mt-3">
                   {pitfallGroups.length > 1 && (
@@ -670,7 +673,7 @@ export default function ChapterView({
               onClick={() => onToggleRead(chapter.id, !isRead)}
               aria-pressed={isRead}
             >
-              {isRead ? t.markedRead : t.markRead}
+              {isRead ? "✓ Läst — markera som oläst" : "Markera som läst"}
             </button>
             {canPractice && (
               <button
@@ -678,7 +681,7 @@ export default function ChapterView({
                 className="btn-secondary"
                 onClick={() => onPractice(chapter.topics)}
               >
-                {t.practiseChapter}
+                Öva på detta kapitel
               </button>
             )}
           </div>
@@ -690,7 +693,7 @@ export default function ChapterView({
               onClick={onPrev}
               disabled={isFirst}
             >
-              {t.prevChapter}
+              ← Föregående kapitel
             </button>
             <button
               type="button"
@@ -698,12 +701,13 @@ export default function ChapterView({
               onClick={onNext}
               disabled={isLast}
             >
-              {t.nextChapter}
+              Nästa kapitel →
             </button>
           </div>
 
           <p className="mt-4 text-sm text-ink/65" data-tts-skip>
-            {t.keyboard}
+            Tangentbord: J/K scrollar, N/P byter kapitel, Esc tar dig tillbaka till
+            innehållsförteckningen. Mellanslag pausar uppläsningen.
           </p>
         </div>
 
@@ -712,11 +716,11 @@ export default function ChapterView({
           <button
             type="button"
             onClick={tts.playFromVisible}
-            aria-label={t.listenHere}
+            aria-label="Lyssna härifrån"
             className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-pine text-paper shadow-lg transition-all duration-200 hover:bg-pine-dark sm:right-6 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 ${ttsTucked ? "pointer-events-none translate-y-4 opacity-0" : "opacity-100"}`}
           >
             <span aria-hidden="true">▶</span>
-            <span className="hidden text-sm font-medium sm:inline">{t.listenHere}</span>
+            <span className="hidden text-sm font-medium sm:inline">Lyssna härifrån</span>
           </button>
         )}
 
@@ -728,28 +732,30 @@ export default function ChapterView({
               className="btn-secondary px-3 py-1.5 text-sm"
               onClick={tts.toggle}
             >
-              {tts.status === "playing" ? t.pause : t.resume}
+              {tts.status === "playing" ? "❚❚ Pausa" : "▶ Fortsätt"}
             </button>
             <button
               type="button"
               className="btn-secondary px-3 py-1.5 text-sm"
               onClick={tts.stop}
             >
-              {t.stop}
+              ◼ Stoppa
             </button>
-            <RateSelect tts={tts} compact t={t} />
-            <span className="hidden text-xs text-ink/65 sm:inline">{t.pillHint}</span>
+            <RateSelect tts={tts} compact />
+            <span className="hidden text-xs text-ink/65 sm:inline">
+              mellanslag pausar · klicka på ett stycke för att hoppa dit
+            </span>
           </div>
         )}
 
         {headings.length > 0 && (
           <nav
-            aria-label={t.inThisChapter}
+            aria-label="I detta kapitel"
             className="hidden w-56 shrink-0 lg:block"
           >
             <div className="sticky top-44">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brass">
-                {t.inThisChapter}
+                I detta kapitel
               </p>
               <ul className="mt-2 space-y-1 border-l border-line pl-3">
                 {headings.map((heading) => (

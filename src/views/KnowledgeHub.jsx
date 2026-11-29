@@ -8,6 +8,7 @@ import SearchResults from "../components/knowledge/SearchResults.jsx";
 import { searchKnowledge } from "../lib/knowledgeSearch.js";
 import { chapterPracticeGroups, groupsForTopics, practicedGroupIds } from "../lib/practiceAxis.js";
 import { KEYS, load, save } from "../lib/storage.js";
+import { compendiumIn, useLanguage } from "../lib/courseLanguage.js";
 
 const SEGMENTS = [
   { id: "kompendium", label: "Kompendium" },
@@ -20,6 +21,10 @@ const SEGMENTS = [
 export default function KnowledgeHub({ course, params, navigate, readChapters, onToggleRead }) {
   const chapters = course.chapters || [];
   const glossary = course.glossary || [];
+  // Kompendiet i det valda språket (Säkerhet: svenska eller engelska).
+  // Begrepp och Ordlista använder alltid de svenska kapitlen.
+  const { lang } = useLanguage();
+  const compendium = useMemo(() => compendiumIn(course, lang), [course, lang]);
   // "Öva på detta"-knapparna visas bara där det finns frågor. Öva grupperar
   // per ämne eller per kapitel (practiceAxis); knappen förväljer gruppen.
   const practicableGroups = useMemo(() => practicedGroupIds(course), [course]);
@@ -73,11 +78,11 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
     () =>
       searchKnowledge({
         query,
-        chapters,
+        chapters: compendium.chapters,
         topics: onlyCompendium ? [] : course.topics,
         glossary: onlyCompendium ? [] : glossary,
       }),
-    [query, chapters, course.topics, glossary, onlyCompendium],
+    [query, compendium.chapters, course.topics, glossary, onlyCompendium],
   );
 
   function openChapter(id) {
@@ -107,8 +112,8 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
 
   // Sammanfattningen (BPM) öppnas i samma läsvy men är inget kapitel: den
   // står först i bläddringsordningen, så "Nästa" tar en till kapitel 1.
-  const summary = course.summary || null;
-  const readingOrder = summary ? [summary, ...chapters] : chapters;
+  const summary = compendium.summary;
+  const readingOrder = summary ? [summary, ...compendium.chapters] : compendium.chapters;
   const index = readingOrder.findIndex((chapter) => chapter.id === chapterId);
   const current = index === -1 ? null : readingOrder[index];
 
@@ -179,7 +184,7 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
             (current ? (
               <ChapterView
                 chapter={current}
-                number={current.summary ? null : current.number ?? chapters.indexOf(current) + 1}
+                number={current.summary ? null : current.number ?? compendium.chapters.indexOf(current) + 1}
                 total={chapters.length}
                 isFirst={index === 0}
                 isLast={index === readingOrder.length - 1}
@@ -199,15 +204,15 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
               />
             ) : (
               <ChapterList
-                chapters={chapters}
+                chapters={compendium.chapters}
                 summary={summary}
                 readChapters={readChapters}
                 currentId={chapterId}
                 onOpen={openChapter}
-                intro={course.readingIntro || ""}
-                examNote={course.examNote}
+                intro={compendium.intro}
+                examNote={compendium.examNote}
                 topics={course.topics}
-                lang={course.lang}
+                lang={compendium.lang}
               />
             ))}
 

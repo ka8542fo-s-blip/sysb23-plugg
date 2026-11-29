@@ -22,10 +22,11 @@ import { pickEnglishVoice, pickSwedishVoice } from "./ttsVoices.js";
 // neurala svenska röster, macOS/iOS kan ladda ner "förbättrade" röster,
 // och de naturligaste föredras.
 //
-// Språket (options.lang, "sv" eller "en") styr rösten: engelsk text (Säkerhet
-// på engelska) läses med en engelsk röst, amerikansk engelska i första hand,
-// där Edges neurala röster (Ava, Andrew, Emma, Brian) låter naturligast.
-// Förgenererat ljud finns bara på svenska.
+// Språket per stycke: närmaste lang-attribut avgör rösten. Engelsk text
+// (Säkerhets kompendium på engelska, lang="en") läses med en engelsk röst,
+// amerikansk engelska i första hand, där Edges neurala röster låter
+// naturligast (ttsVoices.js); allt annat med svensk röst. Förgenererat ljud
+// finns bara på svenska.
 
 const HIGHLIGHT_CLASS = "tts-aktuell";
 const BLOCK_CLASS = "tts-block";
@@ -48,16 +49,14 @@ export function ttsSupported() {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-export function useReadAloud(containerRef, { audio: useFiles = false, lang = "sv" } = {}) {
+export function useReadAloud(containerRef, { audio: useFiles = false } = {}) {
   const [status, setStatus] = useState("idle"); // "idle" | "playing" | "paused"
   const [rate, setRateState] = useState(() => {
     const saved = load(KEYS.ttsRate, 1);
     return TTS_RATES.includes(saved) ? saved : 1;
   });
   const [voiceLists, setVoiceLists] = useState({ total: 0, swedish: [], english: [] });
-  const langRef = useRef(lang);
-  langRef.current = lang;
-  const blocksRef = useRef([]); // [{ el, text, hash }]
+  const blocksRef = useRef([]); // [{ el, text, hash, lang }]
   const rateRef = useRef(rate);
   const voiceRef = useRef(null);
   const stoppedRef = useRef(true);
@@ -155,14 +154,14 @@ export function useReadAloud(containerRef, { audio: useFiles = false, lang = "sv
     // Ingen autoscroll — läsaren bestämmer själv var på sidan stycket är;
     // markeringen räcker för att hitta det aktuella stycket.
     block.el.classList.add(HIGHLIGHT_CLASS);
-    if (manifestRef.current.has(block.hash)) playFile(index, seq);
+    if (block.lang === "sv" && manifestRef.current.has(block.hash)) playFile(index, seq);
     else speakWeb(index, seq);
   }
 
   function speakWeb(index, seq) {
     modeRef.current = "speech";
     const utterance = new SpeechSynthesisUtterance(blocksRef.current[index].text);
-    const english = langRef.current === "en";
+    const english = blocksRef.current[index].lang === "en";
     utterance.lang = english ? "en-US" : "sv-SE";
     const chosen = english ? englishVoiceRef.current : voiceRef.current;
     if (chosen) utterance.voice = chosen;
@@ -200,7 +199,7 @@ export function useReadAloud(containerRef, { audio: useFiles = false, lang = "sv
 
     // Nästa fil laddas i förväg, så att det inte blir ett glapp mellan blocken.
     const next = blocksRef.current[index + 1];
-    if (next && manifestRef.current.has(next.hash)) {
+    if (next && next.lang === "sv" && manifestRef.current.has(next.hash)) {
       const prefetch = (prefetchRef.current ??= new Audio());
       prefetch.preload = "auto";
       prefetch.src = `${AUDIO_DIR}${next.hash}.mp3`;
@@ -227,7 +226,9 @@ export function useReadAloud(containerRef, { audio: useFiles = false, lang = "sv
     window.speechSynthesis.cancel();
     const blocks = collectBlocks(containerRef.current).map((el) => {
       const text = normalizeText(blockText(el));
-      return { el, text, hash: textHash(text) };
+      // Styckets språk: närmaste lang-attribut ("en" i det engelska kompendiet).
+      const lang = el.closest("[lang]")?.getAttribute("lang")?.toLowerCase().startsWith("en") ? "en" : "sv";
+      return { el, text, hash: textHash(text), lang };
     });
     if (blocks.length === 0) return;
     blocksRef.current = blocks;

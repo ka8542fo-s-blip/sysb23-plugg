@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 17 (bok17) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok17 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok17",
-  label: "Book chapter 17",
-  examArea: "Book questions",
   title: "Human resources security: awareness, training and incidents",
   lead: "People are both a major risk and part of the protection. The chapter covers how an organization trains, hires and manages its staff, and how it handles a security incident once one occurs.",
-  sources: ["Stallings & Brown ch. 17 (pp. 903–941)"],
   body: `
 ## The core {#kärnan}
 
@@ -150,161 +148,4 @@ According to NIST, an incident response capability gives four benefits: you resp
 
 **The same order as in Lecture 2.** There, **Detection and Analysis** is the first step, followed by containment, eradication and recovery. That Detection and Analysis comes first was the answer to one of last year's exam questions. The book does not use those terms, but there too detection comes first, and the four tasks of the CSIRT follow roughly the same order: detecting, limiting the damage, mitigating the weakness and restoring. {#samma-ordning}
 `,
-};
-
-export const topic = {
-  id: "bok17-personal",
-  name: "Human resources security: awareness, training and incidents",
-  summary: "Employees are involved in many incidents, knowingly or by mistake. The book builds learning in four levels, from awareness for everyone to education for security specialists. It gives each stage of employment a security objective and principles such as least privilege and separation of duties, and it regulates use with an acceptable use policy. Incidents are handled by a CSIRT in four steps: detecting, triage, responding and documenting.",
-  keyPoints: [
-    "Insiders: most serious computer crimes are committed by someone who has, or has recently had, legitimate access.",
-    "Security awareness: for all employees; focuses attention (what) and has a short-term impact.",
-    "Training: teaches skills (how) to those who use IT or have a functional role in IT systems.",
-    "Education and certification: for those with specific security responsibilities; gives understanding (why) in the long term.",
-    "Hiring: background checks, confidentiality and nondisclosure agreements, and job descriptions that state security responsibilities.",
-    "During employment: least privilege, separation of duties, dual operator policy and mandatory vacations.",
-    "Termination of employment: all access rights are removed and all equipment is returned.",
-    "Acceptable use policy (AUP): how employees may use the organization's assets, including e-mail and social media.",
-    "CSIRT: detects, sorts (triage), responds to and documents incidents; detection comes first.",
-  ],
-  pitfalls: [
-    "Awareness focuses attention and applies to everyone; training teaches skills for a role; education gives understanding and is for security specialists.",
-    "Separation of duties separates the person who checks from the person who could misuse the system; dual operator policy requires two people for a task; least privilege concerns how much access each person gets.",
-    "Background checks and confidentiality agreements belong to hiring; removing access rights belongs to termination of employment.",
-    "Triage sorts and prioritizes incoming reports; it is neither the detection itself nor the response.",
-    "Incident handling starts with detecting the incident; documentation and feedback into the risk assessment come last.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Security awareness":
-    "The lowest level of the learning continuum, for all employees: activities that explain and promote security, establish accountability and focus attention on security issues.",
-  "Cybersecurity basics and literacy":
-    "The level above awareness, for everyone who uses IT systems: secure practices and a universal baseline of terms and concepts that role-based training then builds on.",
-  "Role-based security training":
-    "Training for those who have a functional role in IT systems, for example developers and managers. Teaches skills specific to that role.",
-  "Security education and certification":
-    "The highest level of the learning continuum, for those with specific security responsibilities. Gives understanding and usually belongs to career development rather than to the organization's own programs.",
-  "Acceptable use policy (AUP)":
-    "A policy that describes how users are allowed to use the organization's assets, including e-mail, the Internet and social media. Employees sign a form stating that they will abide by it.",
-  "Security incident":
-    "An action that threatens confidentiality, integrity, availability, accountability, authenticity or reliability: a violation or imminent threat of violation of the security policy, an AUP or standard security practices.",
-  "Incident response":
-    "The procedures for responding to a security incident. The book describes four steps: detecting, sorting (triage), responding and documenting.",
-  "Computer security incident response team (CSIRT)":
-    "A team that handles security incidents for a defined group of users and networks (its constituency). It detects incidents, minimizes the damage, mitigates the weaknesses and restores the services.",
-  "Triage":
-    "The process of receiving, sorting and prioritizing information about incidents so that it is handled appropriately. Serves as the single point of contact for all reports.",
-  "Separation of duties":
-    "Dividing tasks among different people so that no one can bypass the process alone. Those who check for misuse should not themselves be able to commit it.",
-  "Dual operator policy":
-    "A personnel security principle under which certain tasks require two people. A related policy is two-person control, in which two employees approve each other's work.",
-  "Mandatory vacations":
-    "Compulsory vacation, in banks often at least five consecutive workdays, which helps expose employees involved in fraud or embezzlement.",
-  "Negligent hiring":
-    "The employer's liability, in some jurisdictions, when an employee harms a third party while acting as an employee. One reason to do thorough background checks.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // In the book's account of how an organization manages security incidents, which activity comes first?
-  "sak-bok17-v05": [
-    // Sorting and prioritizing the incoming reports
-    "That is triage, which receives the reports once a potential incident has already been detected.",
-    // Documenting the breach for future reference
-    "Documentation comes last, once the incident has been handled, and the lessons are fed back into the risk assessment.",
-    // Detecting the potential security incident
-    "The incident must first be detected, by staff who report it or by tools such as IDS. This matches Lecture 2, where Detection and Analysis is the first step.",
-    // Responding to the breach and restoring systems
-    "The response, such as filtering traffic, patching and rebuilding systems, comes after detection and triage.",
-  ],
-  // Which level of the IT learning continuum must reach all employees, including those who do not use IT systems?
-  "sak-bok17-01": [
-    // Security awareness programs
-    "Awareness must reach everyone, since topics such as physical security, visitors and social engineering concern all employees.",
-    // Cybersecurity basics and literacy
-    "Basics and literacy is for everyone who uses IT systems in any way, not for the employees who do not.",
-    // Role-based security training
-    "Role-based training is aimed at those who have a functional role in IT systems, for example developers and managers.",
-    // Security education and certification
-    "Education and certification is for those with specific security responsibilities and is usually outside the organization's own programs.",
-  ],
-  // According to the book, what is the most significant difference between security awareness and security training?
-  "sak-bok17-02": [
-    // Awareness teaches skills; training directs attention to issues
-    "It is the other way around: training teaches skills, and awareness directs attention to issues.",
-    // Awareness directs attention to issues; training teaches skills
-    "Awareness directs attention to an issue (what); training teaches how to perform a specific task (how).",
-    // Awareness is only for IT staff; training is for every employee
-    "It is the other way around: awareness must reach all employees, while training is for those who use IT or have an IT role.",
-    // Awareness builds long-term insight; training gives quick facts
-    "Long-term insight (why) is education. Awareness has a short-term impact and training an intermediate one.",
-  ],
-  // Which personnel security principle says that one person should not have both security access and audit responsibilities?
-  "sak-bok17-03": [
-    // Least privilege
-    "Least privilege gives each person the minimum access necessary to do their job. It does not divide checking and doing between people.",
-    // Dual operator policy
-    "Dual operator policy requires two people for certain tasks. It is about performing a task together, not about separating audit from access.",
-    // Mandatory vacations
-    "Mandatory vacations help expose fraud and embezzlement.",
-    // Separation of duties
-    "Those who check for misuse should not themselves be able to commit it. Otherwise the same person could violate the policy and cover up the audit trail.",
-  ],
-  // From a security point of view, which action belongs to the termination of employment?
-  "sak-bok17-04": [
-    // Removing the person from all authorized access lists
-    "On termination of employment, all access rights are removed and all equipment is returned. For IT personnel, someone also checks that no rogue admin accounts were created.",
-    // Checking the person's criminal and credit records
-    "Criminal record and credit checks belong to hiring, and then only for sensitive positions.",
-    // Signing a confidentiality and nondisclosure agreement
-    "The confidentiality and nondisclosure agreement is part of the employment agreement and is signed when the person is hired.",
-    // Requiring at least five consecutive days of vacation
-    "Mandatory vacations are a principle during employment, to expose fraud.",
-  ],
-  // Which of these does a typical acceptable use policy (AUP) list as unacceptable use?
-  "sak-bok17-05": [
-    // Blogging in a professional and responsible way
-    "Blogging is acceptable if it is done professionally and does not interfere with work. What is prohibited is harming the company's reputation.",
-    // Personal use of systems within reasonable limits
-    "Personal use is allowed as long as the employee exercises good judgment about what is reasonable.",
-    // Opening e-mail attachments with great caution
-    "Extreme caution with e-mail attachments is a requirement in the policy, not something prohibited.",
-    // Letting a colleague log in with your own account
-    "Revealing your password or allowing others to use your account is unacceptable use of systems and networks.",
-  ],
-  // In computer security incident handling, what does the triage function do?
-  "sak-bok17-06": [
-    // Scans critical system files for unauthorized changes
-    "That is what system integrity verification tools do, one of the automated tools for detecting incidents.",
-    // Receives, sorts and prioritizes all incoming reports
-    "Triage is the single point of contact for all reports. It determines whether an incident is new or ongoing and passes it on in priority order.",
-    // Is the group of users and networks a CSIRT serves
-    "The users, sites and networks that a CSIRT serves are called its constituency.",
-    // Collects evidence so that it is admissible in court
-    "Collecting evidence is part of the response, and the collection must be carefully documented if the evidence is to be used in court.",
-  ],
-  // According to the book, what should happen after a security incident has been handled?
-  "sak-bok17-07": [
-    // Delete the collected evidence once systems are restored
-    "The evidence may be needed if the incident is reported to the police, and then its collection and storage must be documented.",
-    // Report every incident to the police and to a CERT
-    "The organization decides in advance when a report to the police or a CERT is appropriate; not every incident is reported.",
-    // Feed the lessons back into risk assessment and controls
-    "The vulnerability behind the incident is identified, what happened is documented, and the risk assessment and controls are reviewed. IT security management is a cycle.",
-    // Close the case, since most incidents are one-off events
-    "An incident may be just bad luck, but more often it shows that the organization's risk profile has changed.",
-  ],
-  // According to the book, why should an organization enforce its acceptable use policy consistently and fairly?
-  "sak-bok17-08": [
-    // So that employees never need security awareness training
-    "The AUP and awareness complement each other; the awareness program must be ongoing.",
-    // Because the AUP fully replaces the organization's security policy
-    "The AUP is part of the security policy, not a replacement for it.",
-    // It can reduce the organization's liability if a breach occurs
-    "A clear policy that is enforced can reduce the organization's liability if an employee violates it and, for example, customer data is exposed.",
-    // So that only the IT department has to read and sign it
-    "The AUP applies to all employees with access to the organization's assets, and signing it should be a condition of employment.",
-  ],
 };

@@ -273,8 +273,9 @@ export const courses = [
     questions: sakerhetQuestions,
     chapters: sakerhetChapters,
     summary: sakerhetSummary,
-    // Säkerhet på engelska: växeln i sidhuvudet och i Läs byter till de
-    // engelska texterna (lib/courseLanguage.js, sakerhet/en/). Bara här.
+    // Kompendiet på engelska: växeln i Läs › Kompendium byter kapitlens
+    // text, introt och tentainfon (lib/courseLanguage.js, sakerhet/en/).
+    // Allt annat är svenska. Bara här.
     en: sakerhetEn,
     glossary: sakerhetGlossary,
     readingIntro: sakerhetIntro,

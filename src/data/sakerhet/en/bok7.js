@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 7 (bok7) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok7 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok7",
-  label: "Book chapter 7",
-  examArea: "Book questions",
   title: "Denial-of-service attacks",
   lead: "How an attacker makes a service unavailable by exhausting a resource, why forged addresses and botnets make the attack hard to stop, and how to defend against it.",
-  sources: ["Stallings & Brown ch. 7 (pp. 372–416)"],
   body: `
 ## The core {#kärnan}
 
@@ -130,161 +128,4 @@ Once the attack is detected:
 4. **Move if the filters are not enough:** switch to backup servers or set up new servers at a new site with new addresses.
 5. **Learn from the incident** and improve security.
 `,
-};
-
-export const topic = {
-  id: "bok7-dos",
-  name: "Denial-of-service attacks",
-  summary: "A DoS attack targets availability by exhausting a resource: network bandwidth, system resources or application resources. Flooding, often with forged source addresses, is the classic form. DDoS uses a botnet of zombies, while reflection and amplification let ordinary servers send the replies to the target. DoS cannot be prevented entirely, and the defense has four lines: prevention, detection and filtering, traceback, and reaction.",
-  keyPoints: [
-    "Denial of service (DoS): targets availability by exhausting a resource that the service needs.",
-    "Three resource types: network bandwidth, system resources and application resources.",
-    "Flooding attack: more traffic than the link to the target can handle, often ICMP, UDP or SYN packets.",
-    "Source address spoofing: a forged source address hides the attacker; the replies are scattered as backscatter traffic.",
-    "DDoS: many zombies in a botnet, controlled via handlers, attack at once.",
-    "Reflection attack: ordinary servers reply to the target's spoofed address.",
-    "Amplification attack: each request produces many replies, or in DNS amplification a much larger reply.",
-    "Flash crowd (slashdotted): legitimate overload after a lot of publicity, not an attack.",
-    "The four lines of defense: prevention, detection and filtering, traceback, and reaction.",
-  ],
-  pitfalls: [
-    "DoS targets availability; no data is leaked (confidentiality) or changed (integrity).",
-    "In DDoS, the intermediaries run the attacker's programs (zombies); in reflection and amplification, they are ordinary servers working normally.",
-    "Reflection gives one reply per request; amplification gives many replies, or one much larger reply.",
-    "Reflection attacks produce no backscatter and require spoofing; flooding and DDoS can succeed with real addresses.",
-    "A flash crowd is legitimate traffic, not a DDoS attack, even though the result is the same.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Denial of service (DoS)":
-    "An attack on availability that prevents or impairs the authorized use of networks, systems or applications by exhausting resources such as bandwidth, memory or CPU.",
-  "Distributed denial of service (DDoS)":
-    "A DoS attack from many computers at once, usually zombies in a botnet controlled via handlers. It produces more traffic and makes the attacker harder to trace.",
-  "Flooding attack":
-    "A DoS attack that sends more traffic than the link to the target can handle, so that valid traffic is discarded. Common forms are ICMP flood, UDP flood and SYN flood.",
-  "SYN spoofing":
-    "An attack on system resources: forged TCP connection requests fill the server's table of known TCP connections, so that real users are rejected. It needs little traffic.",
-  "Source address spoofing":
-    "Forging the source address in packets. It hides the attacker and is used in reflection attacks to direct the replies to the target.",
-  "Backscatter traffic":
-    "Replies to packets with forged source addresses, scattered to those addresses across the Internet. It shows researchers which flooding and SYN spoofing attacks are under way, but not reflection attacks.",
-  "Botnet":
-    "A network of compromised computers (zombies) that an attacker controls remotely, for example for DDoS attacks. Botnets are also hired out.",
-  "Zombie":
-    "A computer that an attacker has taken over with malware and installed an attack agent on, so that it can be used in a DDoS attack, for example.",
-  "Reflection attack":
-    "The attacker sends requests to ordinary servers (reflectors) with the target's address as the forged source address, and their replies then go to the target.",
-  "Amplification attack":
-    "A variant of reflection in which each request produces many replies, for example through a directed broadcast that reaches all hosts on a network.",
-  "Directed broadcast":
-    "A request sent to a network's broadcast address, so that all hosts on the network can reply. Used in amplification attacks; it should not be let in from outside.",
-  "DNS amplification attack":
-    "Amplification via DNS servers: a small request produces a much larger reply, which is sent to the target's spoofed address.",
-  "Flash crowd":
-    "Legitimate overload when a very large number of real users visit a website at the same time, for example after a lot of publicity. Also called being slashdotted. Not an attack, but the same result as with DoS.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // An online shop is flooded with so many bogus requests that real customers cannot reach it. Which security goal is under attack?
-  "sak-bok7-v18": [
-    // Confidentiality
-    "Confidentiality protects data from unauthorized users. In a DoS attack no data is leaked; the service just becomes unreachable.",
-    // Data integrity
-    "Integrity is about data not being changed without authorization, and a flood of requests changes no data.",
-    // Availability
-    "A DoS attack exhausts a resource so that authorized users cannot reach the service. It is availability that suffers.",
-    // Authenticity
-    "Authenticity means that a user or source is what it claims to be. The overload itself does not threaten that.",
-  ],
-  // A denial-of-service attack tries to exhaust a critical resource. Which three categories of resources can it target?
-  "sak-bok7-01": [
-    // Network bandwidth, system and application resources
-    "The bandwidth of the link to the Internet, the system's resources for handling network traffic, and the application's resources, for example in a web server.",
-    // Confidentiality, integrity and availability of data
-    "Those are the three goals of the CIA triad, not resources. A DoS attack targets only availability.",
-    // ICMP, UDP and TCP SYN packets sent in a flood
-    "Those are the most common packet types in flooding attacks, that is, the attacker's tools, not the resources being exhausted.",
-    // Handlers, agents and the reflectors they use
-    "Those are parts of the attacker's infrastructure in DDoS and reflection attacks, not resources of the target.",
-  ],
-  // What is backscatter traffic in the context of DoS attacks?
-  "sak-bok7-02": [
-    // Replies from reflectors that all go to the real target
-    "That is how a reflection attack works, and that is exactly why it produces no backscatter: all replies go to the target.",
-    // Replies to spoofed packets, sent to forged addresses
-    "The target's replies are scattered to the forged addresses all over the Internet. Researchers who monitor unused addresses can therefore see which attacks are under way.",
-    // Commands that handlers pass on to the zombie agents
-    "That is the control traffic in a botnet during a DDoS attack.",
-    // A sudden surge of real visitors after publicity
-    "That is a flash crowd, legitimate overload and not an attack.",
-  ],
-  // In a distributed denial-of-service (DDoS) attack, what is a zombie?
-  "sak-bok7-03": [
-    // A normal server that reflects replies to the target
-    "That is a reflector in a reflection attack. It works normally and runs no program from the attacker.",
-    // An unused address block that researchers monitor
-    "Such address blocks are used to capture backscatter traffic.",
-    // A forged source address that no real host uses
-    "That describes source address spoofing, where the attacker prefers addresses that no computer replies from.",
-    // A compromised computer running the attacker's agent
-    "The attacker has taken over the computer with malware and controls it, often via handlers. Many zombies form a botnet.",
-  ],
-  // How does a reflection attack differ from a DDoS attack that uses a botnet?
-  "sak-bok7-04": [
-    // Its intermediaries are normal servers working as usual
-    "Reflectors are ordinary servers that just reply to requests. The attacker forges the source address so that the replies go to the target.",
-    // Its intermediaries run attack agents installed by malware
-    "That describes DDoS, where the intermediaries are zombies running the attacker's programs.",
-    // It succeeds without forging any source addresses
-    "On the contrary: reflection requires spoofing and becomes impossible if forged addresses are filtered out. It is DDoS that can succeed with real addresses.",
-    // It leaves backscatter traffic all over the Internet
-    "Reflection produces no backscatter, because all replies go to the target.",
-  ],
-  // What makes an amplification attack different from a simple reflection attack?
-  "sak-bok7-05": [
-    // The replies go back to the attacker's own address
-    "That happens in a flood without spoofing, and it is why attackers forge the source address. In both attacks the replies go to the target.",
-    // The intermediaries are zombies run by handlers
-    "That is DDoS. In both reflection and amplification, the intermediaries are ordinary servers working normally.",
-    // It fills the target's table of pending connections
-    "That is SYN spoofing, which targets system resources with little traffic.",
-    // Each request triggers many replies to the target
-    "Through a directed broadcast, all hosts on a network reply. In DNS amplification, the amplification instead comes from the reply being much larger than the request.",
-  ],
-  // A popular news site links to a small company's web server, and the flood of real visitors makes it stop responding. What is this called?
-  "sak-bok7-06": [
-    // A distributed denial-of-service attack
-    "In a DDoS attack the traffic comes from zombies controlled by the attacker. Here the visitors are real.",
-    // A flash crowd, or being slashdotted
-    "Legitimate overload after a lot of publicity. It is not an attack, but users are affected in the same way as with DoS.",
-    // A reflection attack through the news site
-    "No source address is forged, and the news site sends no replies to the server; the visitors are the readers themselves.",
-    // An application-based bandwidth attack
-    "That is a deliberate attack that makes the server do costly work. Here the visitors are ordinary.",
-  ],
-  // Which line of defense against DDoS attacks seldom gives results fast enough to stop an attack that is under way?
-  "sak-bok7-07": [
-    // Prevention, before the attack
-    "Attack prevention and preemption works before the attack, for example with backup resources, so that the victim can endure it.",
-    // Detection and filtering, during it
-    "Attack detection and filtering works during the attack itself: the attack is detected as it begins and the packets are filtered out immediately.",
-    // Traceback, during and after it
-    "Attack source traceback and identification tries to find the source in order to prevent future attacks, but is usually too slow to help against an ongoing one.",
-    // Reaction, after the attack
-    "Attack reaction comes after the attack and tries to eliminate or curtail the effects.",
-  ],
-  // A SYN spoofing attack fills a server's table of half-open TCP connections. Which kind of resource does it exhaust?
-  "sak-bok7-08": [
-    // The network bandwidth to the server
-    "Filling the link with traffic is a flooding attack. SYN spoofing gets by with little traffic.",
-    // The server's system resources
-    "The table of half-open connections belongs to the software that handles network traffic. When it is full, real users are rejected.",
-    // The application's resources
-    "Application resources are exhausted by valid but costly requests to an application, such as heavy database queries.",
-    // The attacker's own botnet capacity
-    "The attacker's zombies are the tool in a DDoS attack, not the resource being exhausted at the target.",
-  ],
 };

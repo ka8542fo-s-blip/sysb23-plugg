@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 19 (bok19) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok19 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok19",
-  label: "Book chapter 19",
-  examArea: "Book questions",
   title: "Legal and ethical aspects: computer crime, intellectual property and privacy",
   lead: "Law and ethics as a complement to technology: how computer crime is classified and why it is hard to prosecute, what copyrights, patents and trademarks protect, what the GDPR requires and why the IT professions have ethical codes.",
-  sources: ["Stallings & Brown ch. 19 (pp. 994–1042)"],
   body: `
 ## The core {#kärnan}
 
@@ -148,150 +146,4 @@ The codes share common themes, such as the dignity of other people, honesty and 
 
 **The Rules** take a different approach: a few general rules for everyone who develops or uses a **computing artifact**, that is, any artifact that includes an executing program. Those who develop it are morally responsible for its foreseeable effects, and that responsibility is not reduced because more people are involved.
 `,
-};
-
-export const topic = {
-  id: "bok19-juridik",
-  name: "Legal and ethical aspects: computer crime, intellectual property and privacy",
-  summary: "The law complements technology. Computer crime is classified by the role of the computer: target, storage device or communications tool. Such crimes are hard to prosecute. Intellectual property is protected as copyright (the expression), patent (the invention) and trademark (the distinguishing mark). The GDPR sets out seven principles for personal data. Professional societies in IT have ethical codes of conduct.",
-  keyPoints: [
-    "Computer crime: crime in which the computer is a target, a storage device or a communications tool; cybercrime refers to networks in particular.",
-    "The vicious cycle: law enforcement lacks knowledge, resources and cooperation across borders, and victims rarely report crimes.",
-    "Copyright: protects the fixed expression of an idea, not the idea; requires originality and a concrete form.",
-    "Patent: the right to exclude others from making, using, selling or importing an invention.",
-    "Trademark: protects a distinguishing mark against confusingly similar marks, but does not stop others from making the same goods.",
-    "DMCA: a U.S. law that prohibits circumventing technological measures that protect copyrighted material, with exemptions such as fair use.",
-    "DRM: content provider, distributor, consumer and clearinghouse, where the clearinghouse issues the license and distributes the money.",
-    "GDPR: the EU's rules on personal data, with seven principles in Article 5, including purpose limitation and data minimization.",
-    "Codes of conduct: ACM, IEEE and AITP give the IT professions ethical rules, because computers create a new scale and new entities.",
-  ],
-  pitfalls: [
-    "The computer is a target when the system itself is attacked; storing stolen data makes it a storage device, and online fraud makes it a communications tool.",
-    "Copyright protects the expression, not the idea; inventions are protected by patents.",
-    "A trademark prevents confusingly similar marks, but does not stop others from making and selling the same goods under a different mark.",
-    "In DRM, it is the clearinghouse that issues the license and pays royalties, not the distributor.",
-    "The GDPR covers personal data; NIS2 in Lecture 2 is EU legislation on cybersecurity.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Computer crime":
-    "Criminal activity in which computers or computer networks are the tool, the target or the place of the crime. It can take place without any network at all.",
-  "Cybercrime":
-    "The same as computer crime, but the term refers in particular to crime that uses networks.",
-  "Intellectual property":
-    "Intangible assets that consist of human knowledge and ideas, for example software, data, novels and inventions. The main types are copyright, patent and trademark.",
-  "Infringement":
-    "The invasion of the rights secured by a copyright, patent or trademark. The owner can take an infringer to court.",
-  "Copyright":
-    "Protects the fixed expression of an idea, not the idea itself. The work must be original and have been put into a concrete form, and the owner gets the exclusive right to reproduce, modify and distribute it, among other things.",
-  "Patent":
-    "An inventor's right to exclude others from making, using, selling or importing the invention. There are utility, design and plant patents.",
-  "Trademark":
-    "A word, name, symbol or device that indicates the source of the goods. It protects against confusingly similar marks; a servicemark does the same for services.",
-  "Digital Millennium Copyright Act (DMCA)":
-    "A U.S. law from 1998 that strengthens copyright protection for digital material. It prohibits circumventing technological measures, with exemptions such as fair use, reverse engineering and security testing.",
-  "Digital rights management (DRM)":
-    "Systems and procedures that ensure that the holders of the rights to digital content are identified and get paid, and that can restrict how the content is used.",
-  "Rights holder":
-    "In DRM: whoever created the content or acquired the rights to it, that is, the content provider.",
-  "General Data Protection Regulation (GDPR)":
-    "The EU's data protection regulation, adopted in 2016 and applicable since 2018. It sets the same rules for personal data throughout the EU and the EEA, and it also applies to organizations outside the EU that offer goods or services there.",
-  "Ethics":
-    "A system of moral principles that relates to the benefits and harms of particular actions, and to the rightness and wrongness of their motives and ends.",
-  "Code of conduct":
-    "A professional society's ethical rules, for example those of ACM, IEEE and AITP. A code can inspire, educate, support, deter and enhance the profession's public image.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // A criminal keeps lists of stolen passwords and credit card numbers on a laptop. In the book's classification, what role does the computer play?
-  "sak-bok19-01": [
-    // As the target of the crime
-    "In that case, the crime is aimed at the system itself, for example an intrusion to read or alter data. Here the computer only stores the data.",
-    // As a passive storage device
-    "The computer is used passively to store something connected to the crime, such as stolen password lists and credit card numbers.",
-    // As a communications tool
-    "That category covers traditional crimes committed online, such as fraud and illegal sales.",
-    // As an instrument of acts
-    "That is one of the roles of computers in the book's section on ethics, not a category of computer crime.",
-  ],
-  // Which of these crimes treats the computer as the target, in the book's classification?
-  "sak-bok19-02": [
-    // Selling illegal drugs through a website
-    "A traditional crime committed online, so the computer is a communications tool.",
-    // Keeping pirated software on a hard disk
-    "The computer only stores the illegal material, so it is a storage device.",
-    // Committing fraud through online messages
-    "Fraud through online messages is a traditional crime moved online, so the computer is a communications tool.",
-    // Breaking into a server to alter its data
-    "The crime is aimed at the system itself and attacks its integrity. The computer is the target.",
-  ],
-  // According to the book, why do many victims of cybercrime avoid reporting it?
-  "sak-bok19-03": [
-    // They worry about reputation and civil liability
-    "Victims worry about their reputation and about civil liability, and they have little confidence in the police. That completes the vicious cycle.",
-    // The law treats most attacks as civil matters only
-    "The book says the opposite: many attacks are crimes that can lead to punishment.",
-    // GDPR forbids them to share details of a breach
-    "On the contrary, the GDPR requires a personal data breach to be reported promptly to the authorities.",
-    // Police can find the offenders in crime databases
-    "There are no cybercriminal databases to search, and that is part of the problem.",
-  ],
-  // What does copyright law protect, according to the book?
-  "sak-bok19-04": [
-    // A new and useful process, machine or product
-    "That is protected by a patent, more precisely a utility patent.",
-    // A mark that shows which company made the goods
-    "A mark that indicates the source of the goods is protected as a trademark.",
-    // The fixed expression of an idea, not the idea
-    "Copyright protects an idea only once it has been put into a concrete form, and then only its expression.",
-    // An original idea, even before it is written down
-    "The idea itself is not protected by copyright; the work must have been put into a concrete form, such as text or software.",
-  ],
-  // Which statement about trademark rights is correct, according to the book?
-  "sak-bok19-05": [
-    // They stop others from making the same goods
-    "The book states explicitly that a trademark does not prevent others from making the same goods.",
-    // They stop others using a confusingly similar mark
-    "A trademark protects the mark, so no one else can use a confusingly similar mark.",
-    // They protect the source code of a program
-    "Software is protected by copyright, sometimes also by a patent, but not by a trademark.",
-    // They stop others from importing the same invention
-    "Stopping others from making, selling or importing an invention is the right a patent gives.",
-  ],
-  // In the book's DRM model, which party issues the digital license to the consumer and pays royalties to the content provider?
-  "sak-bok19-06": [
-    // The content provider
-    "The content provider holds the rights and protects the content, typically with encryption. It receives royalties but does not issue the license.",
-    // The online distributor
-    "The distributor is the sales channel and need not enforce the rights itself. It receives a fee from the clearinghouse.",
-    // The clearinghouse
-    "The clearinghouse handles the payment for the license, pays royalty and distribution fees, and logs every license.",
-    // The consumer's player
-    "The player requests the license and enforces the usage rules, but does not issue the license.",
-  ],
-  // Which GDPR principle says an organization should process only the personal data it actually needs?
-  "sak-bok19-07": [
-    // Data minimization
-    "The organization should process only the personal data it needs for its purpose.",
-    // Purpose limitation
-    "Purpose limitation says that data collected for one purpose must not be used for a new, incompatible purpose.",
-    // Storage limitation
-    "Storage limitation is about how long the data may be kept in identifiable form, not how much is collected.",
-    // Accountability
-    "Accountability means that the controller must be able to demonstrate that the principles are followed.",
-  ],
-  // According to the book, what makes ethics for IT professionals partly different from general ethics?
-  "sak-bok19-08": [
-    // Ethics in IT can be reduced to precise laws
-    "The book says the opposite: ethics cannot be reduced to precise laws, which is why codes of conduct are needed.",
-    // IT experts have fewer duties than other people
-    "On the contrary: those with special knowledge have more ethical duties, not fewer.",
-    // Codes of conduct cover the technology in detail
-    "The book points out that the codes are generic and say little about computers specifically.",
-    // Computers create new scale and new entities
-    "Computers make it possible to keep records and do harm on a larger scale, and they create new entities, such as databases and cookies, for which no ethical rules exist.",
-  ],
 };

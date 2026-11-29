@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 5 (bok5) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok5 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok5",
-  label: "Book chapter 5",
-  examArea: "Book questions",
   title: "Database and data center security",
   lead: "Why databases need protection of their own, how SQL injection works and how it is countered, how the database controls access, how authorized queries can still leak information, and how data centers are classified by availability.",
-  sources: ["Stallings & Brown ch. 5 (pp. 246–292)"],
   body: `
 ## The core {#kärnan}
 
@@ -150,155 +148,4 @@ The book describes the same four layers as the data center security model in Lec
 | **3** {#tier-3} | multiple paths for power and cooling, but only one active; planned maintenance without disruption, but unplanned events still cause disruption | 99.982% / 1.6 hours |
 | **4** | multiple active paths; planned activity causes no disruption, and the facility can sustain at least one worst-case unplanned event | 99.995% / 0.4 hours |
 `,
-};
-
-export const topic = {
-  id: "bok5-databas",
-  name: "Database and data center security",
-  summary: "Databases concentrate sensitive data and need protection of their own. SQL injection is divided into inband, inferential and out-of-band attacks and is countered with defensive coding (such as prepared statements), detection and run-time prevention. Database access control is based on GRANT and REVOKE. Inference is deducing information from authorized queries, encryption is the last line of defense, and TIA-942 divides data centers into four tiers.",
-  keyPoints: [
-    "Inband attack: the result comes back in the same channel and is shown on the page; the types are tautology, end-of-line comment and piggybacked queries.",
-    "Inferential attack: no data is transferred; the attacker infers the data from how the server behaves.",
-    "Out-of-band attack: the data is retrieved through a different channel, for example an e-mail.",
-    "Blind SQL injection: true/false questions reveal data even when no error messages are shown.",
-    "SQLi countermeasures: defensive coding (including parameterized query insertion), detection and run-time prevention.",
-    "Cascading authorizations: rights passed on with the grant option are revoked down the chain.",
-    "Inference: deducing protected data from the answers to authorized queries, through an inference channel.",
-    "Database encryption: the last line of defense; the disadvantages are key management and inflexibility.",
-    "TIA-942: four tiers, from 99.671% (tier 1) to 99.995% (tier 4) availability.",
-  ],
-  pitfalls: [
-    "Blind SQL injection injects code; inference deduces information from authorized queries without any injection.",
-    "Inband shows the result on the page, out-of-band sends it through a different channel, and inferential transfers no data at all.",
-    "Illegal queries leak information through descriptive error messages; blind SQL injection works without error messages.",
-    "Prepared statements prevent input from changing the query; encryption, backups and logging do not.",
-    "Tier 3 handles planned maintenance without disruption, but not unplanned events; only tier 4 does that.",
-    "In the book's four-layer model, the mantrap belongs under physical security, that is, the data center itself, but on the slide in Lecture 2 it is under site security.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Database management system (DBMS)":
-    "The suite of programs that constructs and maintains a database and lets many users and applications query it through a query language.",
-  "Relational database":
-    "A database made up of tables (relations) with rows (tuples) and columns (attributes). The tables are tied together by having one table's primary key appear as a foreign key in another.",
-  "Inband attack":
-    "An SQLi attack in which the attacker gets the result in the same channel as the injection, directly on the webpage. The types are tautology, end-of-line comment and piggybacked queries.",
-  "Tautology":
-    "An inband SQLi attack that makes a condition in the query always true, so that every row is returned, for example to get past a password check.",
-  "Piggybacked queries":
-    "An inband SQLi attack in which the attacker adds their own queries after the intended one, in the same string. It requires a server that allows several queries in a single string.",
-  "Inferential attack":
-    "An SQLi attack in which no data is transferred; the attacker sends particular requests and draws conclusions from how the server behaves. The types are illegal/logically incorrect queries and blind SQL injection.",
-  "Blind SQL injection":
-    "An inferential SQLi attack in which the attacker infers data through true/false questions, even when the system does not display any error messages.",
-  "Out-of-band attack":
-    "An SQLi attack in which the data is retrieved through a different channel from the injection, for example an e-mail with the results of the query.",
-  "Defensive coding":
-    "SQLi countermeasures in the code itself: input type checking, pattern matching to catch abnormal input, and parameterized query insertion.",
-  "Parameterized query insertion":
-    "The developer specifies the structure of the query and passes the values separately, so that input cannot modify the structure. The same thing as prepared statements in the guest lecture.",
-  "Cascading authorizations":
-    "An access right granted with the grant option cascades through a chain of users. If it is revoked, the rights passed on are revoked too, except those that would have existed anyway.",
-  "Inference":
-    "Performing authorized queries and deducing, from the answers, information you are not authorized to have. It arises when a combination of data items is more sensitive than the individual items.",
-  "Inference channel":
-    "The path through which unauthorized information can be derived from authorized data and metadata.",
-  "Database encryption":
-    "Encryption of the database, from the entire database down to individual fields; the last line of defense. The disadvantages are key management and inflexibility (searching becomes harder).",
-  "Data center":
-    "A facility that houses a large number of servers, storage devices and network equipment. TIA-942 divides data centers into four tiers, where a higher tier gives higher availability.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // Which SQL injection countermeasure sends the query structure and the user's values separately, so input cannot change the query?
-  "sak-bok5-v01": [
-    // Prepared statements (parameterized queries)
-    "The book's parameterized query insertion: the structure is specified first and the values are passed separately, so input never becomes code.",
-    // Encrypting the database with client-held keys
-    "Database encryption protects stored data, for example at an external provider, but does not change how the query is interpreted.",
-    // Signature-based detection of attack patterns
-    "Signature-based detection is a countermeasure of the detection type. It looks for known attack patterns but does not separate code from data.",
-    // Granting users only the SELECT privilege
-    "Limiting the rights with GRANT is database access control. It can limit the damage but does not stop input from being interpreted as code.",
-  ],
-  // What characterizes a blind SQL injection attack?
-  "sak-bok5-v23": [
-    // Descriptive error pages reveal the database structure
-    "That describes illegal/logically incorrect queries. There the error messages leak information; in blind SQL injection, none are shown.",
-    // The query results are e-mailed to the attacker
-    "Getting the data out through a different channel, such as an e-mail, is an out-of-band attack.",
-    // Allowed queries are combined to reveal hidden data
-    "That is inference, a different threat: the attacker makes authorized queries and injects no code.",
-    // Data is inferred from true/false answers, no errors
-    "The attacker asks true/false questions and observes how the page reacts, even when the system does not display any error messages.",
-  ],
-  // In an inband SQL injection attack, how does the attacker get the data?
-  "sak-bok5-01": [
-    // Through another channel, such as an e-mail
-    "That is an out-of-band attack, which is used when the server is free to send outbound traffic.",
-    // Through the same channel, shown on the webpage
-    "Inband means the same channel for the injection and the result. The types are tautology, end-of-line comment and piggybacked queries.",
-    // By seeing how the page reacts to true and false
-    "That is blind SQL injection, an inferential attack in which no data is transferred.",
-    // From error pages that reveal the database type
-    "That describes illegal/logically incorrect queries, an inferential attack that is often a preliminary step for other attacks.",
-  ],
-  // Which type of SQL injection makes a condition in the query always true, so that every row is returned?
-  "sak-bok5-02": [
-    // Tautology attack
-    "The condition becomes a tautology, always true, so that, for example, a password check no longer stops anyone.",
-    // Piggybacked queries
-    "Here the attacker adds their own queries after the intended one, in the same string.",
-    // End-of-line comment
-    "A comment stops the rest of the query from being executed. The book's tautology example also uses one, but it is the tautology that makes the condition true.",
-    // Blind SQL injection
-    "Blind SQL injection asks true/false questions to infer data; it does not return any rows on the page.",
-  ],
-  // In database security, what is inference?
-  "sak-bok5-03": [
-    // Asking true/false questions through injected SQL
-    "That is blind SQL injection, an SQLi attack. Inference requires no injection.",
-    // Adding a second query after a legitimate one
-    "That describes piggybacked queries, an inband SQLi attack.",
-    // Deducing restricted data from allowed queries
-    "Data items that are each allowed on their own reveal something protected when combined, through an inference channel.",
-    // Passing on a right received with grant option
-    "That describes cascading authorizations, part of database access control.",
-  ],
-  // Which disadvantage of database encryption is about giving authorized users and applications the right decryption keys?
-  "sak-bok5-04": [
-    // The inflexibility problem
-    "Inflexibility is the other disadvantage: it becomes harder to search encrypted records.",
-    // The inference problem
-    "Inference is deducing information from authorized queries; it is not one of the disadvantages of encryption.",
-    // Cascading revocation of rights
-    "Revoking passed-on rights down the chain belongs to access control, not to encryption.",
-    // The key management problem
-    "Authorized users and applications must get the keys to exactly their own parts, and the database has many users.",
-  ],
-  // A user got an access right with the grant option and passed it on. What usually happens to the passed-on rights if the user's right is revoked?
-  "sak-bok5-05": [
-    // They remain, since only that one user's right is revoked
-    "The revocation cascades down the chain, just as the granting did.",
-    // They are revoked too, unless they would exist anyway
-    "Only rights that would have existed even without the revoked grant remain.",
-    // They are handed back to the owner who created the table
-    "The owner appears in ownership-based administration, but rights do not go back to the owner.",
-    // They stay until a database administrator removes them
-    "Having a small number of privileged users manage the rights is centralized administration; the revocation down the chain happens anyway.",
-  ],
-  // Which TIA-942 data center tier allows planned maintenance without disruption, but can still be disrupted by unplanned events?
-  "sak-bok5-06": [
-    // Tier 1
-    "A single path for power and cooling without redundancy; must be shut down completely for maintenance. 99.671% availability.",
-    // Tier 2
-    "Redundant components but a single path; maintenance of the power path requires a processing shutdown. 99.741%.",
-    // Tier 3
-    "Multiple paths, but only one active, so one can be maintained while the other carries the load. 99.982%.",
-    // Tier 4
-    "Multiple active paths; can also sustain at least one worst-case unplanned event. 99.995%.",
-  ],
 };

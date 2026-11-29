@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 13 (bok13) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok13 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok13",
-  label: "Book chapter 13",
-  examArea: "Book questions",
   title: "Cloud and IoT security",
   lead: "The cloud models according to NIST, who is responsible for what, the top cloud threats according to the Cloud Security Alliance, and how the Internet of things is built and protected.",
-  sources: ["Stallings & Brown ch. 13 (pp. 724–784)"],
   body: `
 ## The core {#kärnan}
 
@@ -165,154 +163,4 @@ ITU-T Recommendation Y.2066 sums up the security requirements: communication sec
 
 Cisco's IoT security framework regards the devices at the edge as the most vulnerable part: they are often not in a physically secure environment and must function for years. For wireless sensor networks there is **MiniSec**, an open-source security module that provides confidentiality, authentication and replay protection with low energy consumption.
 `,
-};
-
-export const topic = {
-  id: "bok13-moln",
-  name: "Cloud and IoT security",
-  summary: "NIST defines cloud computing by five essential characteristics, three service models (SaaS, PaaS, IaaS) and four deployment models (public, private, community, hybrid). The further down the stack the customer rents, the more the customer manages on its own, but accountability for the security policies always stays with the customer. The Cloud Security Alliance lists seven cloud-specific threats, and SecaaS delivers security as a cloud service. IoT is divided into the edge, fog, core and cloud levels, and the devices at the edge are the weakest part, partly because of the patching vulnerability.",
-  keyPoints: [
-    "NIST's five characteristics: broad network access, rapid elasticity, measured service, on-demand self-service and resource pooling.",
-    "The service models: in SaaS the customer uses ready-made applications, in PaaS it runs its own applications on the provider's platform, in IaaS it controls operating systems and applications.",
-    "Shared responsibility: the customer is responsible for the application level and the provider for physical security, and the layers in between are shared. The customer keeps accountability for its policies.",
-    "The deployment models: public (everyone), private (one organization), community (several organizations with similar requirements) and hybrid (separate clouds bound together).",
-    "The CSA's cloud-specific threats: abuse and nefarious use of cloud computing, insecure interfaces and APIs, malicious insiders, shared technology issues, data loss or leakage, account or service hijacking and unknown risk profile.",
-    "Data protection at rest: the ideal is for the customer to encrypt and for the provider never to get the key.",
-    "SecaaS: security services such as IAM, DLP, SIEM and intrusion management, delivered via the cloud as part of SaaS.",
-    "The four levels of IoT: edge (devices and gateways), fog (processing close to the sensors), core (the backbone network) and cloud.",
-    "Patching vulnerability: IoT devices are full of vulnerabilities, but there is no good way to patch them.",
-  ],
-  pitfalls: [
-    "In IaaS the customer controls the operating system; in PaaS the provider also manages the run-time environment, and the customer only its own applications.",
-    "A community cloud is shared by several organizations with similar requirements; a hybrid cloud is several separate clouds bound together.",
-    "The customer loses control in the cloud, but not accountability for its security and privacy policies.",
-    "Fog processes data close to the sensors; edge is the devices themselves and the gateways, even though fog is sometimes called the edge computing level.",
-    "The CSA list covers threats that are specific to the cloud; general threats such as phishing and lost USB sticks are not on it.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "Cloud computing":
-    "According to NIST, a model for on-demand network access to a shared pool of configurable computing resources that can be rapidly provisioned and released. It has five essential characteristics, three service models and four deployment models.",
-  "Software as a service (SaaS)":
-    "Service model in which the customer uses the provider's ready-made applications in the cloud, usually through a web browser, for example Gmail or Microsoft 365.",
-  "Platform as a service (PaaS)":
-    "Service model in which the customer gets a platform with software building blocks, development tools and a run-time environment on which to run its own applications.",
-  "Infrastructure as a service (IaaS)":
-    "Service model in which the customer rents virtual machines, storage and networks and controls the operating systems and applications itself, for example Amazon EC2.",
-  "Public cloud":
-    "Deployment model in which the cloud is made available to the general public or a large industry group and is owned by an organization selling cloud services. Inexpensive and scalable, but security is the principal concern.",
-  "Private cloud":
-    "Deployment model in which the cloud is implemented within a single organization's IT environment and managed by the organization itself or by a third party. The key motivation is security.",
-  "Community cloud":
-    "Deployment model in which several independent organizations with similar requirements share a cloud with restricted access, for example in healthcare.",
-  "Hybrid cloud":
-    "Two or more clouds (private, community or public) that remain unique entities but are bound together so that data and applications can be moved between them.",
-  "Cloud broker":
-    "Actor in NIST's reference architecture that manages the use and delivery of cloud services for the customer and negotiates with the providers, through service intermediation, aggregation and arbitrage.",
-  "Multi-tenant model":
-    "Cloud database model in which the customers share a predefined environment and each customer's data is tagged with a subscriber identifier. The customer relies on the provider to keep the environment secure. The opposite is the multi-instance model, with a separate DBMS for each customer.",
-  "Security as a service (SecaaS)":
-    "Security services delivered via the cloud, for example IAM, DLP, SIEM and intrusion management. In the cloud, a segment of the provider's SaaS offering.",
-  "Internet of things (IoT)":
-    "The expanding interconnection of smart devices, ranging from appliances to tiny sensors, which usually communicate through the cloud.",
-  "Actuator":
-    "IoT component that receives a signal from a controller and acts on its environment. A sensor measures; an actuator acts.",
-  "Fog":
-    "The IoT level between the devices at the edge and the backbone network, where data is processed close to the sensors so that smaller volumes need to be stored centrally. Sometimes called the edge computing level.",
-  "Patching vulnerability":
-    "The fact that embedded IoT devices are full of vulnerabilities but there is no good way to patch them, because neither the manufacturers nor the users take care of the updates.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // Which of these is on the Cloud Security Alliance's list of top cloud-specific security threats?
-  "sak-bok13-v24": [
-    // Phishing e-mails sent to staff
-    "Phishing threatens all organizations, with or without the cloud. It is not a cloud-specific threat and is not on the CSA list.",
-    // Lost unencrypted USB sticks
-    "A general threat to data on portable media, not a threat that is specific to the cloud.",
-    // Insecure interfaces and APIs
-    "Customers manage the cloud services through the provider's interfaces and APIs, so the security and availability of the service depend on these being secure.",
-    // Over-provisioned elastic capacity
-    "Sounds cloud-specific because rapid elasticity is one of the characteristics of the cloud, but it is a matter of cost and is not on the list.",
-  ],
-  // Which essential characteristic of cloud computing means that the provider's resources are shared among many consumers and assigned dynamically, often without the consumer knowing their exact location?
-  "sak-bok13-01": [
-    // Resource pooling
-    "The provider's resources are shared among many consumers in a multi-tenant model and assigned according to demand.",
-    // Rapid elasticity
-    "Rapid elasticity means that resources can quickly be expanded and reduced as needed, not that they are shared among consumers.",
-    // Measured service
-    "Measured service means that usage is automatically metered, monitored and reported.",
-    // Broad network access
-    "Broad network access means that the services are accessed over the network through standard mechanisms from different kinds of clients.",
-  ],
-  // In the infrastructure as a service (IaaS) model, what does the customer control?
-  "sak-bok13-02": [
-    // Only the use of the provider's finished applications
-    "That is SaaS, where the provider manages the applications and the customer only uses them and configures them for its users.",
-    // Only its own applications on the provider's platform
-    "That is PaaS, where the provider also manages the run-time environment, databases and middleware.",
-    // The physical servers, storage and network as well
-    "The provider manages the physical infrastructure in all three service models.",
-    // Operating systems and applications, not the hardware
-    "In IaaS the customer controls operating systems and applications, sometimes also certain network functions such as host firewalls, but not the infrastructure beneath.",
-  ],
-  // What characterizes a community cloud?
-  "sak-bok13-03": [
-    // It is run inside a single organization's own IT environment
-    "That is a private cloud. A community cloud is shared by several independent organizations.",
-    // Organizations with similar needs share it with limited access
-    "Like a private cloud, it has restricted access. Like a public cloud, it shares its resources, here among organizations with similar requirements, for example in healthcare.",
-    // It is open to the general public and owned by a cloud seller
-    "That is a public cloud, which is owned by an organization selling cloud services.",
-    // Two or more separate clouds are bound together so data can move
-    "That is a hybrid cloud, where, for example, sensitive data can be kept in the private part and less sensitive data in the public part.",
-  ],
-  // According to the book, what is the ideal protection for a client's data at rest in the cloud?
-  "sak-bok13-04": [
-    // The client encrypts it and the provider never gets the key
-    "As long as the key remains secure, the provider cannot read the data. The data can still be corrupted or made unavailable.",
-    // The provider encrypts it and keeps the key for the client
-    "Then the provider can read the data. The ideal is the reverse: the client holds the key, not the provider.",
-    // Each record is tagged with the subscriber's own identifier
-    "Tagging belongs to the multi-tenant model and keeps the subscribers apart, but the client then relies entirely on the provider.",
-    // The data is kept in a multi-instance database of its own
-    "A DBMS instance of its own gives the client control over roles and authorization, but the book's ideal for data at rest is the client's own encryption.",
-  ],
-  // What is cloud security as a service (SecaaS)?
-  "sak-bok13-05": [
-    // An independent party that audits cloud providers
-    "That is a cloud auditor, one of the actors in NIST's reference architecture. Third-party audits are only one of the SecaaS categories.",
-    // The open-source security module of OpenStack
-    "That is Keystone, which handles identity, tokens, the service catalog and policies in OpenStack.",
-    // Security services delivered via the cloud, part of SaaS
-    "For example IAM, DLP, SIEM and intrusion management, delivered via the cloud to cloud-based or on-premise systems.",
-    // The Cloud Security Alliance's list of top cloud threats
-    "The CSA list covers threats such as insecure interfaces and APIs. SecaaS is a set of services, not a list of threats.",
-  ],
-  // In the IoT, which level processes data close to the sensors, turning large data flows into smaller amounts of information for storage?
-  "sak-bok13-06": [
-    // The edge level
-    "The edge is the actual network of IoT devices and gateways. It is true that fog is sometimes called the edge computing level, but the processing takes place at the fog level.",
-    // The fog level
-    "The fog level lies close to the devices and evaluates, formats and reduces data before it is passed on, with low latency.",
-    // The core level
-    "The core is the backbone network that connects geographically dispersed fog networks with each other and with other networks.",
-    // The cloud level
-    "The cloud stores and processes the aggregated data centrally, far from the sensors.",
-  ],
-  // What is meant by the patching vulnerability of IoT devices?
-  "sak-bok13-07": [
-    // Patches are often used to spread malware to the devices
-    "The book says nothing about patches spreading malware. The problem is that patches are missing or cannot be installed.",
-    // Devices are patched so often that they become unstable
-    "On the contrary: the problem is that the devices can hardly be patched at all.",
-    // Attackers exploit the gap between a fix and its install
-    "That describes a general problem with all patching. For IoT, the problem is that there is no good way to patch the devices.",
-    // Embedded devices are full of flaws but hard to patch
-    "The chip manufacturers want to produce cheaply, the device manufacturers focus on functionality, and the user often cannot patch. Through sensors, attackers can insert false data; through actuators, they can affect machinery.",
-  ],
 };

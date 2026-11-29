@@ -2,7 +2,7 @@ import { useState } from "react";
 import PriorityTag from "./PriorityTag.jsx";
 import { chapterPriority, hasPriorities, isFastTrack } from "../../lib/examPriority.js";
 import { formatReadingTime, totalReadingMinutes, withReadingTime } from "../../lib/readingTime.js";
-import { uiText } from "../../lib/uiText.js";
+import LanguageToggle from "../LanguageToggle.jsx";
 
 // Lästa kapitel ska synas på avstånd: grönt kort och fylld grön etikett.
 // Etiketten använder inte .chip, vars hover-stil annars tar bort det gröna.
@@ -18,22 +18,22 @@ const STATUS = {
 
 // Etikett för kapitlets tentaområde. null = uttryckligen utanför tentan;
 // saknas fältet helt har delkursen ingen områdesindelning och inget visas.
-export function ExamAreaTag({ area, lang = "sv" }) {
+export function ExamAreaTag({ area }) {
   if (area === undefined) return null;
   return area ? (
     <span className="chip shrink-0 border-brass/60 py-0 text-xs text-brass">{area}</span>
   ) : (
-    <span className="chip shrink-0 py-0 text-xs text-ink/65">{uiText(lang).outsideExam}</span>
+    <span className="chip shrink-0 py-0 text-xs text-ink/65">Utanför tentan</span>
   );
 }
 
 // Lärarens utpekade fokusämnen inför tentan (valfritt, Säkerhet): `focus` är
 // en lista med lärarens egna formuleringar. Kapitel utan fältet visar inget.
-export function FocusTag({ focus, lang = "sv" }) {
+export function FocusTag({ focus }) {
   if (!focus?.length) return null;
   return (
     <span className="chip shrink-0 border-pine/60 py-0 text-xs font-medium text-pine" title={focus.join(" · ")}>
-      {uiText(lang).teacherFocus}
+      Lärarens fokus
     </span>
   );
 }
@@ -48,11 +48,10 @@ export default function ChapterList({
   intro,
   examNote,
   topics = [],
-  // Språket (delkurser med engelsk text): etiketterna och lästiden i introt.
+  // Kompendiets språk (Säkerhet): introt och tentainfon kommer redan på rätt
+  // språk; här bara lästiden i introt. Etiketterna är alltid svenska.
   lang = "sv",
 }) {
-  const t = uiText(lang);
-  const statusLabel = { read: t.statusRead, reading: t.statusReading, unread: t.statusUnread };
   const [onlyExam, setOnlyExam] = useState(false);
   const [fastTrack, setFastTrack] = useState(false);
   const hasExamAreas = chapters.some((chapter) => "examArea" in chapter);
@@ -99,18 +98,20 @@ export default function ChapterList({
 
   return (
     <div className="space-y-5">
+      {/* Kompendiets språkväxel, bara i delkurser med engelsk text. */}
+      <LanguageToggle />
       {intro && (
-        <p className="max-w-reading text-[17px] leading-relaxed text-ink/80">
+        <p lang={lang === "en" ? "en" : undefined} className="max-w-reading text-[17px] leading-relaxed text-ink/80">
           {withReadingTime(intro, chapters, lang)}
         </p>
       )}
 
       {examNote && (
         <div className="card max-w-reading border-brass/40 p-4">
-          <p className="text-[15px] leading-relaxed">{examNote.text}</p>
+          <p lang={lang === "en" ? "en" : undefined} className="text-[15px] leading-relaxed">{examNote.text}</p>
           {(examNote.source || examNote.sqlHint) && (
             <p className="mt-1 text-sm text-ink/65">
-              {[examNote.source ? t.source(examNote.source) : null, examNote.sqlHint]
+              {[examNote.source ? `Källa: ${examNote.source}` : null, examNote.sqlHint]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
@@ -121,14 +122,14 @@ export default function ChapterList({
       <div className="card p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="tabular font-display text-lg">
-            {t.chaptersRead(readCount, chapters.length)}
+            {readCount} av {chapters.length} kapitel lästa
           </span>
           <span className="tabular text-sm text-ink/65">{percent} %</span>
         </div>
         <div
           className="mt-3 h-2 w-full overflow-hidden rounded-full bg-line"
           role="img"
-          aria-label={t.readingProgress(percent)}
+          aria-label={`Läsprogress: ${percent} procent.`}
         >
           <div
             className="h-full rounded-full bg-brass transition-[width] duration-500"
@@ -141,7 +142,7 @@ export default function ChapterList({
             className="btn-primary mt-4"
             onClick={() => onOpen(next.id)}
           >
-            {readCount === 0 ? t.startReading : t.continueReading}
+            {readCount === 0 ? "Börja läsa" : "Fortsätt läsa"}
           </button>
         )}
       </div>
@@ -186,16 +187,16 @@ export default function ChapterList({
           }`}
         >
           <span className="min-w-0 flex-1 basis-64">
-            <span className="block font-display text-xl text-pine">{t.summaryTitle}</span>
+            <span className="block font-display text-xl text-pine">Sammanfattning</span>
             {summary.lead && (
               <span className="mt-0.5 block text-sm text-ink/70">{summary.lead}</span>
             )}
           </span>
           <span className="flex shrink-0 flex-wrap items-center gap-2">
-            <span className="tabular text-sm text-ink/65">{t.aboutMinutes(summary.readingMinutes)}</span>
-            <span className="chip shrink-0 border-pine/50 py-0 text-xs text-pine">{t.readFirst}</span>
+            <span className="tabular text-sm text-ink/65">ca {summary.readingMinutes} min</span>
+            <span className="chip shrink-0 border-pine/50 py-0 text-xs text-pine">Läs först</span>
             {readChapters[summary.id] && (
-              <span className={`h-fit text-xs ${STATUS.read.chip}`}>{statusLabel.read}</span>
+              <span className={`h-fit text-xs ${STATUS.read.chip}`}>{STATUS.read.label}</span>
             )}
           </span>
         </button>
@@ -232,10 +233,10 @@ export default function ChapterList({
                   )}
                   <span className="mt-1 flex flex-wrap items-center gap-2">
                     <span className="tabular text-sm text-ink/65">
-                      {t.aboutMinutes(chapter.readingMinutes)}
+                      ca {chapter.readingMinutes} min
                     </span>
-                    <ExamAreaTag area={"examArea" in chapter ? chapter.examArea : undefined} lang={lang} />
-                    <FocusTag focus={chapter.focus} lang={lang} />
+                    <ExamAreaTag area={"examArea" in chapter ? chapter.examArea : undefined} />
+                    <FocusTag focus={chapter.focus} />
                     <PriorityTag levels={levels} />
                     {dimmed && <span className="text-sm text-ink/65">Läs om tid finns</span>}
                   </span>
@@ -243,7 +244,7 @@ export default function ChapterList({
                 <span
                   className={`h-fit shrink-0 text-xs ${STATUS[status].chip}`}
                 >
-                  {statusLabel[status]}
+                  {STATUS[status].label}
                 </span>
               </button>
             </li>

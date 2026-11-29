@@ -1,15 +1,13 @@
-// Engelska versionen av Bokens kapitel 3 (bok3) (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: kapitlet bok3 (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const chapter = {
   id: "bok3",
-  label: "Book chapter 3",
-  examArea: "Book questions",
   title: "User authentication: passwords, tokens and biometrics",
   lead: "How a system verifies that you are who you claim to be: the four means of authentication, what counts as multiple factors, how passwords are attacked and protected, and how cards, tokens and biometrics work.",
-  sources: ["Stallings & Brown ch. 3 (pp. 130–188)"],
   body: `
 ## The core {#kärnan}
 
@@ -166,154 +164,4 @@ To counter this, a **challenge-response protocol** is used:
 
 The password is never sent, and because each login gets a new nonce, a captured response cannot be reused.
 `,
-};
-
-export const topic = {
-  id: "bok3-autentisering",
-  name: "User authentication: passwords, tokens and biometrics",
-  summary: "User authentication verifies that a user is who they claim to be. There are four means: something the individual knows, possesses, is (static biometrics) and does (dynamic biometrics), and MFA combines factors from different categories. Passwords are stored hashed with a salt and are threatened by offline dictionary attacks, among others. Memory cards store, smart cards process, and biometric authentication uses a threshold to trade false matches against false nonmatches.",
-  keyPoints: [
-    "User ID and password: the ID says who the user claims to be, and the password confirms it.",
-    "Four means of authentication: something the individual knows, possesses (token), is (static biometrics) and does (dynamic biometrics).",
-    "Multifactor authentication: two or more factors from different categories, for example a smart card and a fingerprint.",
-    "Password threats: offline dictionary (stolen file), specific account (one account), popular password (many accounts) and workstation hijacking.",
-    "Salt: identical passwords get different hash values, and offline dictionary attacks and rainbow tables become much more difficult.",
-    "Password selection strategies: user education, computer-generated passwords, reactive password checking and complex password policy.",
-    "Memory card and smart card: a memory card can only store data, while a smart card has a processor and can process data.",
-    "Verification and identification: verification compares against the claimed user's template, identification against all templates.",
-    "The threshold in biometrics: if it is raised, the false match rate falls and the false nonmatch rate rises, and vice versa.",
-  ],
-  pitfalls: [
-    "A password plus a security question is not MFA: both are something you know. The factors must come from different categories.",
-    "A specific account attack tries many passwords against one account; a popular password attack tries one common password against many accounts.",
-    "It is the smart card that has a processor and can process data; a memory card can only store data.",
-    "In verification, the user states who they are; in identification, they do not, and the system searches among all templates.",
-    "A higher threshold gives fewer false matches but more false nonmatches; moving the threshold cannot lower both errors.",
-  ],
-};
-
-// Ordlistan: definitionerna, nycklade på termen (termerna är redan engelska).
-export const glossary = {
-  "User authentication":
-    "Verifying that a user really has the identity they claim, with one or more pieces of evidence such as a password, a token or biometrics. The authenticated identity is then used to decide what the user is allowed to do.",
-  "Identification":
-    "In biometrics: the user presents a sample without stating who they are, and the system compares it with all stored templates. If there is a match, the user is identified; otherwise, the user is rejected.",
-  "Verification":
-    "In biometrics: the user states who they are, for example with a PIN, and presents a sample that is compared with that particular user's template.",
-  "Enrollment":
-    "Registration in a biometric system: the user presents a name and often a password or PIN, and the system stores the characteristic as a template. It corresponds to being assigned a password.",
-  "Static biometric":
-    "Something the user is: a physical characteristic such as a fingerprint, face, hand geometry, retina or iris.",
-  "Dynamic biometric":
-    "Something the user does: a behavior such as voice pattern, handwriting and signature, or typing rhythm.",
-  "Token":
-    "Something the user possesses and authenticates with, for example a keycard, a smart card, a hardware token or a mobile phone.",
-  "Hashed password":
-    "The password is not stored in plaintext but as the hash value of the password and a salt. At login, the password entered is hashed in the same way and compared.",
-  "Salt":
-    "A random value that is combined with the password before it is hashed and is stored in plaintext alongside the hash. It gives identical passwords different hash values and makes offline dictionary attacks much more difficult.",
-  "Rainbow table":
-    "A precomputed table of hash values for likely passwords and every salt value, which trades space for time. It is countered by a sufficiently large salt and a sufficiently long hash.",
-  "Shadow password file":
-    "A separate file holding the hashed passwords, kept apart from the user IDs and readable only by privileged users.",
-  "Memory card":
-    "A card that can store but not process data, for example a card with a magnetic stripe. It is used for authentication together with a PIN or a password.",
-  "Smart card":
-    "A card with an entire microprocessor that can process data and run authentication protocols. It can have contacts or be contactless.",
-  "One-time password (OTP)":
-    "A code that may be used only once. A token generates it from an embedded secret key and the current time or a counter, and the system computes the same code and compares the two.",
-  "Challenge-response protocol":
-    "Remote authentication in which the host sends a random challenge (a nonce) and the user replies with a value computed from the challenge and the user's secret. It protects against eavesdropping and replay.",
-};
-
-// Öva: förklaringen till varje alternativ, i alternativens ordning.
-export const questions = {
-  // Which of these combinations does NOT count as multifactor authentication?
-  "sak-bok3-v02": [
-    // A smart card plus a PIN code
-    "Something you possess (the card) and something you know (the PIN code): two categories, so it is MFA.",
-    // A password plus an SMS code
-    "The book's own example of MFA: something you know, and a code sent to your mobile phone, which is something you possess.",
-    // A password plus a security question
-    "Both are something you know, so they are in the same category. The factors must come from different categories.",
-    // A fingerprint plus a hardware token
-    "Something you are (a static biometric) and something you possess (a token): two categories, so it is MFA.",
-  ],
-  // Voice pattern and typing rhythm belong to which means of user authentication?
-  "sak-bok3-01": [
-    // Something the individual knows
-    "Examples are passwords, PIN codes and answers to security questions.",
-    // Something the individual possesses
-    "That is a token, for example a keycard or a smart card.",
-    // Something the individual is
-    "That is static biometrics, physical characteristics such as fingerprint, face and retina.",
-    // Something the individual does
-    "Voice, handwriting and typing rhythm are behaviors, that is, dynamic biometrics.",
-  ],
-  // An attacker tries one commonly used password against a wide range of user IDs. Which attack is this?
-  "sak-bok3-02": [
-    // Specific account attack
-    "In that attack, the attacker guesses many passwords against a single account; the countermeasure is to lock the account after a few attempts.",
-    // Popular password attack
-    "One common password is tried against many accounts, because users tend to choose passwords that are easy to remember.",
-    // Offline dictionary attack
-    "In that attack, the attacker has obtained the password file and compares the hashes with hashes of commonly used passwords.",
-    // Workstation hijacking
-    "In that attack, the attacker waits until a logged-in workstation is left unattended.",
-  ],
-  // Which attack does adding a salt to hashed passwords make much harder?
-  "sak-bok3-03": [
-    // Offline dictionary attacks on a stolen password file
-    "With a salt, each guess must be hashed once for each salt value, and identical passwords do not show up as identical hash values.",
-    // Using a logged-in workstation that is left unattended
-    "That is workstation hijacking, which is countered by logging out automatically after a period of inactivity.",
-    // Guessing many passwords online against one account
-    "That is a specific account attack, which is countered by locking the account after a few failed attempts.",
-    // Replaying a captured login response over the network
-    "Replay is countered by a challenge-response protocol, with a new nonce for each login.",
-  ],
-  // Which password selection strategy lets users choose their own password but has the system reject weak ones at the moment they are chosen?
-  "sak-bok3-04": [
-    // Reactive password checking
-    "In that strategy, the system periodically runs its own password cracker and cancels passwords after the fact.",
-    // User education strategy
-    "Users are only given guidelines, and the system checks nothing.",
-    // Computer-generated passwords
-    "In that strategy, users do not choose for themselves; the system creates the password.",
-    // Complex password policy
-    "Also called a proactive password checker: the system checks the password when it is chosen and rejects it if it is too weak.",
-  ],
-  // What distinguishes a smart card from a memory card?
-  "sak-bok3-05": [
-    // It has a processor and can process data
-    "A smart card contains an entire microprocessor and can run authentication protocols.",
-    // It can store data but cannot process it
-    "That describes a memory card.",
-    // It keeps a security code on a magnetic stripe
-    "The magnetic stripe on a bank card is the most common example of a memory card.",
-    // It works only with a contactless reader
-    "A smart card can have contacts on its surface or be contactless; both kinds exist.",
-  ],
-  // A biometric system raises its matching threshold so that a closer match is required. What happens?
-  "sak-bok3-06": [
-    // The false match rate rises and the false nonmatch rate falls
-    "It is the other way around; that is what happens when the threshold is lowered.",
-    // Both the false match and the false nonmatch rates fall
-    "Moving the threshold trades one error for the other; it cannot lower both.",
-    // The false match rate falls and the false nonmatch rate rises
-    "Fewer unauthorized users are accepted, but more valid users are rejected. Security increases at the expense of convenience.",
-    // The system switches from verification to identification
-    "Verification and identification differ in whether the user states who they are, not in the threshold.",
-  ],
-  // At a border, each traveller's iris is compared with every enrolled template, without the traveller first stating who they are. What is this?
-  "sak-bok3-07": [
-    // Biometric verification
-    "In verification, the user states who they are and is compared only with that user's template.",
-    // Biometric identification
-    "No identity is stated, so the system searches among all stored templates.",
-    // Biometric enrollment
-    "Enrollment is the registration, when the user's template is stored for the first time.",
-    // Dynamic biometric matching
-    "The iris is a static biometric, something you are; examples of dynamic biometrics are voice and typing rhythm.",
-  ],
 };

@@ -1,7 +1,8 @@
-// Engelska versionen av sammanfattningen, introt och tentainfon (Säkerhet). Samma id:n, ankare, tabeller och
-// tal som den svenska texten; rubrikerna bär den svenska rubrikens id ({#…}),
-// så att "Visa i kompendiet" landar rätt i båda språken. Se HANDOFF,
-// "Säkerhet på engelska". Testet: scripts/sakerhet-engelska.test.mjs.
+// Kompendiet på engelska: sammanfattningen, kompendiets intro och tentainfo-rutan (Säkerhet). Bara titel, ingress och
+// löptext; samma ankare, tabeller och tal som den svenska texten, och
+// rubrikerna bär den svenska rubrikens id ({#…}), så att "Visa i
+// kompendiet" landar rätt i båda språken. Se HANDOFF, "Kompendiet på
+// engelska". Testet: scripts/sakerhet-engelska.test.mjs.
 
 export const intro =
   "The compendium has two parts, following the structure of the exam: first the lectures, then the chapters of the book (Stallings & Brown, Computer Security). The lecture chapters follow the slides. The book chapters cover what can be asked in multiple-choice form: definitions, classifications and distinctions. Reading the whole text takes about {lästid}. The terms are the ones the exam and the book use.";
@@ -15,7 +16,6 @@ export const chapter = {
   id: "sammanfattning",
   title: "Summary",
   lead: "The format and points of the exam, the teacher's focus topics, how the module fits together and where to read more.",
-  sources: ["The teacher's announcement on Canvas on 24 Nov and the addendum on 25 Nov", "Lectures 1 and 2, the guest lecture"],
   body: `
 ## The exam on 3 December {#tentan-den-3-december}
 
