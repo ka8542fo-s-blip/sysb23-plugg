@@ -1,5 +1,7 @@
 // Multival av ämnen eller kapitel (practiceAxis). Tom lista tolkas som "Allt".
 // counts[id] är antingen ett tal eller { done, total } — då visas "klara/totalt".
+// topic.badge (valfri) är en liten märkning, t.ex. "fokus" för lärarens
+// fokuskapitel i Säkerhet.
 export default function TopicFilter({ topics, selected, onChange, counts, label = "Ämnen" }) {
   function toggle(id) {
     onChange(
@@ -45,6 +47,9 @@ export default function TopicFilter({ topics, selected, onChange, counts, label 
               }`}
             >
               {topic.name}
+              {topic.badge && (
+                <span className="ml-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-brass-text">{topic.badge}</span>
+              )}
               <span className="tabular ml-2 text-xs opacity-70">{label}</span>
             </button>
           );

@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 805 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
+- **Test:** `npm test` = 813 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -50,7 +50,7 @@ kapitel: allt UI läser `chapter.number`.
 | strategi | komplett | 11 kapitel (kap `digital` = nr 9 ur Weavers föreläsning 1; kap9/kap10 är nr 10/11), 14 ämnen, 124 termer, 71 frågor (designregler i filens kommentar, mätskript `scripts/check-fragebank.mjs`), 4 essäer, `practiceBy: "chapter"`. Tillägg 2026-09-09 ur Weavers föreläsning 2: kapitel 2 value creation/value capture, kapitel 6 stuck in the middle + omskrivet RBV-avsnitt med VRIO och de tre imitationshindren + nya avsnitt "Dynamiska förmågor" (Teece: sensing/seizing/transforming) och "Sex sätt att nå uthållig konkurrensfördel" + omskrivet Mintzberg-avsnitt med Waters fem termer och Honda/Netflix, kapitel 8 hållbarhetens tidslinje (CSRD) och "Tre termer att hålla isär: CSR, TBL och ESG" (internt/externt är det som prövas). Sju frågor str-q67…73, sju ordlistetermer, essächecklistan för lärande organisation har de tre godtagbara perspektiven |
 | databaser | komplett mot tentan | se nedan |
 | process | aktiv (2026-09-29) | se "Processorienterad verksamhetsutveckling (BPM)" nedan |
-| sakerhet | aktiv (2026-11-13, utbyggd 22, 24 och 25 nov) | Läs (sammanfattning med lärarens poäng och fokus, tre föreläsningar, 16 bokkapitel, ordlista), Öva (kapitelfrågor med varianter + Tentafrågor), Essä (lärarens exempel + 6 scenarioessäer), Tenta (provtentor i årets format + förra årets tre), Uppgifter — se "Säkerhet i informationssystem" nedan |
+| sakerhet | aktiv (2026-11-13, utbyggd 22, 24 och 25 nov) | Läs (sammanfattning med lärarens poäng och fokus, tre föreläsningar, 16 bokkapitel, ordlista), Öva (tentans tre flervalsdelar: Gamla tentor, Föreläsningarna, Bokkapitlen), Essä (lärarens exempel + 6 scenarioessäer), Tenta (provtentor i årets format + förra årets tre), Uppgifter — se "Säkerhet i informationssystem" nedan |
 | arkitektur | aktiv (2026-11-13) | Lärarens tre moduldokument på svenska (22 nov): Moduler (12 moduler med frågorna på sidan), Öva (136 frågor + 53 förklarakort), Statistik — se "Verksamhetsarkitektur" nedan |
 
 **Databaser** (`views: las, sql, modell, tenta, ova, statistik`; Prov medvetet borta):
@@ -1138,7 +1138,8 @@ commit 36eb36f–55059a1.)
 `answers`, `tentafragor` (Tentafrågor i Öva, samma form som `answers`),
 `exams`, `essays`, `settings` (bl.a. `practiceRecent` — per delkurs och
 `"<kurs>:tenta"` —, `practiceOrder`, `practiceTopics`, `practiceScope`,
-`practiceExams`, `practiceExamOrder`), `lasSegment`, `delkurs`, `schemaVy`,
+`practiceExams`, `practiceExamOrder`, och för Säkerhets delar
+`practicePart`, `practiceOldMode`, `practicePartTopics["<kurs>:<del>"]`), `lasSegment`, `delkurs`, `schemaVy`,
 `upplasningstakt`, `sprak` (kompendiets språk per delkurs, Säkerhet), `sqlSlump`, `sqlLage`, `sqlOppen`, `sqlHjalp`,
 `sqlSlumpUppgift`, `bpmnUppgift` (senast öppna BPMN-uppgiften), `bpmnOrdning`
 ("ordning" | "slump"), `ovaGenomgang` (Genomgång i Öva per delkurs: avbetade
@@ -1539,8 +1540,9 @@ en separat Tenta-flik, ingen växel inne i en flik.
   någon enskild tentas (RTO-frågan står i uppsamlingens ordning).
 - **Öva:** Tentafrågor (se Vyer och särdrag): 3 × 20 rutor, toppen
   räknar 26. Alternativen blandas. Sedan 22 nov finns kapitelfrågorna i
-  `questions`, så växeln Alla frågor/Tentafrågor syns; Tentafrågor ligger
-  kvar som drill. Banken är tentans egna frågor och har inget kapitel.
+  `questions`; sedan 29 nov är Öva indelad efter tentans delar (se "Öva
+  efter tentans delar" nedan) och det gamla läget Tentafrågor heter Gamla
+  tentor › Ordagranna. Banken är tentans egna frågor och har inget kapitel.
 - **Tenta** (`views/ChoiceExam.jsx`, `lib/choiceExam.js`; App väljer den när
   `course.choiceExams` finns, annars DbExam): översikten har "När lönar det
   sig att svara?" och ett kort per tenta (Inte påbörjad / Pågår / X av 100 ·
@@ -1683,7 +1685,7 @@ push, changelog-id efter det högsta på origin.
   `essayWordLimit: 700` och en egen `essayClosing` (annars visar Essä
   Strategis slutrad om 300 ord och fyra steg); `essa-teman.test.mjs`
   vaktar båda.
-- **Föreläsning 4, digital etik (30 nov, Kajtazis bilder 25 nov 2026):**
+- **Föreläsning 4, digital etik (29 nov, Kajtazis bilder 25 nov 2026):**
   kapitlet `fo4` (efter gästföreläsningen, datumordning) med historiken,
   huvudtanken (shift in ethical inquiry), sex fall, fyra principer, EU AI
   Act / OECD / IEEE och AREA, ur `kursmaterial-sakerhet/fo4-kajtazi-
@@ -1701,6 +1703,29 @@ push, changelog-id efter det högsta på origin.
   (`maxPerChapter: { fo4: 1 }` i manifestets yearExam, `spread` i
   lib/yearExam.js). COMPAS kallas både riskbedömning i rättsväsendet och
   predictive policing på bilderna; ingen fråga hänger på skillnaden.
+- **Öva efter tentans delar (29 nov):** `practiceParts: true` i
+  manifestet (bara Säkerhet; kräver `yearExam`). Överst tre rutor i
+  tentans ordning, Gamla tentor (5 × 3 p), Föreläsningarna (5 × 3 p) och
+  Bokkapitlen (8 × 5 p), med antal frågor i delen och "klara · rätt
+  senast" (`components/practice/PartPicker.jsx`), poängregeln en gång och
+  en diskret länk "Blanda alla tre delarna". Indelningen är `examPartOf` i
+  `lib/yearExam.js`, samma funktion som provtentans pooler, så de kan inte
+  bli oense (`sakerhet-ova-delar.test.mjs`): `variantOf` → Gamla tentor,
+  annars kapitlets `kind`. Gamla tentor har två lägen, Varianter (29
+  frågor, ingen kapitelfiltrering, "Visa originalfrågan" efter svaret) och
+  Ordagranna (förra årets 26, det gamla Tentafrågor med egen lagring i
+  `tentafragor`). Föreläsningarna och Bokkapitlen filtrerar på kapitel,
+  bokkapitlen med "fokus" på lärarens kapitel och knappen "Bara
+  fokuskapitlen". Kortets huvud: "Bokfråga · Kapitel 4 Access control · 5
+  p på tentan" (`partLabel`). Essäerna finns bara i Essä. Lagring och
+  migrering i `lib/practiceParts.js`: `practicePart`, `practiceOldMode`
+  och kapitelfiltret per del; det gamla `practiceScope` "tenta" blir
+  Ordagranna, "alla" blir blandat. Svaren, genomgången och den öppna
+  frågan är desamma som förut. "Börja om genomgången" och "Nollställ" i en
+  del rör bara den delens frågor. Länkar in i Öva ("Öva på detta
+  kapitel", Begrepp) landar i delen kapitlen hör till; "Visa i
+  kompendiet" och tillbaka behåller delen och läget. Alla andra
+  delkursers Öva renderar byte för byte som förut.
 - **Visa i kompendiet (29 nov):** alla 179 frågor har `anchor` (se "Visa
   i kompendiet" under Vyer och särdrag). Kopplingarna föreslogs av fyra
   underagenter, en kapitelgrupp var, och kontrollerades av Claude fråga för

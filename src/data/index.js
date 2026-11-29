@@ -262,6 +262,10 @@ export const courses = [
     // Uppgifter: de två inlämningarna.
     views: ["las", "ova", "essa", "tenta", "uppgifter"],
     practiceBy: "chapter",
+    // Öva efter tentans delar (29 nov 2026): Gamla tentor (varianter eller
+    // ordagranna), Föreläsningarna och Bokkapitlen, med indelningen från
+    // provtentans pooler (lib/practiceParts.js, lib/yearExam.js).
+    practiceParts: true,
     // Lärarens exempel och sju egna scenarioessäer i samma stil, med
     // lärarens krav i checklistan; högst 700 ord (lärarens anslag 24 nov,
     // tillägget 25 nov om reflekterande scenariofrågor).

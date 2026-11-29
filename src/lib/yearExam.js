@@ -40,13 +40,25 @@ const chapterIdOf = (course) => {
 export const focusChapterIds = (course) =>
   (course.chapters || []).filter((chapter) => chapter.focus?.length).map((chapter) => chapter.id);
 
-export function yearExamPools(course) {
+// Tentans del en fråga hör till: "variant", "forelasning" eller "bok" (null
+// om ingen). Delad mellan provtentans pooler och Öva efter tentans delar
+// (lib/practiceParts.js), så att de aldrig kan vara oense.
+export function examPartOf(course) {
   const kind = chapterKindOf(course);
+  return (question) => {
+    if (question.variantOf) return "variant";
+    const k = kind(question);
+    return k === "forelasning" || k === "bok" ? k : null;
+  };
+}
+
+export function yearExamPools(course) {
+  const partOf = examPartOf(course);
   const questions = course.questions || [];
   return {
-    variant: questions.filter((q) => q.variantOf),
-    forelasning: questions.filter((q) => !q.variantOf && kind(q) === "forelasning"),
-    bok: questions.filter((q) => !q.variantOf && kind(q) === "bok"),
+    variant: questions.filter((q) => partOf(q) === "variant"),
+    forelasning: questions.filter((q) => partOf(q) === "forelasning"),
+    bok: questions.filter((q) => partOf(q) === "bok"),
   };
 }
 

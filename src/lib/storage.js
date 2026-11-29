@@ -271,6 +271,10 @@ export const defaultSettings = {
   practiceScope: {}, // { [courseId]: "alla" | "tenta" } — Alla frågor eller Tentafrågor i Öva
   practiceExams: {}, // { [courseId]: [tentaId] } — tentor valda i Tentafrågor, tom = alla
   practiceExamOrder: {}, // { [courseId]: "tenta" | "blandat" } — standard: tentans ordning
+  // Öva efter tentans delar (Säkerhet, lib/practiceParts.js):
+  practicePart: {}, // { [courseId]: "variant" | "forelasning" | "bok" | "blandat" } — vald del
+  practiceOldMode: {}, // { [courseId]: "varianter" | "ordagranna" } — läget i Gamla tentor
+  practicePartTopics: {}, // { ["<kurs>:<del>"]: [kapitel-id] } — kapitelfiltret per del
 };
 
 // Registrerar ett svar på en fråga i historiken.

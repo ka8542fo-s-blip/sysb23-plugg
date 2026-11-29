@@ -152,7 +152,7 @@ function ExamBlock({ exam, items, answers, onPick, onEssay }) {
 
 // `pass`: Genomgång (ett rätt räcker) i stället för Inlärning. `note`:
 // fotraden, när standardtexten om omritade diagram inte stämmer.
-export default function PastExamOverview({ exams, items, answers, pass = false, note, onPick, onStart, onEssay }) {
+export default function PastExamOverview({ exams, items, answers, pass = false, note, heading = "Tentafrågor", onPick, onStart, onEssay }) {
   // En fråga som står på flera tentor räknas en gång i toppsiffran;
   // blocken nedan räknar varje tenta för sig.
   const all = tally(uniqueItems(items), answers);
@@ -179,7 +179,7 @@ export default function PastExamOverview({ exams, items, answers, pass = false, 
   return (
     <section className="card mx-auto w-full max-w-reading p-5 sm:p-7">
       <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brass-text">
-        Tentafrågor · {scope}
+        {heading} · {scope}
       </p>
       <h2 className="tabular mt-1 font-display text-3xl">
         {allDone ? `Alla ${all.total} ${doneWord}` : `${all.done} av ${all.total} ${doneWord}`}

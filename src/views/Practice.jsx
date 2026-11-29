@@ -4,6 +4,7 @@ import ExplainCard from "../components/ExplainCard.jsx";
 import { useDrafts } from "../lib/useDrafts.js";
 import TopicFilter from "../components/TopicFilter.jsx";
 import PastExamOverview from "../components/practice/PastExamOverview.jsx";
+import PartPicker from "../components/practice/PartPicker.jsx";
 import ProgressBar from "../components/practice/ProgressBar.jsx";
 import { isAccepted, shuffleQuestion, viewFor } from "../lib/shuffle.js";
 import { chapterForQuestion, groupKeyFor, practiceGroups, practiceMode } from "../lib/practiceAxis.js";
@@ -11,6 +12,19 @@ import { compendiumTarget, openInCompendium } from "../lib/compendiumAnchor.js";
 import { COOLDOWN, EMPTY_PASS, isDone, nextQuestion, passAnswers, progressFor, recordPass } from "../lib/practiceQueue.js";
 import { examLabel, occurrences, pastExamItems, pastExamsOf, pointsLabel, tally, uniqueItems } from "../lib/pastExams.js";
 import { KEYS, clearAnswersFor, load, recordAnswer, save } from "../lib/storage.js";
+import {
+  hasPracticeParts,
+  partForChapters,
+  partForScope,
+  partLabel,
+  partState,
+  partTopics,
+  partTopicsKey,
+  practiceParts,
+  questionsInPart,
+  scopeForPart,
+} from "../lib/practiceParts.js";
+import { focusChapterIds } from "../lib/yearExam.js";
 
 // Öva utan pass: "Fortsätt öva" serverar nästa ofärdiga fråga (fel först,
 // sedan obesvarade, sedan de som väntar på sitt andra rätt), och man slutar
@@ -27,6 +41,14 @@ import { KEYS, clearAnswersFor, load, recordAnswer, save } from "../lib/storage.
 // Kraven Inlärning och Genomgång gäller i båda lägena, var för sig: Alla
 // frågor under delkursens id, Tentafrågor under "<kurs>:tenta" (krav,
 // Genomgångens varv och karens).
+//
+// Säkerhet (practiceParts, lib/practiceParts.js) visar i stället tentans tre
+// flervalsdelar: Gamla tentor (Varianter eller Ordagranna, där Ordagranna är
+// det gamla läget Tentafrågor), Föreläsningarna och Bokkapitlen, plus en
+// diskret blandning av alla tre. `part` styr vilka Öva-frågor som gäller
+// (partQuestions) och kapitelfiltret per del; svaren, genomgången och den
+// sparade frågan är desamma som förut. Utan practiceParts är partQuestions
+// alla frågor och allt fungerar som tidigare.
 export default function Practice({
   course,
   answers,
@@ -48,19 +70,49 @@ export default function Practice({
   const keyOf = useMemo(() => groupKeyFor(course), [course]);
   const byChapter = practiceMode(course) === "chapter";
   const order = settings.practiceOrder === "grupp" ? "grupp" : "blandat";
+  // Öva efter tentans delar (bara delkurser med practiceParts, Säkerhet).
+  const partsMode = hasPracticeParts(course);
+  const parts = useMemo(() => practiceParts(course), [course]);
+  const partInfo = partsMode ? partState(course, settings) : null;
+  const part = partInfo?.part ?? null;
+  const partQuestions = useMemo(
+    () => (partsMode ? questionsInPart(course, part) : course.questions),
+    [partsMode, course, part],
+  );
+  // Kapitelfiltret i en del: bara kapitel med frågor i delen; lärarens
+  // fokuskapitel märkta i Bokkapitlen.
+  const focusIds = useMemo(() => new Set(partsMode ? focusChapterIds(course) : []), [partsMode, course]);
+  const partGroups = useMemo(
+    () =>
+      partsMode
+        ? groups
+            .filter((group) => partQuestions.some((question) => keyOf(question) === group.id))
+            .map((group) => (part === "bok" && focusIds.has(group.id) ? { ...group, badge: "fokus" } : group))
+        : groups,
+    [partsMode, groups, partQuestions, keyOf, part, focusIds],
+  );
   // Inställningarna delas mellan delkurserna: val som hör till en annan
-  // delkurs ignoreras.
+  // delkurs ignoreras. I en del gäller delens eget filter; varianterna har
+  // inget.
+  const partTopicIds = partsMode && part !== "variant"
+    ? partTopics(settings, course, part, partGroups.map((group) => group.id)).join(",")
+    : "";
   const activeTopics = useMemo(
-    () => settings.practiceTopics.filter((id) => groups.some((group) => group.id === id)),
-    [settings.practiceTopics, groups],
+    () =>
+      partsMode
+        ? partTopicIds
+          ? partTopicIds.split(",")
+          : []
+        : settings.practiceTopics.filter((id) => groups.some((group) => group.id === id)),
+    [partsMode, partTopicIds, settings.practiceTopics, groups],
   );
 
   const questionsFor = useCallback(
     (topicIds) =>
-      course.questions.filter(
+      partQuestions.filter(
         (question) => topicIds.length === 0 || topicIds.includes(keyOf(question)),
       ),
-    [course, keyOf],
+    [partQuestions, keyOf],
   );
   const filtered = useMemo(() => questionsFor(activeTopics), [questionsFor, activeTopics]);
 
@@ -71,7 +123,9 @@ export default function Practice({
   const hasExamMode = examItems.length > 0;
   // Utan egna Öva-frågor finns bara Tentafrågor (Säkerhet tills kapitlen finns).
   const hasAll = course.questions.length > 0;
-  const examMode = hasExamMode && (!hasAll || settings.practiceScope?.[course.id] === "tenta");
+  const examMode = partsMode
+    ? hasExamMode && part === "variant" && partInfo.oldMode === "ordagranna"
+    : hasExamMode && (!hasAll || settings.practiceScope?.[course.id] === "tenta");
 
   // Två krav i båda lägena: Inlärning (två rätt i rad, svaren i answers
   // respektive tentafragor) och Genomgång (ett rätt räcker, ett eget varv
@@ -90,19 +144,19 @@ export default function Practice({
   );
   const activeAnswers = passMode && !examMode ? passStats : answers;
   const progress = useMemo(() => progressFor(filtered, activeAnswers), [filtered, activeAnswers]);
-  const courseProgress = useMemo(() => progressFor(course.questions, activeAnswers), [course, activeAnswers]);
+  const courseProgress = useMemo(() => progressFor(partQuestions, activeAnswers), [partQuestions, activeAnswers]);
   const redo = passMode && !examMode ? filtered.filter((question) => passStats[question.id]?.last === "wrong").length : 0;
   const perGroup = useMemo(() => {
     const counts = {};
     for (const group of groups) counts[group.id] = { done: 0, total: 0 };
-    for (const question of course.questions) {
+    for (const question of partQuestions) {
       const entry = counts[keyOf(question)];
       if (!entry) continue;
       entry.total++;
       if (isDone(activeAnswers[question.id])) entry.done++;
     }
     return counts;
-  }, [groups, course, keyOf, activeAnswers]);
+  }, [groups, partQuestions, keyOf, activeAnswers]);
 
   const examIdsKey = (settings.practiceExams?.[course.id] || [])
     .filter((id) => exams.some((exam) => exam.id === id))
@@ -133,6 +187,30 @@ export default function Practice({
   const examProgress = useMemo(() => tally(examPoolUnique, examActive), [examPoolUnique, examActive]);
   const examRedo = passMode && examMode ? examPoolUnique.filter((item) => passStats[item.id]?.last === "wrong").length : 0;
 
+  // Delrutornas siffror: klara (enligt delens krav) och rätt senast. Öva-
+  // frågorna delar kursens varv, de ordagranna har "<kurs>:tenta".
+  const partStats = useMemo(() => {
+    if (!partsMode) return null;
+    const regularPass = settings.practiceRequire?.[course.id] === "ett";
+    const regular = regularPass ? passAnswers(course.questions, passes[course.id] ?? EMPTY_PASS) : answers;
+    const stats = {};
+    for (const info of parts) {
+      const list = questionsInPart(course, info.id);
+      stats[info.id] = {
+        done: list.filter((question) => isDone(regular[question.id])).length,
+        total: list.length,
+        lastCorrect: list.filter((question) => regular[question.id]?.last === "correct").length,
+      };
+    }
+    const examKey = `${course.id}:tenta`;
+    const exam = settings.practiceRequire?.[examKey] === "ett" ? passAnswers(examUnique, passes[examKey] ?? EMPTY_PASS) : examAnswers;
+    stats.ordagranna = {
+      ...tally(examUnique, exam),
+      lastCorrect: examUnique.filter((item) => exam[item.id]?.last === "correct").length,
+    };
+    return stats;
+  }, [partsMode, settings.practiceRequire, course, passes, answers, parts, examUnique, examAnswers]);
+
   const [filterOpen, setFilterOpen] = useState(
     () => typeof window === "undefined" || window.innerWidth >= 640,
   );
@@ -142,7 +220,7 @@ export default function Practice({
   const restored = useRef(null);
   if (restored.current === null) {
     const saved = load(KEYS.practiceCurrent, {})[course.id];
-    const list = saved?.tenta ? examItems : course.questions;
+    const list = saved?.tenta ? examItems : partQuestions;
     const question = saved && saved.tenta === examMode ? list.find((item) => item.id === saved.id) : null;
     const valid = question && Array.isArray(saved.order) && saved.order.length === question.options.length;
     restored.current = valid ? saved : false;
@@ -155,6 +233,9 @@ export default function Practice({
   const [revealed, setRevealed] = useState(() => Boolean(restored.current?.revealed));
   const [includeDone, setIncludeDone] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  // "Visa originalfrågan" för en variant (förra årets fråga ur examBank).
+  const [showOriginal, setShowOriginal] = useState(false);
+  useEffect(() => setShowOriginal(false), [currentId, served]);
   const cardRef = useRef(null);
   const scrollToCard = useRef(false);
 
@@ -249,6 +330,36 @@ export default function Practice({
     [setSettings, course.id],
   );
 
+  // Byte av del (och läge i Gamla tentor): tillbaka till översikten.
+  const setPart = useCallback(
+    (next, oldMode) => {
+      setSettings((prev) => ({
+        ...prev,
+        practicePart: { ...(prev.practicePart || {}), [course.id]: next },
+        ...(oldMode ? { practiceOldMode: { ...(prev.practiceOldMode || {}), [course.id]: oldMode } } : {}),
+      }));
+      setCurrentId(null);
+      setConfirmReset(false);
+    },
+    [setSettings, course.id],
+  );
+  // Kapitelfiltret: per del i Säkerhet, annars det gemensamma.
+  const setTopics = useCallback(
+    (ids) => {
+      if (!partsMode) {
+        setSettings((prev) => ({ ...prev, practiceTopics: ids }));
+        return;
+      }
+      setSettings((prev) => ({
+        ...prev,
+        practicePartTopics: { ...(prev.practicePartTopics || {}), [partTopicsKey(course, part)]: ids },
+      }));
+      setCurrentId(null);
+      setConfirmReset(false);
+    },
+    [partsMode, setSettings, course, part],
+  );
+
   // "Öva på detta" från Läs: förvalt kapitel och rakt in på första frågan,
   // alltid i Alla frågor. presetTopicsRef håller urvalet tills det slagit
   // igenom, så att översiktseffekten nedan inte nollställer frågan.
@@ -258,6 +369,21 @@ export default function Practice({
     const preset = params?.topics;
     if (!Array.isArray(preset)) return;
     const valid = preset.filter((id) => groups.some((group) => group.id === id));
+    if (partsMode) {
+      // Säkerhet: delen kapitlen hör till, med kapitlen som delens filter.
+      const target = partForChapters(course, valid);
+      setSettings((prev) => ({
+        ...prev,
+        practicePart: { ...(prev.practicePart || {}), [course.id]: target },
+        practicePartTopics: { ...(prev.practicePartTopics || {}), [partTopicsKey(course, target)]: valid },
+      }));
+      serve(
+        questionsInPart(course, target).filter((question) => valid.length === 0 || valid.includes(keyOf(question))),
+        false,
+        false,
+      );
+      return;
+    }
     setSettings((prev) => ({
       ...prev,
       practiceTopics: valid,
@@ -272,6 +398,25 @@ export default function Practice({
   // fråga igen obesvarad om en sådan anges, utan att urvalet ändras.
   useEffect(() => {
     const scope = params?.scope;
+    if (partsMode) {
+      const target = partForScope(scope);
+      if (!target && !params?.questionId) return;
+      if (target) {
+        setSettings((prev) => ({
+          ...prev,
+          practicePart: { ...(prev.practicePart || {}), [course.id]: target.part },
+          ...(target.oldMode ? { practiceOldMode: { ...(prev.practiceOldMode || {}), [course.id]: target.oldMode } } : {}),
+        }));
+      }
+      const id = params?.questionId;
+      const list = target?.oldMode === "ordagranna" ? examItems : course.questions;
+      if (!id || !list.some((question) => question.id === id)) return;
+      setCurrentId(id);
+      if (restored.current?.id === id) return;
+      setChosen(null);
+      setRevealed(false);
+      return;
+    }
     if (scope !== "tenta" && scope !== "alla" && !params?.questionId) return;
     const tenta = scope === "tenta" && hasExamMode;
     if (hasExamMode && scope) {
@@ -299,6 +444,7 @@ export default function Practice({
   const topicsKey = activeTopics.join(",");
   const scopeKeyRef = useRef(null);
   useEffect(() => {
+    if (partsMode) return;
     const key = `${course.id}|${topicsKey}`;
     const changed = scopeKeyRef.current !== null && scopeKeyRef.current !== key;
     scopeKeyRef.current = key;
@@ -338,10 +484,10 @@ export default function Practice({
       {
         view: "ova",
         title: "Tillbaka till frågan",
-        params: { questionId: current.id, scope: examMode ? "tenta" : "alla", nonce: Date.now() },
+        params: { questionId: current.id, scope: partsMode ? scopeForPart(part, examMode) : examMode ? "tenta" : "alla", nonce: Date.now() },
       },
     );
-  }, [current, currentChapterId, navigate, examMode, readView]);
+  }, [current, currentChapterId, navigate, examMode, readView, partsMode, part]);
 
   // "Visa i kompendiet": efter svaret, till stället i Läs där svaret
   // förklaras (lib/compendiumAnchor.js). Tillbakalänken tar en till samma
@@ -351,9 +497,9 @@ export default function Practice({
     if (!current || !compendium) return;
     openInCompendium(navigate, compendium, {
       view: "ova",
-      params: { questionId: current.id, scope: examMode ? "tenta" : "alla", nonce: Date.now() },
+      params: { questionId: current.id, scope: partsMode ? scopeForPart(part, examMode) : examMode ? "tenta" : "alla", nonce: Date.now() },
     });
-  }, [current, compendium, navigate, examMode]);
+  }, [current, compendium, navigate, examMode, partsMode, part]);
 
   // Körfrågorna finns också i BPMN-övningar, där svaret visar körningen
   // steg för steg.
@@ -413,18 +559,33 @@ export default function Practice({
   );
   // Börja om genomgången: bara lägets varv, aldrig inlärningens status.
   const restartPass = useCallback(() => {
-    setPasses((prev) => {
-      const nextPasses = { ...prev };
-      delete nextPasses[passKey];
-      return nextPasses;
-    });
+    if (partsMode && !examMode && part !== "blandat") {
+      // Delarna delar kursens varv: bara delens frågor börjar om.
+      const ids = new Set(partQuestions.map((question) => question.id));
+      setPasses((prev) => {
+        const old = prev[passKey] ?? EMPTY_PASS;
+        return {
+          ...prev,
+          [passKey]: {
+            cleared: old.cleared.filter((id) => !ids.has(id)),
+            wrong: Object.fromEntries(Object.entries(old.wrong).filter(([id]) => !ids.has(id))),
+          },
+        };
+      });
+    } else {
+      setPasses((prev) => {
+        const nextPasses = { ...prev };
+        delete nextPasses[passKey];
+        return nextPasses;
+      });
+    }
     setSettings((prev) => ({
       ...prev,
       practiceRecent: { ...(prev.practiceRecent || {}), [`${passKey}:pass`]: [] },
     }));
     setCurrentId(null);
     setConfirmReset(false);
-  }, [setSettings, passKey]);
+  }, [setSettings, passKey, partsMode, examMode, part, partQuestions]);
 
   const pool = examMode ? examPoolUnique : filtered;
   const next = useCallback(() => serve(pool, includeDone), [serve, pool, includeDone]);
@@ -524,6 +685,19 @@ export default function Practice({
         <span className="tabular text-ink/70">{pointsLabel(current)}</span>
       </>
     );
+  } else if (current && partsMode) {
+    const label = partLabel(course, current);
+    const currentGroup = perGroup[keyOf(current)];
+    const scopeWord = part === "blandat" ? "totalt" : "i delen";
+    counter =
+      part === "variant"
+        ? `Klara: ${courseProgress.done} av ${courseProgress.total} varianter`
+        : currentGroup
+          ? `Klara: ${currentGroup.done} av ${currentGroup.total} i kapitlet · ${courseProgress.done} av ${courseProgress.total} ${scopeWord}`
+          : undefined;
+    tag = label ? (
+      <span className="rounded-full border border-brass/50 px-2.5 py-0.5 text-xs font-medium text-brass-text">{label}</span>
+    ) : null;
   } else if (current) {
     groupName = groups.find((group) => group.id === keyOf(current))?.name;
     const currentGroup = perGroup[keyOf(current)];
@@ -531,12 +705,14 @@ export default function Practice({
       ? `Klara: ${currentGroup.done} av ${currentGroup.total} i ${byChapter ? "kapitlet" : "ämnet"} · ${courseProgress.done} av ${courseProgress.total} totalt`
       : undefined;
   }
+  const partName = partsMode ? (part === "blandat" ? "Alla tre delarna" : parts.find((item) => item.id === part)?.name) : null;
+  const original = current?.variantOf ? (course.examBank || []).find((item) => item.id === current.variantOf) : null;
 
   const reset = () => {
     if (examMode) {
       setExamAnswers((prev) => clearAnswersFor(prev, examItems.map((item) => item.id)));
     } else {
-      onResetPractice(course.questions.map((question) => question.id));
+      onResetPractice(partQuestions.map((question) => question.id));
     }
     const key = examMode ? `${course.id}:tenta` : course.id;
     setSettings((prev) => ({
@@ -547,7 +723,7 @@ export default function Practice({
     setConfirmReset(false);
   };
 
-  return (
+  const layout = (
     <div className="space-y-6 lg:flex lg:items-start lg:gap-8 lg:space-y-0">
       <section className="card p-5 lg:sticky lg:top-36 lg:max-h-[calc(100vh-11rem)] lg:w-80 lg:shrink-0 lg:overflow-y-auto">
         <h1 className="font-display text-2xl">{title}</h1>
@@ -556,7 +732,35 @@ export default function Practice({
           <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-brass-text">Tentafrågor</p>
         )}
 
-        {hasExamMode && hasAll && (
+        {partsMode && (
+          <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-brass-text">{partName}</p>
+        )}
+
+        {partsMode && part === "variant" && (
+          <div className="mt-3 flex rounded-[10px] border border-line bg-surface p-1" role="group" aria-label="Läge i Gamla tentor">
+            {[
+              { id: "varianter", label: "Varianter" },
+              { id: "ordagranna", label: "Ordagranna" },
+            ].map((segment) => {
+              const active = segment.id === partInfo.oldMode;
+              return (
+                <button
+                  key={segment.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => !active && setPart("variant", segment.id)}
+                  className={`flex-1 rounded-md px-3 py-1.5 text-[15px] transition-colors duration-150 ${
+                    active ? "bg-pine font-medium text-paper hover:bg-pine-dark" : "text-ink hover:bg-pine/[0.08] hover:text-pine"
+                  }`}
+                >
+                  {segment.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {hasExamMode && hasAll && !partsMode && (
           <div className="mt-3 flex rounded-[10px] border border-line bg-surface p-1" role="group" aria-label="Vilka frågor">
             {[
               { id: "alla", label: "Alla frågor" },
@@ -581,10 +785,15 @@ export default function Practice({
         )}
 
         <p className={`${hasExamMode && hasAll ? "mt-3" : "mt-1"} text-[15px] text-ink/70`}>
+          {partsMode && part === "variant" && !examMode
+            ? "Varianterna prövar samma begrepp som förra årets frågor, med nya formuleringar. Det är den här sortens frågor som kommer på tentan. "
+            : ""}
           {examMode
             ? `${
                 hasAll
-                  ? "Bara frågor som kommit på gamla tentor, med tentans nummer och poäng. Svaren här räknas för sig och påverkar inte resten av Öva eller Statistik."
+                  ? partsMode
+                    ? "Förra årets frågor ordagrant, med tentans nummer och poäng. Svaren här räknas för sig och påverkar inte resten av Öva eller Statistik."
+                    : "Bara frågor som kommit på gamla tentor, med tentans nummer och poäng. Svaren här räknas för sig och påverkar inte resten av Öva eller Statistik."
                   : "Frågorna från de gamla tentorna, med tentans nummer, poäng och avdrag. En fråga som står på flera tentor räknas en gång. Kapitelfrågor tillkommer när kompendiet finns."
               }${passMode ? " Genomgång: ett rätt svar räcker, och fel kommer tillbaka tills det blivit rätt." : ""}`
             : passMode
@@ -620,7 +829,7 @@ export default function Practice({
           type="button"
           onClick={() => setFilterOpen(!filterOpen)}
           aria-expanded={filterOpen}
-          className="btn-secondary mt-4 sm:hidden"
+          className={partsMode && part === "variant" && !examMode ? "btn-secondary mt-4 hidden" : "btn-secondary mt-4 sm:hidden"}
         >
           {filterOpen
             ? "Dölj urval"
@@ -631,7 +840,7 @@ export default function Practice({
                 : "Välj ämne och ordning"}
         </button>
 
-        <div className={filterOpen ? "mt-5" : "mt-5 hidden"}>
+        <div className={filterOpen && !(partsMode && part === "variant" && !examMode) ? "mt-5" : "mt-5 hidden"}>
           {examMode ? (
             <TopicFilter
               topics={exams.map((exam) => ({ id: exam.id, name: exam.short }))}
@@ -647,13 +856,24 @@ export default function Practice({
               }}
             />
           ) : (
-            <TopicFilter
-              topics={groups}
-              label={byChapter ? "Kapitel" : "Ämnen"}
-              selected={activeTopics}
-              counts={perGroup}
-              onChange={(topics) => setSettings((prev) => ({ ...prev, practiceTopics: topics }))}
-            />
+            <>
+              <TopicFilter
+                topics={partGroups}
+                label={byChapter ? "Kapitel" : "Ämnen"}
+                selected={activeTopics}
+                counts={perGroup}
+                onChange={setTopics}
+              />
+              {partsMode && part === "bok" && focusIds.size > 0 && (
+                <button
+                  type="button"
+                  className="btn-quiet mt-2 px-0 text-sm"
+                  onClick={() => setTopics(partGroups.filter((group) => focusIds.has(group.id)).map((group) => group.id))}
+                >
+                  Bara fokuskapitlen
+                </button>
+              )}
+            </>
           )}
         </div>
 
@@ -715,7 +935,9 @@ export default function Practice({
                 <p className="text-sm text-ink/70">
                   {examMode
                     ? `Genomgången av tentafrågorna för ${course.name} börjar om från noll. Inlärningens status${course.choiceExams?.length ? " och fliken Tenta" : ""} rörs inte.`
-                    : `Genomgången för ${course.name} börjar om från noll. Inlärningens status, Statistik och Tentafrågor rörs inte.`}
+                    : partsMode && part !== "blandat"
+                      ? `Genomgången av ${partName.toLowerCase()} börjar om från noll. Inlärningens status och de andra delarna rörs inte.`
+                      : `Genomgången för ${course.name} börjar om från noll. Inlärningens status, Statistik och Tentafrågor rörs inte.`}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button type="button" className="btn-secondary" onClick={restartPass}>
@@ -736,7 +958,9 @@ export default function Practice({
               <p className="text-sm text-ink/70">
                 {examMode
                   ? `Alla svar i Tentafrågor för ${course.name} raderas.${hasAll ? " Resten av Öva och Statistik rörs inte." : ""}${course.choiceExams?.length ? " Tentorna i fliken Tenta rörs inte." : ""}`
-                  : `Alla svar och all klar-status för ${course.name} raderas. Läsning och SQL-övningar rörs inte${hasExamMode ? ", och inte heller Tentafrågor" : ""}.`}
+                  : partsMode
+                    ? `Alla svar och all klar-status i ${part === "blandat" ? "alla tre delarna" : partName.toLowerCase()} raderas. Läsning${part === "blandat" ? "" : ", de andra delarna"} och förra årets ordagranna frågor rörs inte.`
+                    : `Alla svar och all klar-status för ${course.name} raderas. Läsning och SQL-övningar rörs inte${hasExamMode ? ", och inte heller Tentafrågor" : ""}.`}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" className="btn-secondary" onClick={reset}>
@@ -749,7 +973,11 @@ export default function Practice({
             </div>
           ) : (
             <button type="button" className="btn-quiet px-0 text-sm" onClick={() => setConfirmReset(true)}>
-              {examMode ? "Nollställ tentafrågorna" : `Nollställ övningsläget för ${course.name}`}
+              {examMode
+                ? "Nollställ tentafrågorna"
+                : partsMode
+                  ? `Nollställ ${part === "blandat" ? "alla tre delarna" : partName.toLowerCase()}`
+                  : `Nollställ övningsläget för ${course.name}`}
             </button>
           )}
         </div>
@@ -763,6 +991,7 @@ export default function Practice({
             answers={examActive}
             pass={passMode}
             note={course.pastExamNote}
+            heading={partsMode ? "Gamla tentor, ordagranna" : undefined}
             onPick={pick}
             onStart={(withDone) => serve(examPoolUnique, withDone, true)}
             onEssay={navigate && course.views?.includes("essa") ? toEssay : null}
@@ -772,9 +1001,11 @@ export default function Practice({
         {!current && !examMode && (
           <section className="card mx-auto w-full max-w-reading p-5 sm:p-7">
             <p className="text-sm text-ink/65">
-              {activeTopics.length === 0
-                ? "Hela delkursen"
-                : activeTopics.map((id) => groups.find((group) => group.id === id)?.name).join(", ")}
+              {partsMode
+                ? `${partName}${activeTopics.length ? ` · ${activeTopics.map((id) => groups.find((group) => group.id === id)?.name).join(", ")}` : ""}`
+                : activeTopics.length === 0
+                  ? "Hela delkursen"
+                  : activeTopics.map((id) => groups.find((group) => group.id === id)?.name).join(", ")}
             </p>
             <h2 className="tabular mt-1 font-display text-3xl">
               {progress.done} av {progress.total} {passMode ? "avbetade" : "klara"}
@@ -867,7 +1098,7 @@ export default function Practice({
 
         {current && view && (
           <ProgressBar
-            label={`${examMode ? "Tentafrågor · " : ""}${passMode ? "Genomgång" : "Inlärning"}`}
+            label={`${partsMode ? `${examMode ? "Gamla tentor, ordagranna" : partName} · ` : examMode ? "Tentafrågor · " : ""}${passMode ? "Genomgång" : "Inlärning"}`}
             done={examMode ? examProgress.done : progress.done}
             total={examMode ? examProgress.total : progress.total}
             redo={examMode ? examRedo : redo}
@@ -946,6 +1177,11 @@ export default function Practice({
                     </button>
                   )
                 )}
+                {revealed && original && (
+                  <button type="button" className="btn-secondary" aria-expanded={showOriginal} onClick={() => setShowOriginal(!showOriginal)}>
+                    {showOriginal ? "Dölj originalfrågan" : "Visa originalfrågan"}
+                  </button>
+                )}
                 <button type="button" className="btn-quiet" onClick={stop}>
                   {examMode ? "Till översikten" : "Klar för nu"}
                 </button>
@@ -953,6 +1189,23 @@ export default function Practice({
                   Tangentbord: 1–{view.options.length} väljer, Enter bekräftar, → nästa.
                 </span>
               </div>
+              {revealed && original && showOriginal && (
+                <div className="mt-4 rounded-lg border border-line bg-surface p-4 text-[15px]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brass-text">Förra årets fråga</p>
+                  <p className="mt-1 font-medium">{original.question}</p>
+                  <ol className="mt-2 list-decimal space-y-1 pl-5">
+                    {original.options.map((option, index) => {
+                      const right = [].concat(original.correct).includes(index);
+                      return (
+                        <li key={index} className={right ? "font-medium text-correct" : "text-ink/80"}>
+                          {option.text}
+                          {right && <span className="sr-only"> (rätt svar)</span>}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              )}
             </QuestionCard>
           </div>
         )}
@@ -961,6 +1214,21 @@ export default function Practice({
           <div className="mt-8">{extraBlocks[activeTopics[0]]}</div>
         )}
       </div>
+    </div>
+  );
+
+  if (!partsMode) return layout;
+  // Säkerhet: tentans tre delar överst, i tentans ordning.
+  return (
+    <div className="space-y-6">
+      <PartPicker
+        parts={parts}
+        active={part}
+        oldMode={partInfo.oldMode}
+        stats={partStats}
+        onSelect={(next) => next !== part && setPart(next)}
+      />
+      {layout}
     </div>
   );
 }
