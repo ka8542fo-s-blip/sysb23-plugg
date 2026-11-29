@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 718 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-24.
+- **Test:** `npm test` = 726 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -800,6 +800,35 @@ kräver surrogatnycklar och inte namn — kapitel 9 följer tentan.
 - **Tillbaka till kapitlet** (Öva) — knappen på frågekortet öppnar frågans
   kapitel (`chapterForQuestion`), och tillbakalänken "← Tillbaka till
   frågan" serverar samma fråga igen (`params.questionId`).
+- **Visa i kompendiet** (2026-11-29, Säkerhet; `lib/compendiumAnchor.js`)
+  — efter svaret i Öva (också Tentafrågor) och efter inlämning i Tenta,
+  vid varje fråga. Öppnar Läs › kapitlet, scrollar till stället där svaret
+  förklaras och markerar det (`useAnchorJump` i `ChapterView.jsx`,
+  `.kompendium-traff` i `index.css`: bakgrunden tonar bort på 6 s, kanten
+  till vänster står kvar till 6,5 s). Ett stycke som slutar med kolon
+  markeras med listan eller tabellen under; en rubrik med allt fram till
+  nästa rubrik på samma nivå; en tabellcell med hela raden. Tillbakalänken
+  "← Tillbaka till frågan" (App:s `backLink` med `floating: true`) flyter
+  också nere till vänster när den högst upp är ur bild
+  (`FloatingBackLink.jsx`). Öva får tillbaka frågan med svaret (samma
+  `questionId`/`scope`/`nonce` som Tillbaka till kapitlet), Tenta landar i
+  samma tenta och fråga eftersom de redan sparas. Tillbakalänken sparas
+  inte: laddar man om i Läs är den borta, men frågan och svaret står kvar
+  i Öva och Tenta. Före svaret visar Öva som förut "Tillbaka till
+  kapitlet".
+  **Datan:** `anchor: "<kapitel-id>#<id>"` på frågan. Id:t är en rubriks
+  slug (`slugify`, samma som Läs) eller en markör `{#id}` sist i ett
+  stycke, en punkt eller första tabellcellen; Läs ritar den som id och
+  visar den inte, sökningen tar bort den. Bara `"<kapitel-id>"` öppnar
+  kapitlets början utan markering (används inte i Säkerhet). En tentafråga
+  i examBank pekar dit dess första variant med anchor pekar, om den inte
+  har en egen `anchor`. **Ny delkurs:** ge frågorna `anchor` och lägg
+  markörer i kapiteltexten där svaren står; knapparna kommer av sig själva
+  i delkurser med Läs (Moduler i Verksamhetsarkitektur stöds inte ännu).
+  `scripts/kompendie-anchor.test.mjs` kontrollerar för alla delkurser att
+  varje anchor finns i sitt kapitel, att inga id:n är dubbla och att
+  markörerna har rätt form; Säkerhet har dessutom ett krav på att alla
+  frågor och tentafrågor har ett ställe i rätt kapitel.
 - **Tentaprioritet** (Strategi, `lib/examPriority.js`) — `examPriority`
   karna/essa/bakgrund per ämne, `examEvidence` bara där repot dokumenterar
   underlaget. Informerar, styr inte.
@@ -1585,6 +1614,20 @@ push, changelog-id efter det högsta på origin.
   `essayWordLimit: 700` och en egen `essayClosing` (annars visar Essä
   Strategis slutrad om 300 ord och fyra steg); `essa-teman.test.mjs`
   vaktar båda.
+- **Visa i kompendiet (29 nov):** alla 179 frågor har `anchor` (se "Visa
+  i kompendiet" under Vyer och särdrag). Kopplingarna föreslogs av fyra
+  underagenter, en kapitelgrupp var, och kontrollerades av Claude fråga för
+  fråga mot texten på stället (inte av Kasper). Ingen fråga pekar bara på
+  kapitlets början. Tentafrågorna ärver variantens ställe utom fem med egen
+  `anchor` i examBank, där varianten frågar om något annat: sak-02
+  (smartkort + fingeravtryck, inte raden om det som inte är MFA), sak-06
+  (meningen om att kryptering inte är en fysisk kontroll), sak-10 (att
+  hålla obehöriga ute, inte brandväggens begränsningar), sak-11 (raden
+  File infector, inte Boot sector infector) och sak-16 (att den publika
+  nyckeln är känd av alla). Ändras en variant: kontrollera att
+  tentafrågan fortfarande landar rätt. Svar som står på flera tabellrader
+  (till exempel objectives/strategies/policy i kap. 14) markerar den första
+  raden; de andra står direkt under.
 - **Provtentor i Tenta** (`yearExam` i manifestet, `lib/yearExam.js`,
   `views/ChoiceExam.jsx`): "Årets format" överst med lärarens poäng och
   svarsregel och "Dra en ny provtenta", "Förra årets tentor" under. En
