@@ -17,7 +17,7 @@ import { topics as svTopics } from "../src/data/sakerhet/topics.js";
 const EN_DIR = new URL("../src/data/sakerhet/en/", import.meta.url);
 
 // Kapitlen som ska finnas på engelska. Utökas steg för steg; till sist alla.
-const REQUIRED = ["summary", "fo1", "fo2", "alm"];
+const REQUIRED = ["summary", "fo1", "fo2", "alm", "bok2", "bok4", "bok6", "bok7", "bok9", "bok10", "bok14", "bok15", "bok16"];
 
 // Tal som medvetet skiljer sig: { [fil]: { extra: [tal bara på engelska], missing: [tal bara på svenska] } }.
 const NUMBER_EXCEPTIONS = {

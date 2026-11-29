@@ -69,14 +69,15 @@ export default function CourseSwitcher({ courses, courseId, onSelect, examRunnin
         onClick={() => (open ? close() : setOpen(true))}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`flex w-full items-center justify-between gap-3 rounded-lg border bg-surface px-3 py-2 text-left transition-colors duration-150 ${
+        className={`flex w-full items-center justify-between gap-2 rounded-lg border bg-surface px-3 py-2 text-left transition-colors duration-150 sm:gap-3 ${
           open
             ? "border-pine bg-pine/[0.04]"
             : "border-line hover:border-pine hover:bg-pine/[0.04]"
         }`}
       >
         <span className="min-w-0">
-          <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-brass">
+          {/* En rad även på mobil, när språkväxeln (Säkerhet) står bredvid. */}
+          <span className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.1em] text-brass sm:tracking-[0.14em]">
             <span className="sm:hidden">SYSB23 · </span>Delkurs
           </span>
           <span className="block truncate font-display text-[17px] text-pine">

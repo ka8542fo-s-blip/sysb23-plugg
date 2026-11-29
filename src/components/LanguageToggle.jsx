@@ -13,7 +13,7 @@ export default function LanguageToggle({ compact = false }) {
     `flex items-center gap-1.5 transition-colors duration-150 ${active ? "font-semibold text-pine" : "text-ink/55 hover:text-pine"}`;
   return (
     <div
-      className={`flex shrink-0 items-center rounded-lg border border-line bg-surface ${compact ? "gap-2 px-2.5 py-1.5" : "gap-1.5 px-2 py-2 sm:gap-2 sm:px-3"}`}
+      className={`flex shrink-0 items-center rounded-lg border border-line bg-surface ${compact ? "gap-2 px-2.5 py-1.5" : "gap-1 px-1.5 py-2 sm:gap-2 sm:px-3"}`}
     >
       <button type="button" className={side(!english)} onClick={() => setLang("sv")} aria-label="Svenska" aria-pressed={!english}>
         <span aria-hidden="true" className="text-base leading-none sm:text-lg">🇸🇪</span>

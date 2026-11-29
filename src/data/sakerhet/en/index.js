@@ -11,8 +11,18 @@ import * as summary from "./summary.js";
 import * as fo1 from "./fo1.js";
 import * as fo2 from "./fo2.js";
 import * as alm from "./alm.js";
+// Lärarens fokuskapitel (steg 2).
+import * as bok2 from "./bok2.js";
+import * as bok4 from "./bok4.js";
+import * as bok6 from "./bok6.js";
+import * as bok7 from "./bok7.js";
+import * as bok9 from "./bok9.js";
+import * as bok10 from "./bok10.js";
+import * as bok14 from "./bok14.js";
+import * as bok15 from "./bok15.js";
+import * as bok16 from "./bok16.js";
 
-const CHAPTERS = [fo1, fo2, alm];
+const CHAPTERS = [fo1, fo2, alm, bok2, bok4, bok6, bok7, bok9, bok10, bok14, bok15, bok16];
 
 export const en = {
   intro: summary.intro,
