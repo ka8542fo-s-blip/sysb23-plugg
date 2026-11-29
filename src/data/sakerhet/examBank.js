@@ -1,7 +1,8 @@
 // Säkerhet i informationssystem: de 26 unika flervalsfrågorna på HT25:s tre
 // tentor (ordinarie 25 nov 2025, omtenta 14 jan 2026, uppsamling 18 maj 2026).
 // Frågetext och alternativ är tentornas, ordagrant (radbrytningar
-// ihopslagna, stavfel kvar: "bling" i sak-23). Kontrollerade mot PDF:erna
+// ihopslagna), utom ett stavfel: tentans "bling" i sak-23 är rättat till
+// "blind" (29 nov 2026). Kontrollerade mot PDF:erna
 // 2026-11-13. Tentorna har inget publicerat facit — rätt svar och
 // förklaringar är sajtens egna, skrivna utifrån Stallings & Brown.
 //
@@ -368,7 +369,9 @@ export const examBank = [
   },
   {
     id: "sak-23",
-    question: "What does the bling SQL injection technique do?",
+    // Tentan skrev "bling"; rättat till "blind" (Kasper 29 nov 2026). Allt
+    // annat i frågan är ordagrant.
+    question: "What does the blind SQL injection technique do?",
     options: [
       { text: "It allows the attacker to encrypt all database queries." },
       { text: "It allows for enabling automatic backups without the users knowledge." },
@@ -378,7 +381,7 @@ export const examBank = [
     correct: [2, 3],
     points: 5,
     penalty: 0,
-    note: "Tentan har två fel: \"bling\" ska vara \"blind\", och två av alternativen (3 och 4 på tentan) är identiska bortsett från en punkt. Båda räknas som rätt här.",
+    note: "Tentan hade stavfelet \"bling\", här rättat till \"blind\". Två av alternativen (3 och 4 på tentan) är identiska bortsett från en punkt, och båda räknas som rätt.",
     explanation:
       "Blind SQL injection är en inferential attack, en av SQL injection-attackernas klasser (inte samma sak som inference i databaser, där man bara ställer tillåtna frågor). Angriparen ställer ja/nej-frågor via indata och drar slutsatser av hur sidan beter sig, även när inga felmeddelanden visas.",
   },

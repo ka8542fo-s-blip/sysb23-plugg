@@ -1451,16 +1451,18 @@ en separat Tenta-flik, ingen växel inne i en flik.
   upplägg och rättning som ordinarien, lärarens tillägg 25 nov).
 - **Data:** `data/sakerhet/examBank.js` (sak-01…26 i Övas frågeform,
   ordagrant ur PDF:erna, radbrytningar ihopslagna, kontrollerat med skript
-  2026-11-13; förklaringar ur promptens B3, `reviewed` saknas — ogranskat
+  2026-11-13; enda undantaget är stavfelet i sak-23, se nedan; förklaringar ur promptens B3, `reviewed` saknas — ogranskat
   av Kasper), `pastExams.js` (tentorna i BPM:s form; varje del byggs ur
   banken med `points`, `penalty` och tentans alternativordning `order`;
   plus `ANSWER_RULE`/`ANSWER_TABLE`), `assignments.js`. Banken ligger i
   `course.examBank`, inte i `questions` (Öva-frågor kräver ett kapitel).
 - **De fyra specialfallen:** sak-16 (publik nyckel) ger 6 p — frågetexten
   säger 5 men Totalpoäng är 6, och bara så blir summan 100 (`note` visas
-  efter svar). sak-23 (blind SQL injection, "bling" på tentan) har två
-  identiska rätta alternativ, det ena med punkt — båda rätt
-  (`correct: [2, 3]`). sak-24 och sak-26 har ingen avdragsrad: 0 vid fel.
+  efter svar). sak-23 (blind SQL injection) visas sedan 29 nov 2026 med
+  rättad stavning, "blind" i stället för tentans "bling" (Kaspers önskan);
+  allt annat i frågan är ordagrant, `note` nämner stavfelet och
+  `sakerhet-tenta.test.mjs` vaktar stavningen. Den har två identiska rätta
+  alternativ, det ena med punkt — båda rätt (`correct: [2, 3]`). sak-24 och sak-26 har ingen avdragsrad: 0 vid fel.
   sak-03 och sak-26 har tre alternativ.
 - **Motsägelse i tentorna:** inledningen säger att fråga 1–3 inte har
   avdrag. Det stämmer på ordinarien och omtentan (sak-01–03), men

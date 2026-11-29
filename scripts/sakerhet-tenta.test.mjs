@@ -57,6 +57,14 @@ test("exakt ett rätt alternativ per fråga, utom sak-23 som har två", () => {
   assert.equal(a.replace(/\.$/, ""), b.replace(/\.$/, ""));
 });
 
+// Frågorna är tentornas ordagrant, med ett undantag: sak-23 hade stavfelet
+// "bling", som Kasper ville se rättat till "blind" (29 nov 2026).
+test("sak-23 visas med rättad stavning: blind, inte bling", () => {
+  assert.equal(bank["sak-23"].question, "What does the blind SQL injection technique do?");
+  assert.match(bank["sak-23"].note, /"bling".*"blind"/);
+  for (const question of examBank) assert.doesNotMatch(question.question, /\bbling\b/i, question.id);
+});
+
 test("varje tentas alternativordning är en permutation av frågans alternativ", () => {
   for (const exam of pastExams) {
     for (const part of examParts(exam)) {
