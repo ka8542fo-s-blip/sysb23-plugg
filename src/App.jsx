@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Nav from "./components/Nav.jsx";
 import FloatingBackLink from "./components/FloatingBackLink.jsx";
 import { useTheme } from "./lib/useTheme.js";
@@ -24,6 +24,7 @@ import JavaWorkshop from "./views/JavaWorkshop.jsx";
 import { ZachmanMemoryBlock } from "./components/zachman/ZachmanMemory.jsx";
 import { modelProgressIds } from "./data/progressLists.js";
 import { courses, getCourse } from "./data/index.js";
+import { LanguageContext, hasEnglish, localizeCourse } from "./lib/courseLanguage.js";
 import {
   KEYS,
   load,
@@ -95,7 +96,25 @@ export default function App() {
   useEffect(() => save(KEYS.course, courseId), [courseId]);
   useEffect(() => save(KEYS.view, view), [view]);
 
-  const course = useMemo(() => getCourse(courseId), [courseId]);
+  // Språket per delkurs (Säkerhet på engelska): bara delkurser med engelsk
+  // text kan visas på engelska. Delkursen översätts här, på ett ställe, så
+  // att alla vyer får den valda texten (lib/courseLanguage.js).
+  const [languages, setLanguages] = useState(() => {
+    const saved = load(KEYS.language, {});
+    return saved && typeof saved === "object" ? saved : {};
+  });
+  useEffect(() => save(KEYS.language, languages), [languages]);
+  const baseCourse = useMemo(() => getCourse(courseId), [courseId]);
+  const lang = hasEnglish(baseCourse) && languages[baseCourse.id] === "en" ? "en" : "sv";
+  const course = useMemo(() => localizeCourse(baseCourse, lang), [baseCourse, lang]);
+  const setLang = useCallback(
+    (value) => setLanguages((prev) => ({ ...prev, [baseCourse.id]: value })),
+    [baseCourse.id],
+  );
+  const languageValue = useMemo(
+    () => ({ lang, setLang, available: hasEnglish(baseCourse) }),
+    [lang, setLang, baseCourse],
+  );
   // Vyn som ritas. Byter man delkurs med en flik öppen som den nya delkursen
   // saknar (Moduler finns bara i Verksamhetsarkitektur) ritas Hem direkt, i
   // stället för den gamla vyn med den nya delkursens data — det kraschade
@@ -222,6 +241,7 @@ export default function App() {
   const shared = { course, answers, settings, setSettings, navigate };
 
   return (
+    <LanguageContext.Provider value={languageValue}>
     <div className="min-h-screen">
       <a
         href="#innehall"
@@ -408,5 +428,6 @@ export default function App() {
         kurslitteraturen och sparas bara lokalt i din webbläsare.
       </footer>
     </div>
+    </LanguageContext.Provider>
   );
 }

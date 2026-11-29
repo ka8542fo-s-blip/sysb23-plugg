@@ -1,6 +1,7 @@
 import UpdateBanner from "./UpdateBanner.jsx";
 import CourseSwitcher from "./CourseSwitcher.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
+import LanguageToggle from "./LanguageToggle.jsx";
 
 export const VIEW_LABELS = {
   hem: "Hem",
@@ -21,12 +22,24 @@ export const VIEW_LABELS = {
   schema: "Schema",
 };
 
+// Flikarna på engelska, för delkurser som visas på engelska (Säkerhet).
+const VIEW_LABELS_EN = {
+  hem: "Home",
+  las: "Read",
+  ova: "Practice",
+  essa: "Essay",
+  tenta: "Exam",
+  uppgifter: "Assignments",
+  schema: "Schedule",
+};
+
 // Hem och Schema är globala; däremellan ligger delkursens egna lägen i
 // den ordning manifestet anger.
 export function viewsForCourse(course) {
+  const english = course?.lang === "en";
   return ["hem", ...(course?.views || []), "schema"].map((id) => ({
     id,
-    label: VIEW_LABELS[id] || id,
+    label: (english && VIEW_LABELS_EN[id]) || VIEW_LABELS[id] || id,
   }));
 }
 
@@ -67,6 +80,8 @@ export default function Nav({
                 examRunning={examRunning}
               />
             </div>
+            {/* Språkväxeln syns bara i delkurser med engelsk text (Säkerhet). */}
+            <LanguageToggle />
             <ThemeToggle choice={theme.choice} theme={theme.theme} onChange={theme.setChoice} />
           </div>
         </div>

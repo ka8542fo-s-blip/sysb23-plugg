@@ -21,6 +21,7 @@ export const KEYS = {
   practicePass: "ovaGenomgang", // { [delkursId]: { cleared: [frågeId], wrong: { [frågeId]: iso } } } — Genomgång i Öva, ett rätt räcker; rör inte answers
   practiceCurrent: "ovaFraga", // { [delkursId]: { id, tenta, order, chosen, revealed } } — öppen fråga i Öva, kvar när man går till Läs och tillbaka
   theme: "tema", // "auto" | "ljust" | "mork" — läses också av skriptet i index.html
+  language: "sprak", // { [delkursId]: "sv" | "en" } — språket i delkurser med engelsk text (Säkerhet), lib/courseLanguage.js
   javaTask: "javaUppgift", // senast öppna uppgiften i fliken Java (uppgifts-id)
   javaMenu: "javaMeny", // "full" | "smal" — Java-flikens meny, ihopfälld till siffror (smal är förvalt)
   sqlMode: "sqlLage", // SQL-flikens läge: "ovningar" | "tenta" | "slump" | "fritt"

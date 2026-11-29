@@ -56,6 +56,7 @@ import {
   examNote as sakerhetExamNote,
   summary as sakerhetSummary,
 } from "./sakerhet/reading.js";
+import { en as sakerhetEn } from "./sakerhet/en/index.js";
 
 // Tomma listor för delkurser som ännu inte har den sortens material.
 const noContent = {
@@ -272,6 +273,9 @@ export const courses = [
     questions: sakerhetQuestions,
     chapters: sakerhetChapters,
     summary: sakerhetSummary,
+    // Säkerhet på engelska: växeln i sidhuvudet och i Läs byter till de
+    // engelska texterna (lib/courseLanguage.js, sakerhet/en/). Bara här.
+    en: sakerhetEn,
     glossary: sakerhetGlossary,
     readingIntro: sakerhetIntro,
     examNote: sakerhetExamNote,

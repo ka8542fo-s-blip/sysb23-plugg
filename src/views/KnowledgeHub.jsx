@@ -207,6 +207,7 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
                 intro={course.readingIntro || ""}
                 examNote={course.examNote}
                 topics={course.topics}
+                lang={course.lang}
               />
             ))}
 

@@ -20,6 +20,11 @@ import { blockText, collectBlocks, normalizeText, textHash } from "./ttsBlocks.j
 // Web Speech-rösten väljs automatiskt, utan val i gränssnittet: Edge har
 // neurala svenska röster, macOS/iOS kan ladda ner "förbättrade" röster,
 // och de naturligaste föredras.
+//
+// Språket (options.lang, "sv" eller "en") styr rösten: engelsk text (Säkerhet
+// på engelska) läses med en engelsk röst, amerikansk engelska i första hand,
+// där Edges neurala röster (Ava, Andrew, Emma, Brian) låter naturligast.
+// Förgenererat ljud finns bara på svenska.
 
 const HIGHLIGHT_CLASS = "tts-aktuell";
 const BLOCK_CLASS = "tts-block";
@@ -42,13 +47,15 @@ export function ttsSupported() {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-export function useReadAloud(containerRef, { audio: useFiles = false } = {}) {
+export function useReadAloud(containerRef, { audio: useFiles = false, lang = "sv" } = {}) {
   const [status, setStatus] = useState("idle"); // "idle" | "playing" | "paused"
   const [rate, setRateState] = useState(() => {
     const saved = load(KEYS.ttsRate, 1);
     return TTS_RATES.includes(saved) ? saved : 1;
   });
-  const [voiceLists, setVoiceLists] = useState({ total: 0, swedish: [] });
+  const [voiceLists, setVoiceLists] = useState({ total: 0, swedish: [], english: [] });
+  const langRef = useRef(lang);
+  langRef.current = lang;
   const blocksRef = useRef([]); // [{ el, text, hash }]
   const rateRef = useRef(rate);
   const voiceRef = useRef(null);
@@ -83,6 +90,7 @@ export function useReadAloud(containerRef, { audio: useFiles = false } = {}) {
       setVoiceLists({
         total: all.length,
         swedish: all.filter((v) => v.lang?.toLowerCase().startsWith("sv")),
+        english: all.filter((v) => v.lang?.toLowerCase().startsWith("en")),
       });
     };
     update();
@@ -105,9 +113,32 @@ export function useReadAloud(containerRef, { audio: useFiles = false } = {}) {
       null
     );
   }, [voiceLists]);
+  // Den naturligaste engelska rösten: Edges neurala amerikanska röster
+  // först (Ava, Andrew, Emma, Brian, utan "Multilingual", som kan byta
+  // uttal mitt i en mening), sedan andra neurala amerikanska och brittiska,
+  // sedan förbättrade, sedan en lokal amerikansk, sist första bästa.
+  const englishVoice = useMemo(() => {
+    const en = voiceLists.english;
+    const us = en.filter((v) => /^en[-_]us/i.test(v.lang));
+    const gb = en.filter((v) => /^en[-_]gb/i.test(v.lang));
+    const natural = (v) => /natural|neural|online/i.test(v.name) && !/multilingual/i.test(v.name);
+    return (
+      us.find((v) => natural(v) && /\b(Ava|Andrew|Emma|Brian)\b/.test(v.name)) ||
+      us.find(natural) ||
+      gb.find(natural) ||
+      en.find(natural) ||
+      en.find((v) => /premium|enhanced|förbättrad/i.test(v.name)) ||
+      us.find((v) => v.localService) ||
+      us[0] ||
+      en[0] ||
+      null
+    );
+  }, [voiceLists]);
+  const englishVoiceRef = useRef(null);
   useEffect(() => {
     voiceRef.current = voice;
-  }, [voice]);
+    englishVoiceRef.current = englishVoice;
+  }, [voice, englishVoice]);
 
   const clearHighlight = () => {
     for (const block of blocksRef.current) block.el.classList.remove(HIGHLIGHT_CLASS);
@@ -163,8 +194,10 @@ export function useReadAloud(containerRef, { audio: useFiles = false } = {}) {
   function speakWeb(index, seq) {
     modeRef.current = "speech";
     const utterance = new SpeechSynthesisUtterance(blocksRef.current[index].text);
-    utterance.lang = "sv-SE";
-    if (voiceRef.current) utterance.voice = voiceRef.current;
+    const english = langRef.current === "en";
+    utterance.lang = english ? "en-US" : "sv-SE";
+    const chosen = english ? englishVoiceRef.current : voiceRef.current;
+    if (chosen) utterance.voice = chosen;
     utterance.rate = rateRef.current;
     utterance.onend = () => {
       if (seq === seqRef.current) speakBlock(index + 1);
@@ -300,5 +333,6 @@ export function useReadAloud(containerRef, { audio: useFiles = false } = {}) {
     rate,
     setRate,
     noSwedishVoice: voiceLists.total > 0 && voiceLists.swedish.length === 0,
+    noEnglishVoice: voiceLists.total > 0 && voiceLists.english.length === 0,
   };
 }

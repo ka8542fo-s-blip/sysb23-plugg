@@ -34,6 +34,14 @@ export function headingText(raw) {
   return stripMarkers(raw).replace(/[*_`]/g, "").trim();
 }
 
+// En rubriks id: markören sist i rubriken om den har en, annars sluggen.
+// Den engelska texten (Säkerhet) sätter den svenska rubrikens id som markör,
+// så att ankarna är desamma i båda språken: `## The four steps {#riskbedömningens-fyra-steg}`.
+export function headingId(raw) {
+  const marker = MARKER_RE.exec(raw);
+  return marker ? marker[1] : slugify(headingText(raw));
+}
+
 // Alla id:n som Läs ritar i en kapiteltext: rubrikerna (## och ###) och
 // markörerna, i textens ordning. Dubbletter står kvar (testet letar efter dem).
 export function anchorIdsIn(markdown) {
@@ -41,7 +49,7 @@ export function anchorIdsIn(markdown) {
   for (const line of String(markdown || "").split("\n")) {
     const heading = /^(#{2,3})\s+(.*)$/.exec(line.trim());
     if (heading) {
-      ids.push(slugify(headingText(heading[2])));
+      ids.push(headingId(heading[2]));
       continue;
     }
     for (const match of line.matchAll(/\{#([a-z0-9åäö-]+)\}/g)) ids.push(match[1]);
