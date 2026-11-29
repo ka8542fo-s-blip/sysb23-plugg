@@ -1703,6 +1703,12 @@ push, changelog-id efter det högsta på origin.
   (`maxPerChapter: { fo4: 1 }` i manifestets yearExam, `spread` i
   lib/yearExam.js). COMPAS kallas både riskbedömning i rättsväsendet och
   predictive policing på bilderna; ingen fråga hänger på skillnaden.
+- **Incidenthanteringens första steg (29 nov):** Föreläsning 2 och
+  förra årets tentafråga (sak-05 i examBank, svaret "Detection and
+  analysis") räknar Detection and Analysis som första steget, och det står
+  kvar. En mening vid `#incidentstegen` (svenska och engelska), i
+  ordlistan och i fallgropen i `risk-privacy` säger att NIST SP 800-61
+  rev. 2 också har Preparation, före incidenten. Ändra inte svaret.
 - **Öva efter tentans delar (29 nov):** `practiceParts: true` i
   manifestet (bara Säkerhet; kräver `yearExam`). Överst tre rutor i
   tentans ordning, Gamla tentor (5 × 3 p), Föreläsningarna (5 × 3 p) och

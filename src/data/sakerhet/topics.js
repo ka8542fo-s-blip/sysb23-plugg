@@ -53,7 +53,7 @@ const lectureTopics = [
       "Kryptering är en kontroll i datalagret, inte en fysisk kontroll.",
       "Mantrap-entréer och stängsel är site security på bilden; biometriska läsare och serverburar är physical security. Bokens fyrlagermodell (kapitel 5) lägger mantrap under physical security, alltså själva datacentret.",
       "NIS2 är EU-lagstiftning; ISO 27005 och ISO 31000 är standarder för riskhantering.",
-      "Detection and Analysis kommer först i incidenthanteringen, före containment, eradication och recovery.",
+      "Detection and Analysis kommer först i incidenthanteringen, före containment, eradication och recovery. NIST (SP 800-61 rev. 2) har också Preparation, som görs innan en incident inträffar. Bilden och tentan räknar Detection and Analysis som första steget i själva hanteringen.",
       "Virus i Excel-filer är macro virus i boken, även om bilden kallar dem file infector.",
     ],
   },

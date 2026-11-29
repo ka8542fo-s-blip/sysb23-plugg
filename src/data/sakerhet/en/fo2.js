@@ -96,7 +96,7 @@ The slide gives Excel as an example of a file infector virus. **The book says so
 
 Two terms on the slide are answers from old exams:
 
-- **Detection and Analysis** is the first step in an incident response plan. Then come containment (limiting the incident), eradication (removing the cause) and recovery (restoring the systems). {#incidentstegen}
+- **Detection and Analysis** is the first step in an incident response plan. Then come containment (limiting the incident), eradication (removing the cause) and recovery (restoring the systems). NIST (SP 800-61 rev. 2) also has Preparation, which is done before an incident happens. The slide and the exam count Detection and Analysis as the first step of the handling itself. {#incidentstegen}
 - **Recovery Time Objective (RTO)** is the longest time a service may be down after an outage before it must be restored. RTO belongs to continuity planning. {#rto}
 
 ## Role-based access control {#rollbaserad-åtkomst}

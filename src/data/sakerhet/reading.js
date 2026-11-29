@@ -239,7 +239,7 @@ Bilden ger Excel som exempel på file infector-virus. **Boken säger något anna
 
 Två begrepp på bilden är gamla tentasvar:
 
-- **Detection and Analysis** är det första steget i en incidentresponsplan. Sedan kommer containment (begränsa), eradication (ta bort orsaken) och recovery (återställa). {#incidentstegen}
+- **Detection and Analysis** är det första steget i en incidentresponsplan. Sedan kommer containment (begränsa), eradication (ta bort orsaken) och recovery (återställa). NIST (SP 800-61 rev. 2) har också Preparation, som görs innan en incident inträffar. Bilden och tentan räknar Detection and Analysis som första steget i själva hanteringen. {#incidentstegen}
 - **Recovery Time Objective (RTO)** är den längsta tid en tjänst får vara nere efter ett avbrott innan den måste vara återställd. RTO hör till kontinuitetsplaneringen. {#rto}
 
 ## Rollbaserad åtkomst
@@ -632,7 +632,7 @@ const lectureGlossary = [
   { term: "Trojan horse", definition: "Skadlig kod som utger sig för att vara legitim mjukvara.", chapter: "fo2" },
   { term: "Phishing", definition: "Nätfiske: att lura människor att lämna ut uppgifter. I föreläsningen ett exempel på hur immateriella rättigheter stjäls.", chapter: "fo2" },
   { term: "File infector virus", definition: "Virus som fäster vid körbara program och sprids när programmet körs. Virus i dokument, som Excel-filer, kallas i boken macro virus.", chapter: "fo2" },
-  { term: "Detection and Analysis", definition: "Det första steget i en incidentresponsplan: att upptäcka och förstå incidenten. Sedan följer containment, eradication och recovery.", chapter: "fo2" },
+  { term: "Detection and Analysis", definition: "Det första steget i en incidentresponsplan: att upptäcka och förstå incidenten. Sedan följer containment, eradication och recovery. NIST (SP 800-61 rev. 2) har också Preparation, som görs innan en incident inträffar. Bilden och tentan räknar Detection and Analysis som första steget i själva hanteringen.", chapter: "fo2" },
   { term: "Recovery Time Objective (RTO)", definition: "Den längsta tid en tjänst får vara nere efter ett avbrott innan den måste vara återställd. Hör till kontinuitetsplaneringen.", chapter: "fo2" },
   { term: "Role-based access control (RBAC)", definition: "Åtkomstkontroll där behörigheterna knyts till roller i organisationen och användarna får roller.", chapter: "fo2" },
   { term: "Principle of least privilege", definition: "Varje användare får bara de behörigheter som behövs. I föreläsningen upprätthålls principen med MFA och RBAC.", chapter: "fo2" },
