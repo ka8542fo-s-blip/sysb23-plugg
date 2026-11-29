@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 726 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
+- **Test:** `npm test` = 733 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -779,7 +779,14 @@ kräver surrogatnycklar och inte namn — kapitel 9 följer tentan.
   räknas ur `readingMinutes` (`lib/readingTime.js`). Tangentbord J/K/N/P/
   Esc. Uppläsning (`lib/useReadAloud.js`): styckvis, markerar stycke utan
   autoscroll, `data-tts-skip` undantar menyer, figurer och kodblock,
-  flytande pill med paus/stopp/hastighet, klickbara stycken. Databaser och
+  flytande pill med paus/stopp/hastighet, klickbara stycken. Tabeller
+  läses rad för rad (sedan 2026-11-29): varje rad i `tbody` är ett eget
+  block, läst som "Rubrik: cell. Rubrik: cell." med thead som rubriker;
+  rubrikraden läses inte för sig, tomma celler hoppas över, första
+  kolumnen läses utan rubrik när rubriken är tom eller "#" eller cellen
+  börjar med ett nummer ("1. Asset identification. Vad man gör: …"), och
+  en tabell utan rubrikrad läses cell för cell. Raden markeras med färg i
+  cellerna och ett streck i vänsterkanten (`tr.tts-aktuell` i index.css). Databaser och
   Processorienterad spelar förgenererat ljud (se nedan), Strategi läser med
   Web Speech. Inget röstval (borttaget 2026-10-13); Web Speech tar den
   naturligaste svenska rösten automatiskt.
@@ -1041,11 +1048,14 @@ hämtar `TIMEEDIT_URL` (repovariabel), kör parserns test, normaliserar via
   manifestet där, eftersom rubriker som "Kärnan i korthet" och "Kapitel 1
   av 11" har samma hash i alla delkurser.
 - **Nyckel per block:** `lib/ttsBlocks.js` (delas av webbläsaren och
-  skripten): blocken är h1–h3, p, li, blockquote i läskolumnen
-  (`data-tts-root`), utan `data-tts-skip`; texten normaliseras (trim,
+  skripten): blocken är h1–h3, p, li, blockquote och tabellrader i
+  läskolumnen (`data-tts-root`), utan `data-tts-skip`; texten normaliseras (trim,
   blanksteg kollapsade) och nyckeln är SHA-1:s första 12 hextecken, i ren
   JS så att första ljudet startar synkront i klicket (Safari). Ändras ett
-  stycke läses det med Web Speech tills ljudet genereras om.
+  stycke läses det med Web Speech tills ljudet genereras om. Tabellraderna
+  (2026-11-29) har inget genererat ljud och läses med Web Speech även i
+  Databaser och BPM; alla tidigare block och deras ljud är oförändrade
+  (kontrollerat med tts-extract före och efter). Ljudet genererades inte om.
 - **Spelaren:** finns hashen i `public/audio/manifest.json` spelas
   `public/audio/<hash>.mp3` med `<audio>` (playbackRate = hastighetsvalet,
   byts direkt), nästa fil förladdas; går filen inte att spela läses blocket

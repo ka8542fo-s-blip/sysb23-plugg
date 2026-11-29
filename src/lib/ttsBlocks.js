@@ -2,20 +2,87 @@
 // webbläsaren (useReadAloud.js) och i scripts/tts-extract.mjs, så att det
 // förgenererade ljudet hittas med exakt den text som läses upp.
 //
-// Ett block är h1–h3, p, li eller blockquote i läskolumnen. Allt inom
-// data-tts-skip hoppas över (menyer, metarader, diagram, kodblock), och ett
-// block som ligger i ett annat block läses inte dubbelt.
+// Ett block är h1–h3, p, li, blockquote eller en tabellrad i läskolumnen.
+// Allt inom data-tts-skip hoppas över (menyer, metarader, diagram,
+// kodblock), och ett block som ligger i ett annat block läses inte dubbelt.
+// Tabellens rubrikrad (thead) läses inte för sig: den läses i varje rad,
+// framför cellen den hör till (se rowText).
 
-export const BLOCK_SELECTOR = "h1, h2, h3, p, li, blockquote";
+export const BLOCK_SELECTOR = "h1, h2, h3, p, li, blockquote, tr";
 
-// Texten i ett block, utan det som ligger inom data-tts-skip.
+// Texten i ett block, utan det som ligger inom data-tts-skip. En tabellrad
+// läses med kolumnrubrikerna.
 export function blockText(el) {
+  return el.tagName === "TR" ? rowText(el) : plainText(el);
+}
+
+function plainText(el) {
   let text = "";
   for (const node of el.childNodes) {
     if (node.nodeType === 3) text += node.nodeValue;
-    else if (node.nodeType === 1 && !node.hasAttribute("data-tts-skip")) text += blockText(node);
+    else if (node.nodeType === 1 && !node.hasAttribute("data-tts-skip")) text += plainText(node);
   }
   return text;
+}
+
+const SENTENCE_END = /[.!?…:]["”'»)]*$/;
+const asSentence = (text) => (SENTENCE_END.test(text) ? text : `${text}.`);
+const CELL_BREAKS = new Set(["P", "LI", "BR", "DIV", "UL", "OL", "BLOCKQUOTE"]);
+
+// En cells text. Står det stycken eller en lista i cellen blir varje del
+// en egen mening, så att punkterna inte flyter ihop.
+function cellText(cell) {
+  const pieces = [""];
+  const walk = (el) => {
+    for (const node of el.childNodes) {
+      if (node.nodeType === 3) pieces[pieces.length - 1] += node.nodeValue;
+      else if (node.nodeType === 1 && !node.hasAttribute("data-tts-skip")) {
+        const breaks = CELL_BREAKS.has(node.tagName);
+        if (breaks) pieces.push("");
+        walk(node);
+        if (breaks) pieces.push("");
+      }
+    }
+  };
+  walk(cell);
+  const parts = pieces.map(normalizeText).filter(Boolean);
+  return parts.length > 1 ? parts.map(asSentence).join(" ") : parts.join("");
+}
+
+// Cellerna i en rad, en per kolumn (colspan breds ut så att rubrikerna
+// hamnar rätt).
+function rowCells(tr) {
+  const cells = [];
+  for (const cell of tr.children) {
+    if (cell.tagName !== "TD" && cell.tagName !== "TH") continue;
+    const text = cell.hasAttribute("data-tts-skip") ? "" : cellText(cell);
+    const span = Math.max(1, Number(cell.getAttribute("colspan")) || 1);
+    cells.push(text);
+    for (let i = 1; i < span; i++) cells.push("");
+  }
+  return cells;
+}
+
+// "Rubrik 1: cell 1. Rubrik 2: cell 2." Tomma celler hoppas över, och en
+// tabell utan rubrikrad läses cell för cell. Första kolumnen läses utan
+// rubrik när rubriken är tom eller ett nummertecken, eller när cellen
+// börjar med ett nummer ("1. Asset identification", inte "Steg: 1. …").
+export function rowText(tr) {
+  const headRows = tr.closest("table")?.tHead?.rows;
+  const head = headRows?.[headRows.length - 1];
+  const headers = head && head !== tr ? rowCells(head).map((h) => h.replace(/:$/, "")) : [];
+  const cells = rowCells(tr);
+  const parts = [];
+  cells.forEach((cell, index) => {
+    if (!cell) return;
+    let header = headers[index] ?? "";
+    if (index === 0 && (/^[#\d\s.]*$/.test(header) || /^\d+\b/.test(cell))) header = "";
+    if (header === cell) header = "";
+    // Slutar cellen redan på skiljetecken (även före citattecken eller
+    // parentes) läggs ingen punkt till.
+    parts.push(header ? `${header}: ${asSentence(cell)}` : asSentence(cell));
+  });
+  return parts.join(" ");
 }
 
 // trim och kollapsade blanksteg — nyckeln och uppläsningen använder samma.
@@ -25,12 +92,15 @@ export function normalizeText(text) {
 
 // Blocken i läsordning: element som själva innehåller ett annat kandidat-
 // element släpps inte dubbelt — förälderns text täcker barnen, så endast
-// det yttersta läses (t.ex. li med nästlad lista).
+// det yttersta läses (t.ex. li med nästlad lista, eller ett stycke eller
+// en lista i en tabellcell, som raden täcker). Rubrikraden är kandidat så
+// att det som står i den inte läses, men läses inte själv.
 export function collectBlocks(container) {
   const all = [...container.querySelectorAll(BLOCK_SELECTOR)];
   const candidates = new Set(all);
   return all.filter((el) => {
     if (el.closest("[data-tts-skip]")) return false;
+    if (el.tagName === "TR" && el.closest("thead")) return false;
     let parent = el.parentElement;
     while (parent && parent !== container) {
       if (candidates.has(parent)) return false;

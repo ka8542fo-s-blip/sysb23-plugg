@@ -194,6 +194,29 @@
     background: color-mix(in srgb, var(--pine) 5%, transparent);
     box-shadow: 0 0 0 6px color-mix(in srgb, var(--pine) 5%, transparent);
   }
+
+  /* En tabellrad som läses upp: skuggan runt raden skulle lägga sig över
+     grannraderna, så cellerna får färgen och första cellen ett streck i
+     vänsterkanten, som träffen i "Visa i kompendiet". */
+  tr.tts-block,
+  tr.tts-block:hover,
+  tr.tts-aktuell {
+    background: none;
+    box-shadow: none;
+  }
+
+  tr.tts-block:hover > td {
+    background: color-mix(in srgb, var(--pine) 5%, transparent);
+  }
+
+  tr.tts-aktuell > td,
+  tr.tts-aktuell:hover > td {
+    background: color-mix(in srgb, var(--pine) 10%, transparent);
+  }
+
+  tr.tts-aktuell > :first-child {
+    box-shadow: inset 3px 0 0 var(--pine);
+  }
 }
 
 @layer components {
