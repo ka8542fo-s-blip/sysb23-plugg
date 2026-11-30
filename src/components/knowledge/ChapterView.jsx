@@ -392,8 +392,14 @@ export default function ChapterView({
 
   // `cardOnly` (Verksamhetsarkitektur sedan 2026-11-21): bara kortets text,
   // utan ämnesrutor, "Kärnan i korthet", "Se upp för" och "Läs mer".
-  const keyPointGroups = chapter.cardOnly ? [] : lookup.keyPointsFor(chapter.primaryTopics);
-  const pitfallGroups = chapter.cardOnly ? [] : lookup.pitfallsFor(chapter.primaryTopics);
+  // På engelska (Säkerhet) har kapitlet egna punkter per ämne (`boxes`).
+  const inLanguage = (groups, field) =>
+    groups.map((group) => {
+      const items = textLang === "en" ? chapter.boxes?.[group.topicId]?.[field] : null;
+      return items?.length ? { ...group, items } : group;
+    });
+  const keyPointGroups = chapter.cardOnly ? [] : inLanguage(lookup.keyPointsFor(chapter.primaryTopics), "keyPoints");
+  const pitfallGroups = chapter.cardOnly ? [] : inLanguage(lookup.pitfallsFor(chapter.primaryTopics), "pitfalls");
   const severalPrimary = keyPointGroups.length > 1;
 
   useEffect(() => {
@@ -619,8 +625,8 @@ export default function ChapterView({
           </article>
 
           {keyPointGroups.length > 0 && (
-            <section className="mt-10 rounded-card border border-correct/30 bg-correct-bg p-5">
-              <h2 className="font-display text-xl text-correct">Kärnan i korthet</h2>
+            <section lang={enLang} className="mt-10 rounded-card border border-correct/30 bg-correct-bg p-5">
+              <h2 className="font-display text-xl text-correct">{textLang === "en" ? "Key points" : "Kärnan i korthet"}</h2>
               {keyPointGroups.map((group) => (
                 <div key={group.topicId} className="mt-4 first:mt-3">
                   {severalPrimary && (
@@ -645,8 +651,8 @@ export default function ChapterView({
           )}
 
           {pitfallGroups.length > 0 && (
-            <section className="mt-5 rounded-card border border-wrong/30 bg-wrong-bg p-5">
-              <h2 className="font-display text-xl text-wrong">Se upp för</h2>
+            <section lang={enLang} className="mt-5 rounded-card border border-wrong/30 bg-wrong-bg p-5">
+              <h2 className="font-display text-xl text-wrong">{textLang === "en" ? "Watch out for" : "Se upp för"}</h2>
               {pitfallGroups.map((group) => (
                 <div key={group.topicId} className="mt-4 first:mt-3">
                   {pitfallGroups.length > 1 && (

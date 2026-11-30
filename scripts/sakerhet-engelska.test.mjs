@@ -3,7 +3,8 @@
 // samma struktur. Testet kan inte läsa innehållet, men det fångar det som
 // oftast faller bort eller ändras i en översättning: ankare, rubriker,
 // stycken och punkter, tabellrader, tal och svenska rester. Bara kompendiet
-// finns på engelska (titel, ingress, löptext, intro och tentainfo).
+// finns på engelska (titel, ingress, löptext, intro och tentainfo, och sedan
+// 30 nov rutorna Kärnan i korthet och Se upp för under kapitlet, `boxes`).
 //
 // Medvetna avvikelser i tal (t.ex. en anpassad not om "trillion") står i
 // NUMBER_EXCEPTIONS med en kommentar om varför.
@@ -12,6 +13,7 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { anchorIdsIn, stripMarkers } from "../src/lib/compendiumAnchor.js";
 import * as sv from "../src/data/sakerhet/reading.js";
+import { topics as svTopics } from "../src/data/sakerhet/topics.js";
 
 const EN_DIR = new URL("../src/data/sakerhet/en/", import.meta.url);
 
@@ -119,6 +121,12 @@ function assertEnglish(text, where) {
   assert.doesNotMatch(clean, SWEDISH_WORDS, `${where}: svenskt ord kvar`);
 }
 
+// Ledordet före kolon som Kärnan i korthet fetar (components/knowledge/LeadIn.jsx).
+function hasLeadIn(text) {
+  const match = /^([^:]{2,48}):\s([\s\S]+)$/.exec(text);
+  return Boolean(match && !match[1].includes(". "));
+}
+
 // ── Testerna ───────────────────────────────────────────────────────────────
 test("hela kompendiet finns på engelska", () => {
   for (const id of REQUIRED) assert.ok(en[id], `en/${id}.js saknas`);
@@ -133,7 +141,8 @@ for (const id of files) {
     assert.ok(svCh, `inget svenskt kapitel med id ${id}`);
     const ch = mod.chapter;
     assert.equal(ch.id, svCh.id);
-    assert.deepEqual(Object.keys(ch).sort(), ["body", "id", "lead", "title"]);
+    // Kapitlen har också rutorna under kapitlet (`boxes`); sammanfattningen har inga.
+    assert.deepEqual(Object.keys(ch).sort(), svCh.primaryTopics?.length ? ["body", "boxes", "id", "lead", "title"] : ["body", "id", "lead", "title"]);
     for (const field of ["title", "lead", "body"]) {
       assert.ok(typeof ch[field] === "string" && ch[field].trim(), `${id}.${field} saknas`);
       assertEnglish(ch[field], `${id}.${field}`);
@@ -147,6 +156,30 @@ for (const id of files) {
     assert.deepEqual(blocks(mod.chapter.body), blocks(svCh.body), `${id}: rubriker, stycken, punkter och tabellrader`);
     assert.deepEqual(tables(mod.chapter.body), tables(svCh.body), `${id}: tabellerna (kolumner × rader)`);
   });
+
+  // Rutorna Kärnan i korthet och Se upp för: samma ämnen, samma antal
+  // punkter i samma ordning, ledordet före kolon kvar, samma tal, ingen svenska.
+  if (svCh?.primaryTopics?.length) {
+    test(`${id}: Kärnan i korthet och Se upp för på engelska`, () => {
+      const boxes = mod.chapter.boxes;
+      assert.deepEqual(Object.keys(boxes).sort(), [...svCh.primaryTopics].sort(), `${id}: rutornas ämnen`);
+      for (const topicId of svCh.primaryTopics) {
+        const topic = svTopics.find((t) => t.id === topicId);
+        for (const field of ["keyPoints", "pitfalls"]) {
+          const svItems = topic[field] || [];
+          const enItems = boxes[topicId][field] || [];
+          assert.equal(enItems.length, svItems.length, `${id} ${field}: antal punkter`);
+          enItems.forEach((item, i) => {
+            const where = `${id} ${field}[${i}]`;
+            assert.ok(typeof item === "string" && item.trim(), where);
+            assertEnglish(item, where);
+            if (field === "keyPoints") assert.equal(hasLeadIn(item), hasLeadIn(svItems[i]), `${where}: ledordet före kolon`);
+          });
+          assertSameNumbers(svItems.join("\n"), enItems.join("\n"), `${id} ${field}`, {});
+        }
+      }
+    });
+  }
 
   test(`${id}: samma tal som den svenska texten`, () => {
     const svText = [svCh.title, svCh.lead, svCh.body].join("\n");

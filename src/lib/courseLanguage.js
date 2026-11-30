@@ -1,6 +1,7 @@
 // Kompendiet på engelska (Säkerhet, 29 nov 2026). Bara KOMPENDIET kan visas
 // på engelska: sammanfattningen och kapitlen (titel, ingress och löptext med
-// tabeller) samt kompendiets översiktstext och tentainfo-rutan i Läs. Allt
+// tabeller, och sedan 30 nov rutorna Kärnan i korthet och Se upp för under
+// kapitlet) samt kompendiets översiktstext och tentainfo-rutan i Läs. Allt
 // annat är alltid svenska: flikarna och gränssnittet, Öva, Begrepp,
 // Ordlistan, Essä, Tenta, Uppgifter, Hem och Schema.
 //
@@ -12,10 +13,13 @@
 // oavsett språk. Uppläsningen läser engelsk text med engelsk röst.
 //
 // `en` i manifestet (src/data/sakerhet/en/index.js):
-//   { intro, examNote, chapters: { [kapitelId]: { title, lead, body } } }
+//   { intro, examNote, chapters: { [kapitelId]: { title, lead, body, boxes } } }
+// `boxes` är rutorna under kapitlet: { [ämnesId]: { keyPoints, pitfalls } },
+// samma punkter i samma ordning som ämnets svenska (ChapterView). Begrepp
+// och Öva visar fortfarande ämnenas svenska punkter.
 import { createContext, useContext } from "react";
 
-const CHAPTER_FIELDS = ["title", "lead", "body"];
+const CHAPTER_FIELDS = ["title", "lead", "body", "boxes"];
 
 export function hasEnglish(course) {
   return Boolean(course?.en);

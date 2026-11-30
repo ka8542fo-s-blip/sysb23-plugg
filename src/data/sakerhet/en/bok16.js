@@ -158,4 +158,26 @@ One benefit of the integration is that all access, to both facilities and system
 
 In the book's model, the areas are nested inside each other, so that a new factor is added at each door.
 `,
+  boxes: {
+    "bok16-fysisk": {
+      keyPoints: [
+        "Physical security: protects hardware, buildings, supporting facilities (power, communication, climate control) and personnel; also called infrastructure security.",
+        "Logical security: protects computer-based data from software-based and communication-based threats.",
+        "Premises security: protects people and property in the whole facility; also called corporate or facilities security.",
+        "Environmental threats: inappropriate temperature and humidity, fire and smoke, water, chemicals, dust and pests; natural disasters are a prime source.",
+        "Technical threats: power problems (undervoltage, overvoltage, noise) and electromagnetic interference (EMI).",
+        "Human-caused threats: unauthorized physical access, theft, vandalism and misuse; the hardest, because they are designed to overcome the protection.",
+        "UPS and generator: a UPS for brief interruptions (minutes), a generator for longer blackouts and brownouts.",
+        "Recovery: redundancy is the most essential element, with data off site and, in critical cases, a hot site.",
+        "PIV and PACS: one card for both physical and logical access; one, two or three factors for controlled, limited and exclusion areas.",
+      ],
+      pitfalls: [
+        "Encryption is logical security, not physical security; a biometric access system, on the other hand, is physical, because it controls who gets into the building.",
+        "Infrastructure security is another name for physical security; corporate and facilities security are other names for premises security.",
+        "Power problems and EMI are technical threats, not environmental threats, even though a lightning strike can cause an overvoltage.",
+        "Low humidity causes static electricity; high humidity causes corrosion and condensation; thermal shock comes from turning on equipment that is too cold.",
+        "Eavesdropping counts as theft; misuse is when authorized users use the resources improperly, or unauthorized people use them at all.",
+      ],
+    },
+  },
 };

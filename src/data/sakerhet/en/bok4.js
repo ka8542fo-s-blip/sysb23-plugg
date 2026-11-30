@@ -150,4 +150,26 @@ The book's example is a movie streaming service with age ratings. RBAC needs rol
 
 **Identity federation** lets an organization trust identities, attributes and credentials that another organization has issued. A **trust framework** functions as a certification program: the party that accepts an identity (the **relying party**) can trust the policies of the party that issued it (the **identity service provider**), and vice versa. **OpenID** is an example, where the user signs on to many websites with a single account at an identity provider.
 `,
+  boxes: {
+    "bok4-access": {
+      keyPoints: [
+        "The basic elements: subject (the one requesting access), object (the resource) and access right (the way it may be used).",
+        "Three classes of subject: owner, group and world, where world gets the least access.",
+        "DAC: based on identity; whoever holds a right, usually the owner, can pass it on by their own choice.",
+        "MAC: security labels are compared with clearance; the system's rules decide, not the owner.",
+        "RBAC: access rights are attached to roles, and users are assigned to roles; the entities are user, role, permission and session.",
+        "ABAC: rules that evaluate attributes of the subject, the object and the environment.",
+        "ACL and capability ticket: the matrix by column (who may access an object) and by row (what a user may access), respectively.",
+        "Bell-LaPadula: no read up and no write down protect confidentiality.",
+        "Role constraints: mutually exclusive roles, cardinality and prerequisite roles.",
+      ],
+      pitfalls: [
+        "In DAC, the owner decides; in MAC, the system decides based on labels and clearance.",
+        "An ACL starts from the object (the column), a capability ticket from the user (the row).",
+        "No write down forbids writing down; writing up is allowed, but reading up is not.",
+        "Time of day and network are environment attributes in ABAC, not subject or object attributes.",
+        "Mutually exclusive roles give separation of duties; cardinality sets a maximum number; a prerequisite role requires another role first.",
+      ],
+    },
+  },
 };

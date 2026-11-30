@@ -174,4 +174,26 @@ The book concludes the chapter with a security strategy in three parts:
 2. **Mechanisms:** how does the protection do it?
 3. **Assurance:** does it really work? **Assurance** is the degree of confidence that the system enforces the policy, never a formal proof. **Evaluation** is the examination of a product or system against certain criteria.
 `,
+  boxes: {
+    "bok1-grunder": {
+      keyPoints: [
+        "Confidentiality: data confidentiality and privacy, where privacy means that individuals control what is collected and disclosed about them.",
+        "Integrity: data integrity (data are changed only in an authorized manner) and system integrity (the system works free from unauthorized manipulation).",
+        "Accountability: every action can be traced to the entity that performed it, which requires logging.",
+        "FIPS 199: three levels, low (limited), moderate (serious) and high (severe or catastrophic).",
+        "RFC 4949: unauthorized disclosure threatens confidentiality, deception integrity, disruption availability or system integrity, usurpation system integrity.",
+        "Passive attack: release of message contents and traffic analysis; hard to detect, prevented with encryption.",
+        "Active attack: replay, masquerade, modification of messages and denial of service; hard to prevent, so they are detected instead.",
+        "Fail-safe defaults: the default is no access; access requires explicit permission.",
+        "Attack surface and attack tree: the surface shows where the system can be attacked, the tree how an attack goal can be reached.",
+      ],
+      pitfalls: [
+        "Privacy belongs to confidentiality, not to integrity or an objective of its own.",
+        "Traffic analysis is passive even though the contents are encrypted; replay is active even though it starts with eavesdropping.",
+        "Passive attacks are prevented, active ones are detected and recovered from, not the other way around.",
+        "Deception is the consequence; masquerade, falsification and repudiation are the threat actions that lead to it.",
+        "FIPS 199 has three levels (low, moderate, high), not the lecture's six-step consequence scale with Major and Catastrophic.",
+      ],
+    },
+  },
 };

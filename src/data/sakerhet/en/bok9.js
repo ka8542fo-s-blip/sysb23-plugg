@@ -137,4 +137,26 @@ A NIPS blocks traffic as a firewall does, but decides when to block with the sam
 
 **Unified threat management (UTM).** Many separate products (firewall, IDS, IPS, VPN, antivirus, antispam) are complicated to manage, and devices in sequence make the traffic slower. A UTM replaces them with a single device, which must at least be able to do firewall filtering, intrusion detection and prevention, and antivirus. The major drawback is performance. The difference from a firewall is that the firewall is only one of the functions of the UTM.
 `,
+  boxes: {
+    "bok9-firewall": {
+      keyPoints: [
+        "Firewall: a boundary between security domains, within and between organizations, with a single choke point.",
+        "Three design goals: all traffic passes through the firewall, only authorized traffic is let through, the firewall itself is immune to penetration.",
+        "Limitations: does not protect against traffic that bypasses it, not fully against insiders, not against insecure wireless networks or infected laptops.",
+        "Packet filter versus stateful inspection: the packet filter judges each packet in isolation, the stateful firewall also keeps track of established TCP connections.",
+        "Application-level gateway: a proxy that relays application traffic and can turn off features; more secure but needs more processing.",
+        "Circuit-level gateway: two TCP connections, relaying data without examining the contents.",
+        "Virtual firewall: filters the traffic between virtual systems without it having to be routed out to a physical firewall.",
+        "DMZ: the zone between the external and internal firewall, for web, e-mail and DNS servers.",
+        "IPS: an IDS that also attempts to block; host-based, network-based or distributed/hybrid.",
+      ],
+      pitfalls: [
+        "A firewall protects against unauthorized access from outside, not against insiders or malware that is already inside.",
+        "Stateful inspection adds a table of connections; it is the application-level gateway that examines application data.",
+        "Both the application-level and the circuit-level gateway split the connection in two, but only the application-level gateway examines the contents.",
+        "An IDS detects and raises an alert; an IPS also attempts to stop the attack.",
+        "A virtual firewall means that the traffic between virtual machines does not have to be sent out to a physical firewall, not the other way around.",
+      ],
+    },
+  },
 };

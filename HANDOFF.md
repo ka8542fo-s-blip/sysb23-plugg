@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 825 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-30.
+- **Test:** `npm test` = 845 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-30.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -1095,11 +1095,14 @@ commit 36eb36f–55059a1.)
   sammanfattningens och kapitlens `title`, `lead` och `body` (med
   tabeller), kompendiets intro (`readingIntro`, lästiden på engelska) och
   tentainfo-rutan (`examNote`). KnowledgeHub använder det för översikten,
-  kapitelvyn och sökningens kapiteldel. Etiketter, kapitlens `label`,
-  "Kärnan i korthet" och "Se upp för" (ämnenas keyPoints och pitfalls),
-  Begrepp och Ordlistan är svenska.
+  kapitelvyn och sökningens kapiteldel. Sedan 30 nov (Kaspers önskan)
+  också rutorna under kapitlet: på engelska heter de Key points och Watch
+  out for och visar kapitlets `boxes` (`{ [ämnesId]: { keyPoints,
+  pitfalls } }`, samma punkter i samma ordning som ämnets svenska;
+  ChapterView). Etiketter, kapitlens `label`, Begrepp (som visar samma
+  ämnens keyPoints och pitfalls) och Ordlistan är svenska.
 - **Texterna** ligger i `src/data/sakerhet/en/`, en fil per kapitel
-  (`fo1.js`, `bok4.js` …) med `chapter = { id, title, lead, body }`;
+  (`fo1.js`, `bok4.js` …) med `chapter = { id, title, lead, body, boxes }`;
   `summary.js` har också `intro` och `examNote`. `en/index.js` samlar dem.
 - **Ankarna:** en engelsk rubrik bär den svenska rubrikens id som markör,
   `## The core {#kärnan}` (`headingId` i compendiumAnchor.js), och
@@ -1110,8 +1113,8 @@ commit 36eb36f–55059a1.)
   kapiteltext). Engelska: amerikansk engelska, Edges neurala röster Ava,
   Andrew, Emma och Brian först (`lib/ttsVoices.js`), sedan förbättrade och
   beprövade lokala röster (Samantha …), Googles nätverksröst sist; macOS
-  skämtröster (Albert, Bubblor …) aldrig. "Kärnan i korthet" läses på
-  svenska. Förgenererat ljud bara för svenska stycken.
+  skämtröster (Albert, Bubblor …) aldrig. Rutorna under kapitlet läses på
+  kapitlets språk. Förgenererat ljud bara för svenska stycken.
 - **Översättningen** gjordes kapitel för kapitel av underagenter med
   originalformuleringarna ur bilderna och boken, och granskades av en
   annan underagent (bokkapitlen) eller av Claude (sammanfattningen och
@@ -1124,9 +1127,12 @@ commit 36eb36f–55059a1.)
 - **Testet** `scripts/sakerhet-engelska.test.mjs` jämför varje engelsk fil
   med den svenska: samma ankare, rubriker, stycken, punkter och
   tabellrader, samma tal (medvetna avvikelser i `NUMBER_EXCEPTIONS`), inga
-  svenska rester, och att hela kompendiet och inget annat finns.
+  svenska rester, och att hela kompendiet och inget annat finns. Rutorna:
+  samma ämnen, samma antal punkter, ledordet före kolon där det svenska
+  har ett (som LeadIn fetar), samma tal och ingen svenska.
   `course-language.test.mjs` testar mekanismen.
-- **Ändras en svensk kapiteltext** ska den engelska ändras i samma commit;
+- **Ändras en svensk kapiteltext eller ett ämnes keyPoints/pitfalls** ska
+  den engelska ändras i samma commit;
   testet fångar ändrade ankare, block, tabellrader och tal, men inte en
   ändrad mening.
 - **En annan delkurs** får ett engelskt kompendium med en `en/`-mapp i

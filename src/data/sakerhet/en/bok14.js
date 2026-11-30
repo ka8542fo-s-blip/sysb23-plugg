@@ -160,4 +160,26 @@ The book's fictional mining company has connected the control systems for its mi
 - Even so, management put SCADA first, because an attack could cost lives. **The priority is management's decision.**
 - The risk to e-mail was shared with the parent company's IT group, which manages the mail gateway.
 `,
+  boxes: {
+    "bok14-riskhantering": {
+      keyPoints: [
+        "IT security management: a cyclical process that determines what assets must be protected, how they are threatened and what can be done about it.",
+        "Plan-Do-Check-Act: plan, implement the risk treatment, monitor and improve, then start again.",
+        "ISO 27000 series: 27001 sets out the requirements for an ISMS, 27002 is a code of practice with controls, 27005 covers risk management.",
+        "Objectives, strategies and policy: what should be achieved, how it will be met and what needs to be done.",
+        "Four approaches: baseline, informal, detailed risk analysis and combined; combined is the most cost-effective for most organizations (ISO 13335).",
+        "Detailed risk analysis: context and assets, threats and vulnerabilities, analysis of the risk, evaluation and treatment.",
+        "Likelihood and consequence: five steps from Rare to Almost Certain and six from Insignificant to Doomsday give the level of risk Extreme, High, Medium or Low.",
+        "Risk register: asset, threat and vulnerability, existing controls, likelihood, consequence, level of risk and priority.",
+        "Risk treatment: acceptance, avoidance, transfer, reduce consequence and reduce likelihood.",
+      ],
+      pitfalls: [
+        "Detailed Risk Approach (Lecture 2) and detailed risk analysis (the book) are the same thing, but the approach recommended for most organizations is combined.",
+        "Likelihood is assessed by the risk analyst; consequence by the asset owners and management.",
+        "Backup and a disaster recovery plan reduce the consequences (reduce consequence); firewalls and password rules reduce the likelihood (reduce likelihood).",
+        "Insurance is risk transfer, not risk acceptance; not proceeding with the system at all is risk avoidance.",
+        "The five risk treatment alternatives are not the countermeasure matrix (deterrence, prevention, detection, remedies).",
+      ],
+    },
+  },
 };

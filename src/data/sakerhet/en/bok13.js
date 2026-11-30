@@ -163,4 +163,26 @@ ITU-T Recommendation Y.2066 sums up the security requirements: communication sec
 
 Cisco's IoT security framework regards the devices at the edge as the most vulnerable part: they are often not in a physically secure environment and must function for years. For wireless sensor networks there is **MiniSec**, an open-source security module that provides confidentiality, authentication and replay protection with low energy consumption.
 `,
+  boxes: {
+    "bok13-moln": {
+      keyPoints: [
+        "The five essential characteristics according to NIST are broad network access, rapid elasticity, measured service, on-demand self-service and resource pooling.",
+        "The service models: in SaaS the customer uses ready-made applications, in PaaS it runs its own applications on the provider's platform, in IaaS it manages operating systems and applications.",
+        "Shared responsibility: the customer has application-level security, the provider physical security, and the layers in between are shared; the customer keeps accountability for its policies.",
+        "The deployment models: public (everyone), private (one organization), community (several with similar requirements) and hybrid (separate clouds bound together).",
+        "The CSA's cloud-specific threats are abuse of cloud computing, insecure interfaces and APIs, malicious insiders, shared technology issues, data loss or leakage, account or service hijacking and unknown risk profile.",
+        "Data protection at rest: the ideal is for the customer to encrypt and for the provider never to get the key.",
+        "SecaaS: security services such as IAM, DLP, SIEM and intrusion management, delivered via the cloud as part of SaaS.",
+        "The four levels of IoT are edge (devices and gateways), fog (processing close to the sensors), core (the backbone network) and cloud.",
+        "Patching vulnerability: IoT devices are full of vulnerabilities, but there is no good way to patch them.",
+      ],
+      pitfalls: [
+        "In IaaS the customer manages the operating system; in PaaS the provider also handles the run-time environment, and the customer only its own applications.",
+        "A community cloud is shared by several organizations with similar requirements; a hybrid cloud is several separate clouds bound together.",
+        "The customer loses control in the cloud, but not accountability for its security and privacy policies.",
+        "Fog processes data close to the sensors; edge is the devices themselves and the gateways, even though fog is sometimes called the edge computing level.",
+        "The CSA's list covers threats that are specific to the cloud; general threats such as phishing and lost USB sticks are not on it.",
+      ],
+    },
+  },
 };

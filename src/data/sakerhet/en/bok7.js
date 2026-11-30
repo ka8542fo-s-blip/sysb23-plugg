@@ -128,4 +128,26 @@ Once the attack is detected:
 4. **Move if the filters are not enough:** switch to backup servers or set up new servers at a new site with new addresses.
 5. **Learn from the incident** and improve security.
 `,
+  boxes: {
+    "bok7-dos": {
+      keyPoints: [
+        "Denial of service (DoS): targets availability by exhausting a resource that the service needs.",
+        "Three kinds of resources: network bandwidth, system resources and application resources.",
+        "Flooding attack: more traffic than the link to the target can handle, often ICMP, UDP or SYN packets.",
+        "Source address spoofing: a forged source address hides the attacker; the replies are scattered as backscatter traffic.",
+        "DDoS: many zombies in a botnet, controlled through handlers, attack at once.",
+        "Reflection attack: ordinary servers reply to the target's forged address.",
+        "Amplification attack: each request produces many replies, or in DNS amplification one much larger reply.",
+        "Flash crowd (slashdotted): legitimate overload after a lot of publicity, not an attack.",
+        "The four lines of defense: prevention, detection and filtering, traceback and reaction.",
+      ],
+      pitfalls: [
+        "DoS targets availability; no data is leaked (confidentiality) or changed (integrity).",
+        "In DDoS, the intermediaries run the attacker's programs (zombies); in reflection and amplification, they are ordinary servers that work normally.",
+        "Reflection gives one reply per request; amplification gives many replies, or one much larger reply.",
+        "Reflection attacks produce no backscatter and require spoofing; flooding and DDoS can succeed with real addresses.",
+        "A flash crowd is legitimate traffic, not a DDoS attack, even though the result is the same.",
+      ],
+    },
+  },
 };

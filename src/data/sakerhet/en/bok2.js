@@ -148,4 +148,26 @@ Data sent over networks is often encrypted, but stored data (**data at rest**) i
 
 Lecture 2 covers the same point in the data encryption part of the security policy: sensitive data is protected at rest and in transit, with hardware security modules (HSM) for the keys. In the data center model, encryption and HSM belong to the data layer.
 `,
+  boxes: {
+    "bok2-krypto": {
+      keyPoints: [
+        "Symmetric encryption: one secret key that the sender and the receiver share; requires a strong algorithm and secure handling of the key.",
+        "Cryptanalysis and brute force: exploiting the characteristics of the algorithm and trying every key, respectively.",
+        "Block cipher and stream cipher: fixed-size blocks (DES, AES) versus a stream, usually one byte at a time.",
+        "Message authentication code (MAC): a code calculated from the message and a shared secret key; shows that the message is unaltered and authentic.",
+        "Hash function: a fixed-length fingerprint without a key; must be one-way, weak and strong collision resistant.",
+        "Public-key encryption: the public key encrypts for its owner, and only the owner has the private key.",
+        "Digital signature: created with the sender's private key, verified with the public key; provides no confidentiality.",
+        "Public-key certificate: a CA signs a public key together with the owner's ID.",
+        "Digital envelope: the message is encrypted with a one-time key, which is encrypted with the receiver's public key.",
+      ],
+      pitfalls: [
+        "For confidentiality, you encrypt with the receiver's public key; for a signature, the sender signs with their private key and the receiver verifies with the public key.",
+        "A secret key is the shared key in symmetric encryption; a private key is the secret half of a key pair.",
+        "MAC here means message authentication code, not mandatory access control.",
+        "Weak collision resistance starts from a given message; strong collision resistance applies to any pair at all.",
+        "A digital signature provides integrity and shows who the sender is, but does not protect against eavesdropping.",
+      ],
+    },
+  },
 };

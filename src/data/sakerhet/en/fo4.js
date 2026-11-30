@@ -111,4 +111,29 @@ The slides lend themselves to questions like these: which era goes with which ev
 
 It is uncertain whether the lecture is part of the written exam. The syllabus has a separate module, Responsible business development (Ansvarsfull verksamhetsutveckling, 1 credit, seminar), which started the same day, and the teacher did not mention ethics among the focus topics. Canvas still places the lecture as the "Fourth Lecture" in the same module as the others. The practice exam in the Exam tab therefore draws at most one question from it.
 `,
+  boxes: {
+    etik: {
+      keyPoints: [
+        "Digital ethics: the relationship between technology and ethics, and the impact of technology on human rights such as privacy (social justice).",
+        "The history: 1940s–1960s cybernetics (Wiener), 1970s–1980s ACM Code of Ethics, 1990s cyber ethics, 2000s surveillance capitalism and consent, 2010s–present AI ethics.",
+        "Shift in ethical inquiry: from whether something can be built to what moral and societal consequences it has.",
+        "The cases: Cambridge Analytica (consent, democracy), Amanda Todd (cyberbullying, anonymity), COMPAS (bias, explainability), deepfakes (truth, manipulation), ChatGPT (misinformation), autonomous vehicles (who is responsible).",
+        "Transparency (explainable AI): stakeholders can understand how algorithms make decisions.",
+        "Fairness & non-discrimination: algorithms that do not propagate bias; this requires scrutiny of the training data.",
+        "Privacy by design: data protection from the outset and at every stage.",
+        "Accountability & auditability: responsibility for AI systems, review of the decisions and the possibility of redress.",
+        "EU AI Act: risk-based regulation with risk levels and stricter requirements for high-risk systems.",
+        "OECD AI Principles: for governments and organizations; inclusive growth, sustainable development, well-being and international cooperation.",
+        "IEEE Ethically Aligned Design: guidelines for the technologists; human well-being and societal values.",
+        "AREA: Anticipate (the impacts), Reflect (values and assumptions), Engage (the stakeholders), Act (the actions).",
+      ],
+      pitfalls: [
+        "The EU AI Act is the EU's regulation with risk levels; the OECD principles are aimed at governments and organizations (international cooperation); IEEE is aimed at the technologists themselves.",
+        "The AREA steps: Reflect is about values and assumptions, Engage about the stakeholders and diverse voices. Anticipate is the impacts, Act the actions.",
+        "Cambridge Analytica is about consent and democracy, COMPAS about bias and explainability, deepfakes about truth and manipulation, Amanda Todd about cyberbullying and anonymity.",
+        "Privacy by design builds data protection in from the outset; accountability & auditability is about who is responsible and whether the decisions can be reviewed and appealed afterwards.",
+        "The key idea is not that technology should be stopped, but that its consequences should be assessed, not just whether it can be built.",
+      ],
+    },
+  },
 };

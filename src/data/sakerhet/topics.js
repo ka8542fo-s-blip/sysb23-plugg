@@ -5,6 +5,8 @@
 // Kärnpunkternas form: ett begrepp per punkt, "Begrepp: förklaring".
 // Fallgroparna är de förväxlingar distraktorerna i Öva bygger på.
 // Bokkapitlens ämnen ligger i bok/<id>.js och läggs till sist.
+// Punkterna finns också på engelska i kompendiet (en/<kapitel>.js, `boxes`):
+// ändras en punkt här eller i bok/<id>.js ändras den engelska i samma commit.
 import { BOOK_CHAPTERS } from "./bok/index.js";
 
 const lectureTopics = [

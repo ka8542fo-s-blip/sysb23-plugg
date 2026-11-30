@@ -193,4 +193,28 @@ So encryption is a control in the data layer, not a physical control. That was t
 
 "The New Mantra": *Live a completely open and transparent life, without secrets. But don't tell anyone.* The irony sums up the lecture: a life entirely without secrets cannot be combined with protecting yourself.
 `,
+  boxes: {
+    "risk-privacy": {
+      keyPoints: [
+        "The four steps of risk assessment: asset identification, threat modeling, vulnerability evaluation, mitigation strategy.",
+        "Schneier: security is a feeling vs. security is a reality; attack and defense keep driving each other forward (evolutionary trust).",
+        "Introna (1997), privacy: no access to the person, control over personal information, freedom from scrutiny by others.",
+        "Acquisti et al. (2022): offline our senses protect our privacy, online they do not help.",
+        "ATS: an automatic risk score for travelers, confidential and nearly impossible to challenge.",
+        "The Hack Apocalyps: cybercrime would be the world's third largest economy, after the U.S. and China.",
+        "The three parts of the security policy: access management (MFA, RBAC), data encryption, incident response.",
+        "Countermeasure matrix (Straub & Welke): deterrence, prevention, detection, remedies.",
+        "The consequence scale: 1 Insignificant, 2 Minor, 3 Moderate, 4 Major, 5 Catastrophic, 6 Doomsday.",
+        "The data center security model: data, network, physical and site security.",
+        "Zero trust, from the outside in: perimeter, network, endpoint, application, data, critical assets.",
+      ],
+      pitfalls: [
+        "Encryption is a control in the data layer, not a physical control.",
+        "Mantrap entries and fencing are site security on the slide; biometric scanners and server cages are physical security. The book's four-layer model (chapter 5) puts the mantrap under physical security, that is, the data center itself.",
+        "NIS2 is EU legislation; ISO 27005 and ISO 31000 are standards for risk management.",
+        "Detection and Analysis comes first in incident response, before containment, eradication and recovery. NIST (SP 800-61 rev. 2) also has Preparation, which is done before an incident happens. The slide and the exam count Detection and Analysis as the first step of the handling itself.",
+        "Viruses in Excel files are macro viruses in the book, even though the slide calls them file infectors.",
+      ],
+    },
+  },
 };

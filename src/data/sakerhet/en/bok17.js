@@ -148,4 +148,26 @@ According to NIST, an incident response capability gives four benefits: you resp
 
 **The same order as in Lecture 2.** There, **Detection and Analysis** is the first step, followed by containment, eradication and recovery. That Detection and Analysis comes first was the answer to one of last year's exam questions. The book does not use those terms, but there too detection comes first, and the four tasks of the CSIRT follow roughly the same order: detecting, limiting the damage, mitigating the weakness and restoring. {#samma-ordning}
 `,
+  boxes: {
+    "bok17-personal": {
+      keyPoints: [
+        "Insiders: most serious computer crimes are committed by someone who has, or has recently had, legitimate access.",
+        "Security awareness: for all employees; focuses attention (what) and works in the short term.",
+        "Training: teaches skills (how) to those who use IT or have a functional role in IT systems.",
+        "Education and certification: for those with specific security responsibilities; provides understanding (why) in the long term.",
+        "Hiring: background checks, confidentiality agreements and job descriptions that state security responsibilities.",
+        "During employment: least privilege, separation of duties, dual operator policy and mandatory vacations.",
+        "Termination of employment: all access rights are removed and all equipment is returned.",
+        "Acceptable use policy (AUP): how employees may use the organization's assets, including e-mail and social media.",
+        "CSIRT: detects, sorts (triage), responds to and documents incidents; detection comes first.",
+      ],
+      pitfalls: [
+        "Awareness focuses attention and applies to everyone; training teaches skills for a role; education provides understanding and is for security specialists.",
+        "Separation of duties separates those who check from those who could misuse; dual operator policy requires two people for a task; least privilege is about how much access each person gets.",
+        "Background checks and confidentiality agreements belong to hiring; removing access rights belongs to the termination of employment.",
+        "Triage sorts and prioritizes incoming reports; it is neither the detection itself nor the response.",
+        "Incident handling starts when the incident is detected; documentation and feedback into the risk assessment come last.",
+      ],
+    },
+  },
 };

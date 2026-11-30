@@ -148,4 +148,27 @@ The book describes the same four layers as the data center security model in Lec
 | **3** {#tier-3} | multiple paths for power and cooling, but only one active; planned maintenance without disruption, but unplanned events still cause disruption | 99.982% / 1.6 hours |
 | **4** | multiple active paths; planned activity causes no disruption, and the facility can sustain at least one worst-case unplanned event | 99.995% / 0.4 hours |
 `,
+  boxes: {
+    "bok5-databas": {
+      keyPoints: [
+        "Inband attack: the result comes back in the same channel and is shown on the page; the types are tautology, end-of-line comment and piggybacked queries.",
+        "Inferential attack: no data is transferred; the attacker infers the data from how the server behaves.",
+        "Out-of-band attack: data is retrieved through a different channel, for example an e-mail.",
+        "Blind SQL injection: true/false questions reveal data even when no error messages are shown.",
+        "SQLi countermeasures: defensive coding (including parameterized query insertion), detection and run-time prevention.",
+        "Cascading authorizations: rights passed on with the grant option are revoked down the chain.",
+        "Inference: conclusions about protected data drawn from the answers to authorized queries, through an inference channel.",
+        "Database encryption: the last line of defense; the disadvantages are key management and inflexibility.",
+        "TIA-942: four tiers, from 99.671% (tier 1) to 99.995% (tier 4) availability.",
+      ],
+      pitfalls: [
+        "Blind SQL injection injects code; inference draws conclusions from authorized queries without any injection.",
+        "Inband shows the result on the page, out-of-band sends it through a different channel, and inferential transfers no data at all.",
+        "Illegal queries leak through descriptive error messages; blind SQL injection works without error messages.",
+        "Prepared statements prevent input from changing the query; encryption, backups and logging do not.",
+        "Tier 3 handles planned maintenance without disruption, but not unplanned events; only tier 4 handles those.",
+        "The mantrap belongs to physical security in the book's four-layer model, that is, the data center itself, but to site security on the slide in Lecture 2.",
+      ],
+    },
+  },
 };

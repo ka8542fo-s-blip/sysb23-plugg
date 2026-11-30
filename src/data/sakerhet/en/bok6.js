@@ -159,4 +159,26 @@ Protection can be located in three places: on each computer (host-based anti-vir
 | 3. Activity traps | what the program does, not what it looks like |
 | 4. Full-featured protection | several techniques combined, plus access control |
 `,
+  boxes: {
+    "bok6-malware": {
+      keyPoints: [
+        "Three propagation mechanisms: infected content (viruses), vulnerability exploit (worms), social engineering (spam, Trojans).",
+        "Four kinds of payload: system corruption (including ransomware), attack agent (bots), information theft, stealthing (backdoors, rootkits).",
+        "The three parts of a virus: infection mechanism, trigger and payload.",
+        "The four phases of a virus: dormant, propagation, triggering and execution; worms have the same ones.",
+        "Viruses by target: boot sector infector, file infector, macro virus and multipartite virus.",
+        "Polymorphic versus metamorphic: a new bit pattern but the same behavior, or completely rewritten code that can behave differently.",
+        "Worm: an independent program that seeks out new machines to infect on its own.",
+        "Zero-day exploit: exploits a vulnerability that is unknown until the attack starts.",
+        "APT: advanced (carefully selected tools), persistent (with determination over a long period), threat (organized, well-funded attackers).",
+      ],
+      pitfalls: [
+        "Viruses in documents such as Excel files are macro viruses in the book, not file infectors, even though the slide in Lecture 2 says so.",
+        "A virus needs a host program and spreads when someone runs it; a worm seeks out new machines itself; a bot is controlled from a C&C server.",
+        "Polymorphic changes its bit pattern but does the same thing; metamorphic rewrites itself completely and can change its behavior; encrypted encrypts itself with a new key for each copy.",
+        "Persistent in APT means determined attacks over a long period; a persistent rootkit is one that activates each time the system boots.",
+        "Phishing goes out widely to many, often via botnets; spear-phishing is tailored to carefully researched recipients.",
+      ],
+    },
+  },
 };

@@ -143,4 +143,25 @@ A cloud assessment tests three things:
 - **secrets:** are keys, tokens and passwords exposed, or are they long-lived
 - **configuration and detection:** are services exposed, and would suspicious activity be noticed
 `,
+  boxes: {
+    offensiv: {
+      keyPoints: [
+        "NIST's six functions are Govern (in the center), Identify, Protect, Detect, Respond and Recover.",
+        "Offensive activities: threat modeling (Identify), pentesting (Protect), purple team (Detect), tabletop (Recover), red team (all of them).",
+        "The goal of a pentest: find weaknesses that can actually be exploited before attackers do.",
+        "The eight steps of an attack: external reconnaissance, resource development, initial access, persistence, internal reconnaissance, privilege escalation, lateral movement, actions on objectives.",
+        "Broken access control: check permissions on the server, for every request.",
+        "SQL injection: prepared statements and an allowlist for input.",
+        "XSS: validate input and encode output.",
+        "Active Directory: manages users, devices, groups and permissions with centralized authentication.",
+        "The cloud: cloud security is identity security.",
+      ],
+      pitfalls: [
+        "A pentest finds vulnerabilities that can be exploited; it does not fix them and does not measure performance.",
+        "Purple team belongs to Detect, tabletop to Recover, threat modeling to Identify.",
+        "Buffer overflow is a memory error in programs, not one of the common web vulnerabilities.",
+        "Persistence is keeping access; privilege escalation is gaining more.",
+      ],
+    },
+  },
 };

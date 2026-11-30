@@ -142,4 +142,26 @@ A honeypot has no production value, so no authorized user has any reason to use 
 
 Outside the external firewall, the honeypot does not increase the risk for the internal network, but it can hardly catch insiders. Inside the internal network, it catches internal attacks, but a compromised honeypot can then attack other internal systems. It can also be placed in the DMZ.
 `,
+  boxes: {
+    "bok8-ids": {
+      keyPoints: [
+        "Security intrusion: an unauthorized act of bypassing the security mechanisms of a system; intrusion detection is the function that looks for such acts.",
+        "Intrusion detection system (IDS): sensors, analyzers and a user interface; detects and raises an alert but does not stop the attack, which is what an IPS does.",
+        "HIDS, NIDS and distributed/hybrid IDS: a single host, the traffic in the network, or data from both combined in a central analyzer.",
+        "False positive and false negative: a false alarm that flags an authorized user, and an intruder who is not detected, respectively.",
+        "Base-rate fallacy: when intrusions are few compared with legitimate use, the false alarm rate becomes high.",
+        "Anomaly detection: compares with a model of normal behavior; can detect zero-day attacks but gives many false alarms.",
+        "Signature/heuristic detection: compares with known patterns and rules; fast and cheap but detects only known attacks.",
+        "Inline and passive sensor: the inline sensor sits in the traffic flow and can block, the passive one sees a copy.",
+        "Honeypot: a decoy with no production value; low-interaction emulates services, high-interaction is a real system.",
+      ],
+      pitfalls: [
+        "An IDS detects and raises an alert; it is an IPS, or an inline sensor, that can stop the traffic.",
+        "A false positive is a false alarm that flags an authorized user; a false negative is an intruder who is not detected.",
+        "It is anomaly detection that can detect zero-day attacks; signature/heuristic detection requires the attack to be known already.",
+        "A HIDS can detect both internal and external intrusions; a NIDS at the perimeter mainly sees attacks from outside.",
+        "A low-interaction honeypot emulates services; it is a high-interaction honeypot that is a real system and, if compromised, can be used to attack other systems.",
+      ],
+    },
+  },
 };

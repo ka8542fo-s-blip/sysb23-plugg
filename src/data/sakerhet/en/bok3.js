@@ -164,4 +164,26 @@ To counter this, a **challenge-response protocol** is used:
 
 The password is never sent, and because each login gets a new nonce, a captured response cannot be reused.
 `,
+  boxes: {
+    "bok3-autentisering": {
+      keyPoints: [
+        "User ID and password: the ID says who the user claims to be, and the password confirms it.",
+        "Four means of authentication: something you know, possess (token), are (static biometrics) and do (dynamic biometrics).",
+        "Multifactor authentication: two or more factors from different categories, for example a smart card and a fingerprint.",
+        "Password threats: offline dictionary (stolen file), specific account (one account), popular password (many accounts) and workstation hijacking.",
+        "Salt: identical passwords get different hash values, and offline dictionary attacks and rainbow tables become much more difficult.",
+        "Password selection strategies: user education, computer-generated passwords, reactive checking and complex password policy.",
+        "Memory card and smart card: a memory card can only store data, while a smart card has a processor and can process data.",
+        "Verification and identification: verification compares against the claimed user's template, identification against all templates.",
+        "The threshold in biometrics: if it is raised, the false match rate falls and the false nonmatch rate rises, and vice versa.",
+      ],
+      pitfalls: [
+        "A password plus a security question is not MFA: both are something you know. The factors must come from different categories.",
+        "A specific account attack tries many passwords against one account; a popular password attack tries one common password against many accounts.",
+        "It is the smart card that has a processor and can process data; a memory card can only store data.",
+        "In verification, the user states who they are; in identification, they do not, and the system searches among all the templates.",
+        "A higher threshold gives fewer false matches but more false nonmatches; moving the threshold cannot lower both errors.",
+      ],
+    },
+  },
 };

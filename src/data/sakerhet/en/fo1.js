@@ -85,4 +85,23 @@ The CIA triad is the core concept of the course and comes back throughout the re
 
 The lecture ends with Kandinsky's painting *Composition VIII* (1923) and the call to "Tackle the Challenges". The intertwined shapes of the painting stand for the challenges: security involves technology, society, the economy and ethics at the same time, and must be handled as a whole.
 `,
+  boxes: {
+    digitalt: {
+      keyPoints: [
+        "Castells' three changes: the networked society, informational capitalism and the Internet as a new culture.",
+        "The rising challenges: information overload (Dean & Webb), surveillance capitalism (Zuboff), cyber attacks (Siponen) and autonomous AI agents.",
+        "Costliest industry per data breach: Healthcare, $6.64 million on average.",
+        "Cost of cybercrime: $10.5 trillion in 2025, $15.63 trillion by 2029.",
+        "Internet users: 6.15 billion, 73.9% of the population.",
+        "The CIA triad (Wylder 2004): confidentiality, integrity and availability.",
+        "Composition VIII: the challenges are intertwined and must be handled as a whole.",
+      ],
+      pitfalls: [
+        "A trillion is a thousand billion: $10.5 trillion is not $10.5 billion.",
+        "The world economy is given in euros, the cost of cybercrime in dollars.",
+        "Only Healthcare has a figure on the slide; the other industries are distractors.",
+        "Surveillance capitalism comes from Zuboff, information overload from Dean & Webb, cyber attacks from Siponen.",
+      ],
+    },
+  },
 };

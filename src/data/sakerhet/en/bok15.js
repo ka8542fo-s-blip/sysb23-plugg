@@ -159,4 +159,26 @@ Changes can result from, for example, user requests, new threats or patches from
 
 In a formal process, every change is documented and tested before it is implemented, and the related documentation is updated.
 `,
+  boxes: {
+    "bok15-kontroller": {
+      keyPoints: [
+        "Security control: a measure that reduces risk by preventing a security violation, limiting the harm or discovering and reporting it; also called safeguard or countermeasure.",
+        "Management controls: policies, planning, guidelines and standards that influence the selection of other controls.",
+        "Operational controls: procedures carried out mainly by people, for example training and incident handling.",
+        "Technical controls: security capabilities in hardware and software, for example access control and logging.",
+        "The functions: supportive (a foundation other controls build on), preventative (prevent breaches) and detection and recovery (warn and restore).",
+        "Residual risk: the risk that remains once the selected controls are in place; management chooses an acceptable level after a cost-benefit analysis.",
+        "IT security plan: what will be done, with which resources, by whom and when, for each risk.",
+        "Follow-up: maintenance, security compliance, change and configuration management, and incident handling.",
+        "Change versus configuration management: one reviews a change before it is made, the other records what each system looks like and what has changed.",
+      ],
+      pitfalls: [
+        "Class and function are two different classifications: management, operational and technical are classes; supportive, preventative and detection and recovery are functions.",
+        "The book has three functions and no deterrence; the countermeasure matrix in Lecture 2 has four rows (deterrence, prevention, detection, remedies).",
+        "Operational controls are carried out by people, technical controls by hardware and software. Physical and environmental protection counts as operational in the NIST list.",
+        "Change management reviews a change before it is made; configuration management records what the systems look like and what has changed.",
+        "Security compliance is an audit checking that the security plan is followed; maintenance keeps the controls working.",
+      ],
+    },
+  },
 };

@@ -127,4 +127,26 @@ Each time a function is called, it gets a **stack frame** on the stack. The fram
 - **Heap overflow:** the buffer is on the heap, where there are no return addresses, so the attacker instead overwrites a function pointer next to the buffer.
 - **Global data area overflow:** the same idea for a buffer among the program's global variables.
 `,
+  boxes: {
+    "bok10-buffer": {
+      keyPoints: [
+        "Buffer overflow: more data is written into a buffer than it can hold, and adjacent memory is overwritten.",
+        "The cause: languages such as C without bounds checking, unsafe functions such as gets, and programmers who assume that input will be short.",
+        "The consequences: a crash (availability), corrupted data (integrity) or the attacker's own code running with the program's privileges.",
+        "Stack buffer overflow: the return address in the function's stack frame is overwritten, so that the program jumps wherever the attacker wants.",
+        "Shellcode: the attacker's machine code, which traditionally starts a shell with the privileges of the attacked program.",
+        "NOP sled: instructions that do nothing, placed before the shellcode, so that the address only has to be roughly right.",
+        "Compile-time defenses: a safe language, safe coding, safe libraries and stack protection with a canary.",
+        "Run-time defenses: nonexecutable stack and heap, address space randomization and guard pages.",
+        "Not a web vulnerability: a memory error in languages without bounds checking, not a flaw in the web application's logic like SQL injection and XSS.",
+      ],
+      pitfalls: [
+        "Buffer overflow is a memory error in programs written in languages without bounds checking, not a web vulnerability like SQL injection, XSS or broken access control.",
+        "The crash is only the simplest consequence; the dangerous one is that the attacker's code runs with the program's privileges, perhaps as root.",
+        "Stack protection with a canary is a compile-time defense; nonexecutable stack, address space randomization and guard pages are run-time defenses.",
+        "A NOP sled is the attacker's technique for not having to know the exact address, not a defense; address space randomization makes the variation too large for it.",
+        "Return to system call runs existing code and therefore gets past a nonexecutable stack; a heap overflow overwrites a function pointer, not a return address.",
+      ],
+    },
+  },
 };

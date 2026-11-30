@@ -146,4 +146,26 @@ The codes share common themes, such as the dignity of other people, honesty and 
 
 **The Rules** take a different approach: a few general rules for everyone who develops or uses a **computing artifact**, that is, any artifact that includes an executing program. Those who develop it are morally responsible for its foreseeable effects, and that responsibility is not reduced because more people are involved.
 `,
+  boxes: {
+    "bok19-juridik": {
+      keyPoints: [
+        "Computer crime: crime in which the computer is a target, a storage device or a communications tool; cybercrime refers to networks in particular.",
+        "The vicious cycle: law enforcement lacks knowledge, resources and cooperation across borders, and victims rarely report crimes.",
+        "Copyright: protects the fixed expression of an idea, not the idea; requires originality and a concrete form.",
+        "Patent: the right to exclude others from making, using, selling or importing an invention.",
+        "Trademark: protects a distinguishing mark against confusingly similar marks, but not against others making the same goods.",
+        "DMCA: a U.S. law that prohibits circumventing technological protection of copyrighted material, with exemptions such as fair use.",
+        "DRM: content provider, distributor, consumer and clearinghouse, where the clearinghouse issues the license and distributes the money.",
+        "GDPR: the EU's rules on personal data, with seven principles in Article 5, including purpose limitation and data minimization.",
+        "Codes of conduct: ACM, IEEE and AITP give the IT professions ethical rules, because computers create a new scale and new types of entities.",
+      ],
+      pitfalls: [
+        "The computer is a target when the system itself is attacked; keeping stolen data makes it a storage device, and online fraud makes it a communications tool.",
+        "Copyright protects the expression, not the idea; inventions are protected by patents.",
+        "A trademark prevents confusingly similar marks, but not others making and selling the same goods under a different mark.",
+        "In DRM, it is the clearinghouse that issues the license and pays the royalties, not the distributor.",
+        "The GDPR covers personal data; NIS2 in Lecture 2 is EU legislation on cybersecurity.",
+      ],
+    },
+  },
 };
