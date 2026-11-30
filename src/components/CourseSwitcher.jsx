@@ -11,7 +11,7 @@ function describeContent(course) {
     course.essays?.length && `${course.essays.length} ${course.essayUnit ?? "essäfrågor"}`,
     // Tentafrågor utan kapitel (Säkerhet) och hela tentor att skriva.
     course.examBank?.length && `${course.examBank.length} tentafrågor`,
-    course.choiceExams?.length && `${course.choiceExams.length} gamla tentor`,
+    course.choiceExams?.length && `${course.choiceExams.length} ${course.choiceExamUnit ?? "gamla tentor"}`,
   ].filter(Boolean);
   return parts.length ? parts.join(" · ") : "Material på väg";
 }

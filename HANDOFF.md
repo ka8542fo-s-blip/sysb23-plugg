@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 813 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-29.
+- **Test:** `npm test` = 825 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-30.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -50,7 +50,7 @@ kapitel: allt UI läser `chapter.number`.
 | strategi | komplett | 11 kapitel (kap `digital` = nr 9 ur Weavers föreläsning 1; kap9/kap10 är nr 10/11), 14 ämnen, 124 termer, 71 frågor (designregler i filens kommentar, mätskript `scripts/check-fragebank.mjs`), 4 essäer, `practiceBy: "chapter"`. Tillägg 2026-09-09 ur Weavers föreläsning 2: kapitel 2 value creation/value capture, kapitel 6 stuck in the middle + omskrivet RBV-avsnitt med VRIO och de tre imitationshindren + nya avsnitt "Dynamiska förmågor" (Teece: sensing/seizing/transforming) och "Sex sätt att nå uthållig konkurrensfördel" + omskrivet Mintzberg-avsnitt med Waters fem termer och Honda/Netflix, kapitel 8 hållbarhetens tidslinje (CSRD) och "Tre termer att hålla isär: CSR, TBL och ESG" (internt/externt är det som prövas). Sju frågor str-q67…73, sju ordlistetermer, essächecklistan för lärande organisation har de tre godtagbara perspektiven |
 | databaser | komplett mot tentan | se nedan |
 | process | aktiv (2026-09-29) | se "Processorienterad verksamhetsutveckling (BPM)" nedan |
-| sakerhet | aktiv (2026-11-13, utbyggd 22, 24 och 25 nov) | Läs (sammanfattning med lärarens poäng och fokus, tre föreläsningar, 16 bokkapitel, ordlista), Öva (tentans tre flervalsdelar: Gamla tentor, Föreläsningarna, Bokkapitlen), Essä (lärarens exempel + 6 scenarioessäer), Tenta (provtentor i årets format + förra årets tre), Uppgifter — se "Säkerhet i informationssystem" nedan |
+| sakerhet | aktiv (2026-11-13, utbyggd 22, 24 och 25 nov) | Läs (sammanfattning med lärarens poäng och fokus, tre föreläsningar, 16 bokkapitel, ordlista), Öva (tentans tre flervalsdelar: Gamla tentor, Föreläsningarna, Bokkapitlen), Essä (lärarens exempel + 9 scenarioessäer), Tenta (fem fasta provtentor i årets format, Provtenta 1 mest sannolik, 30 nov), Uppgifter — se "Säkerhet i informationssystem" nedan |
 | arkitektur | aktiv (2026-11-13) | Lärarens tre moduldokument på svenska (22 nov): Moduler (12 moduler med frågorna på sidan), Öva (136 frågor + 53 förklarakort), Statistik — se "Verksamhetsarkitektur" nedan |
 
 **Databaser** (`views: las, sql, modell, tenta, ova, statistik`; Prov medvetet borta):
@@ -1545,13 +1545,16 @@ en separat Tenta-flik, ingen växel inne i en flik.
   tentor › Ordagranna. Banken är tentans egna frågor och har inget kapitel.
 - **Tenta** (`views/ChoiceExam.jsx`, `lib/choiceExam.js`; App väljer den när
   `course.choiceExams` finns, annars DbExam): översikten har "När lönar det
-  sig att svara?" och ett kort per tenta (Inte påbörjad / Pågår / X av 100 ·
-  betyg). I en tenta: sidopanel med rutnät, Lämna in (bekräftelse med antal
-  obesvarade) och Börja om; en fråga i taget i QuestionCard med tentans
+  sig att svara?" och ett kort per tenta (Inte påbörjad / Påbörjad /
+  Inlämnad · X av 100 · betyg). I en tenta: sidopanel med rutnät, Lämna in
+  (bekräftelse med antal obesvarade) och Nollställ (bekräftelse; den enda
+  vägen att tömma en tenta); en fråga i taget i QuestionCard med tentans
   alternativordning, fritt att byta och rensa svar, 1–4 och ← →. Facit,
   poäng per fråga och förklaringar först efter inlämning. Summan golvas
-  inte (allt fel på ordinarien = −44). Sparas i `tenta:<id>` och rör aldrig
-  `tentafragor`.
+  inte. Sparas i `tenta:<id>` och rör aldrig `tentafragor`. **Sedan 30 nov
+  visar fliken de fem provtentorna** (se "Provtentor i Tenta" nedan);
+  förra årets tre tentor ligger kvar i `pastExams` för Öva och deras sparade
+  svar (`tenta:sak-ht25-*`) rörs inte.
 - **Uppgifter** (`views/Assignments.jsx`): Hugging Face Ethical Reflection
   (deadline 16 dec 2026 23:59) och Field-Based Information Security Strategy
   (deadline "Se Canvas"). Deadlinen ligger inte i schemat (bevakningen
@@ -1746,21 +1749,48 @@ push, changelog-id efter det högsta på origin.
   tentafrågan fortfarande landar rätt. Svar som står på flera tabellrader
   (till exempel objectives/strategies/policy i kap. 14) markerar den första
   raden; de andra står direkt under.
-- **Provtentor i Tenta** (`yearExam` i manifestet, `lib/yearExam.js`,
-  `views/ChoiceExam.jsx`): "Årets format" överst med lärarens poäng och
-  svarsregel och "Dra en ny provtenta", "Förra årets tentor" under. En
-  provtenta drar med ett frö 5 varianter (högst en per sak-fråga, 3 p, −1),
-  5 föreläsningsfrågor (3 p, −1) och 8 bokfrågor (5 p, −1), plus 2 av
-  övningsessäerna (15 p var), och blir en tenta i `pastExams`-form som
-  ChoiceExam rättar. Bokdelen: `focus: 7` drar 7 frågor ur
-  fokuskapitlen, högst en per kapitel, och 1 ur övriga. **Essäpoängen är
-  den egna bedömningen**: 15 × andelen ibockade checklistpunkter
-  (`essayScore`), och totalen och betyget (`yearExamResult`) räknas på
-  flerval plus essäer, med `gradeNote` under. Provtentor dragna med äldre
-  poäng får manifestets poäng när listan laddas (`withYearPoints`, känner
-  igen sektionerna på `pool` eller ordningen); svaren rörs inte. Ändras
-  poängen igen räcker det att ändra `yearExam` i manifestet.
-  Svårighetsgraden visas inte i tentan.
+- **Provtentor i Tenta (30 nov, `cc-prompt-sakerhet-nya-tentor.md`):**
+  fliken Tenta är fem fasta provtentor i årets format,
+  `data/sakerhet/provtentor/` (`index.js` bygger tentorna i
+  `pastExams`-form; frågorna i `del1.js` varianter, `del2.js`
+  föreläsningar, `del3a.js` och `del3b.js` bok). Manifestet:
+  `choiceExams` = provtentorna, `choiceExamQuestions` = deras 90 egna
+  frågor (inte i Öva; `writtenParts` letar också där), `choiceExamUnit:
+  "provtentor"` (räknare, Hem, readiness). Provtenta 1 är den mest
+  sannolika tentan, 2 den näst mest och så vidare; **bedömningen står i
+  `BEDOMNING` i `index.js`** (varianterna efter hur många av förra årets
+  tre tentor grundfrågan fanns på, lärarens nio fokusformuleringar sju per
+  tenta med det mest centrala först, föreläsning 4 högst en per tenta och
+  ingen i 1–2, tio essäer utan upprepning med lärarens exempel i 1 och
+  föreläsning 4-essän i 5). Varje tenta: 5 varianter (3 p), 5
+  föreläsningsfrågor (3 p), 8 bokfrågor (5 p, 7 ur fokuskapitlen, 1 ur ett
+  övrigt kapitel, olika per tenta) och 2 essäer (15 p), −1 för fel, 100 p.
+  Frågorna (`sak-ptN-MM`, tenta N, plats MM) skrevs 30 nov av fyra
+  underagenter mot boken och bilderna (`kursmaterial-sakerhet/`) efter en
+  platstabell, och granskades av fyra andra som inte skrev dem (en per
+  fil) mot boken, bilderna och lärarens svar. Granskningen ändrade 17
+  frågor: en dubblett mellan tentorna (RBAC-scenariot i 1 och 2), en
+  föreläsningsfråga för nära lärarens exempelfråga (bytt mot siffran för
+  generativ AI), stammar som gav bort svaret eller uteslöt en distraktor
+  (Diffie–Hellman, combined approach, brandväggens filtreringstyper),
+  distraktorer som gick att försvara (Excel-viruset, policy mot planer)
+  och förklaringar. `NOTES` i delfilerna är källkontrollen per fråga med
+  sida och rad; citaten där är förkortade till sökfraser (repot är
+  publikt). Fält utöver Övas: `exam`,
+  `part`, `chapter`, `focus` (lärarens formulering), `why` (varför den
+  troligen kommer, visas efter inlämningen) och `lengthFlag` där
+  alternativen är namn. Alternativen visas i frågans egen ordning.
+  Rättningen är som förut: `generated` gör att ChoiceExam räknar årets
+  format (`yearExamResult`, essäerna i totalen, `gradeNote`); efter
+  inlämningen poäng per del 1–4. Tidtagningen räknar tiden med tentan
+  öppen och fliken synlig (`elapsed` i `tenta:<id>`) mot 5 timmar
+  (08–13). De slumpade provtentorna och förra årets tentor visas inte
+  längre; `provtentor:sakerhet` och `tenta:sak-ht25-*` ligger kvar orörda.
+  `drawYearExam` och `withYearPoints` finns kvar i `lib/yearExam.js` med
+  sina tester men används inte av vyn; `yearExamPools`/`examPartOf` används
+  av Övas delar. Två nya essäer till provtentorna: `sak-e14` (ransomware,
+  kap. 6 och 17) och `sak-e15` (eget serverrum, kap. 16 och 9). Test:
+  `sakerhet-provtentor.test.mjs`.
 - **Invändningar mot underlaget:** RTO och pentest finns inte i boken
   (varianterna ligger i Fö2 och gästföreläsningen). Tentans formulering om
   virtual firewall står i bokens kapitel 12, inte 9; kapitel 9 har

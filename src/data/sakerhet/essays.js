@@ -5,11 +5,12 @@
 // omtentan i januari har samma upplägg och rättning.
 //
 // Essä 1 är lärarens eget exempel, ordagrant (`group: "Lärarens exempel"`).
-// De andra sju är egna övningsessäer i samma stil: fyra scenarier ur
+// De andra nio är egna övningsessäer i samma stil: fyra scenarier ur
 // lärarens förslag (molnmigrering, generativ AI, distansarbete,
 // företagsfusion), två med lärarens fokusämnen riskbedömning (kap. 14)
-// och säkerhetspolicy (kap. 14, 15 och 17), och en som förenar säkerhet
-// och etik (föreläsning 4: AI som övervakar anställda). Frågorna står på engelska, som
+// och säkerhetspolicy (kap. 14, 15 och 17), två till provtentorna (30 nov:
+// ransomware, kap. 6 och 17, och ett eget serverrum, kap. 16 och 9) och en
+// som förenar säkerhet och etik (föreläsning 4: AI som övervakar anställda). Frågorna står på engelska, som
 // lärarens exempel; checklistorna på svenska.
 //
 // Checklistorna följer lärarens krav, sex rubriker (CHECKLIST_HEADINGS):
@@ -274,6 +275,74 @@ export const essays = [
       ],
     ),
     outline: "Högst 700 ord. 1) Riskerna: delade konton, ogodkända verktyg, ingen incidentberedskap. 2) Varför: inga mål eller regler, och människorna som största risk. 3) Åtgärder: ledningens stöd, policyns tre delar, AUP och awareness. 4) Din bedömning: vad policyn ska börja med. 5) Begränsning: policy på papperet; motargument: för strikta regler." },
+  // Två scenarier som de andra inte täcker (30 nov, till provtentorna):
+  // skadlig kod och incidenter, och fysisk säkerhet med brandväggen.
+  { id: "sak-e14",
+    question: "How do you envision a company preparing for and handling a ransomware attack that encrypts its servers and threatens to publish stolen customer data, by focusing on the security perspectives and issues that might arise?",
+    context: `${OWN} Bygger på bokens kapitel 6 och 17, som läraren pekat ut, och Föreläsning 2.`,
+    checklist: checklist(
+      [
+        "Availability: krypterade servrar stoppar verksamheten, och varje timme nere kostar.",
+        "Confidentiality: angriparen har ofta kopierat data före krypteringen och hotar att publicera kunddata, och då är det också en personuppgiftsincident enligt GDPR.",
+        "Spridning i nätet: ransomware som WannaCry spreds som en mask, så en smittad dator kan nå många servrar och de backuper som är anslutna.",
+      ],
+      [
+        "Den vanligaste vägen in är människor: phishing och bilagor som lurar användaren att själv köra koden (social engineering).",
+        "Opatchade sårbarheter, ett nät utan segmentering och för breda behörigheter låter koden spridas, och backuper som är anslutna till nätet krypteras också.",
+      ],
+      [
+        "Förebygga: patcha, anti-malware, least privilege, segmentering med brandväggar, och awareness och training mot phishing.",
+        "En incidentresponsplan som är klar i förväg: Detection and Analysis, containment (isolera smittade system), eradication och recovery, och vem som fattar de svåra besluten.",
+        "Backuper off site eller offline som testas, och ett RTO som säger hur länge tjänsterna får vara nere.",
+      ],
+      [
+        "Ransomware som nyttolast av typen system corruption, och skillnaden mellan virus, mask och trojan (bokens kapitel 6).",
+        "Incidenthanteringen i boken med CSIRT, triage och dokumentation (kapitel 17), och Detection and Analysis först och RTO i Föreläsning 2.",
+        "CIA-triaden: attacken hotar både availability (krypteringen) och confidentiality (läckan).",
+      ],
+      [
+        "Du tar ställning till vad företaget ska satsa på först och motiverar det, till exempel att backuper och en övad plan avgör hur stor skadan blir.",
+        "Slutsatsen svarar på frågan: förebygga, upptäcka och återställa hänger ihop, och lärdomarna förs tillbaka till riskbedömningen.",
+      ],
+      [
+        "Begränsning: backuper återställer data men hindrar inte att stulna kunddata publiceras.",
+        "Motargument: att betala lösensumman kan verka billigare än ett långt driftstopp, men inget garanterar att nyckeln fungerar, och det uppmuntrar fler attacker.",
+      ],
+    ),
+    outline: "Högst 700 ord. 1) Riskerna: driftstopp, läckta kunddata, spridning i nätet. 2) Varför: phishing, opatchade system, ett platt nät och anslutna backuper. 3) Åtgärder: förebygga, incidentplanen, backuper och RTO. 4) Din bedömning: vad som ska komma först. 5) Begränsning: backuper stoppar inte en läcka; motargument: att betala." },
+  { id: "sak-e15",
+    question: "How do you envision a company setting up its own server room in a new office building, where the servers will store customer data and be reachable from the internet, by focusing on the security perspectives and issues that might arise?",
+    context: `${OWN} Bygger på bokens kapitel 16 och 9, som läraren pekat ut, och Föreläsning 2.`,
+    checklist: checklist(
+      [
+        "Obehörig fysisk åtkomst: stöld av servrar eller lagringsmedia, sabotage, eller någon som kopplar in sig i nätet på plats.",
+        "Miljöhot och tekniska hot: brand, vatten, värme och strömavbrott kan slå ut servrarna och ta data med sig.",
+        "Servrarna som nås från internet blir mål för nätattacker som DoS och intrång, och via dem kan angriparen nå resten av nätet.",
+      ],
+      [
+        "Fysisk säkerhet glöms lätt när fokus ligger på den logiska, och ett kontorshus har besökare, städpersonal och andra hyresgäster.",
+        "Allt på ett ställe gör platsen till en enda felpunkt: utan redundans och data off site försvinner både drift och data vid en brand.",
+      ],
+      [
+        "Skydd i lager som i föreläsningens data center security model: site security vid entréerna, physical security vid rummet med passerkort, loggning och kamera, och network och data security innanför.",
+        "Miljöskydd och reserv: brand- och vattendetektorer, automatisk släckning, klimatsensorer, UPS och reservkraft.",
+        "Nätet: de publika tjänsterna i en DMZ mellan en extern och en intern brandvägg, en IDS som larmar, och backuper på annan plats.",
+      ],
+      [
+        "Bokens tre kategorier av fysiska hot, environmental, technical och human-caused, och åtgärder som förebygger, begränsar och återställer (kapitel 16).",
+        "Brandväggens funktion och DMZ (bokens kapitel 9), och intrusion detection (kapitel 8).",
+        "Lagren i data center security model (Föreläsning 2), och CIA-triaden: fysiska hot slår framför allt mot availability, men en stulen server också mot confidentiality.",
+      ],
+      [
+        "Du tar ställning till vilka skydd som måste finnas när servrarna startar, och motiverar valet med en riskbedömning.",
+        "Slutsatsen svarar på frågan: fysisk och logisk säkerhet planeras tillsammans, till exempel med samma ID-kort för dörrar och system och central övervakning.",
+      ],
+      [
+        "Motargument: en molntjänst kan vara säkrare och billigare, eftersom mindre utrustning på plats utsätts för fysiska hot (bokens kapitel 16).",
+        "Begränsning: inga lås hjälper mot en insider med behörighet, och för krångliga rutiner gör att personalen kringgår dem.",
+      ],
+    ),
+    outline: "Högst 700 ord. 1) Riskerna: fysisk åtkomst, miljö- och strömhot, attacker mot de publika servrarna. 2) Varför: fysisk säkerhet glöms, allt på ett ställe. 3) Åtgärder: lager av fysiska kontroller, miljöskydd och reserv, DMZ, IDS och backup off site. 4) Din bedömning: vad som måste finnas från start. 5) Motargument: molnet; begränsning: insidern." },
   // Säkerhet och etik tillsammans, som i lärarens exempel (föreläsning 4).
   { id: "sak-e13",
     question: "How do you envision a company introducing AI that monitors employees' e-mail and behavior to detect insider threats, by focusing on the security and ethical perspectives and issues that might arise?",
@@ -311,6 +380,6 @@ export const essays = [
 ];
 
 export const ESSAY_INTRO = [
-  "Tentans essäfrågor är reflekterande scenariofrågor. Essä 1 är lärarens eget exempel, ordagrant. De andra sju är egna övningsessäer i samma stil, på engelska som lärarens.",
+  "Tentans essäfrågor är reflekterande scenariofrågor. Essä 1 är lärarens eget exempel, ordagrant. De andra nio är egna övningsessäer i samma stil, på engelska som lärarens.",
   "Varje essä ger upp till 15 poäng och får vara högst 700 ord. Poängen beror på hur djupt och väl argumenterat svaret är. Checklistan har 15 punkter: vilka säkerhetsrisker som uppstår, varför de uppstår, vad man gör åt dem, kursbegrepp ur bok och föreläsning, ett eget resonemang och ett motargument eller en begränsning. I provtentan ger varje ibockad punkt 1 poäng.",
 ];

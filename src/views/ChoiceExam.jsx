@@ -3,7 +3,7 @@ import QuestionCard from "../components/QuestionCard.jsx";
 import { viewFor } from "../lib/shuffle.js";
 import { pointsLabel } from "../lib/pastExams.js";
 import { examResult, scorePart, writtenParts } from "../lib/choiceExam.js";
-import { drawYearExam, essayScore, withYearPoints, yearExamResult } from "../lib/yearExam.js";
+import { essayScore, yearExamResult } from "../lib/yearExam.js";
 import { KEYS, choiceExamKey, clearChoiceExam, load, save } from "../lib/storage.js";
 import { compendiumTarget, openInCompendium } from "../lib/compendiumAnchor.js";
 
@@ -15,13 +15,17 @@ import { compendiumTarget, openInCompendium } from "../lib/compendiumAnchor.js";
 // förklaring. Svaren sparas för sig (sysb23:tenta:<id>) och rör aldrig Öva.
 // Uppställningen följer Öva: sidopanel till vänster, en fråga i taget.
 //
-// Provtentor i årets format (course.yearExam, lib/yearExam.js): dras ur
-// kapitelfrågorna och sparas i sin helhet i sysb23:provtentor:<delkurs>
-// (frågor, alternativordning, essäer), så att en påbörjad provtenta aldrig
-// byter frågor. Poängen följer manifestet (withYearPoints, när listan
-// laddas). Essädelarna (text och checklista sparas) får poäng efter den
-// egna bedömningen i checklistan, och betyget räknas på totalen med
-// yearExam.gradeNote om att gränserna inte är bekräftade.
+// Provtentor i årets format (Säkerhet sedan 30 nov 2026): fem fasta tentor
+// (`fixed`, data/sakerhet/provtentor/) med nyskrivna frågor ur
+// course.choiceExamQuestions, ordnade efter hur troliga de är. De rättas som
+// årets format (`generated` + course.yearExam, lib/yearExam.js): essädelarna
+// (text och checklista sparas) får poäng efter den egna bedömningen i
+// checklistan, och betyget räknas på totalen med yearExam.gradeNote om att
+// gränserna inte är bekräftade. Efter inlämning: poäng per del och frågans
+// `why`. En tidtagning räknar tiden med tentan öppen (sparas i
+// `elapsed`), mot tentans 5 timmar. Förra årets tre tentor och de slumpade
+// provtentorna (sysb23:provtentor:<delkurs>) visas inte längre; deras
+// sparade svar ligger kvar.
 
 const emptyState = () => ({ choices: {}, texts: {}, checks: {}, current: "1", submittedAt: null });
 function loadExamState(id) {
@@ -36,15 +40,11 @@ function loadExamState(id) {
   };
 }
 
-const generatedKey = (courseId) => `provtentor:${courseId}`;
-// Sparade provtentor, med manifestets poäng. Har poängen ändrats sedan
-// tentan drogs skrivs listan tillbaka; svaren ligger i tenta:<id> och rörs inte.
-const loadGenerated = (course) => {
-  const saved = load(generatedKey(course.id), []);
-  const list = Array.isArray(saved) ? saved.filter((exam) => exam && exam.id && Array.isArray(exam.sections)) : [];
-  const updated = list.map((exam) => withYearPoints(course.yearExam, exam));
-  if (updated.some((exam, i) => exam !== list[i])) save(generatedKey(course.id), updated);
-  return updated;
+// Tentans tid: 5 timmar (08–13).
+const EXAM_MS = 5 * 60 * 60 * 1000;
+const clock = (ms) => {
+  const minutes = Math.floor(ms / 60000);
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
 };
 
 // Essädelarna i en tenta, med essän ur course.essays.
@@ -56,8 +56,7 @@ const essayParts = (course, exam) =>
     .filter((part) => part.essayItem);
 
 export default function ChoiceExam({ course, navigate = null }) {
-  const [generated, setGenerated] = useState(() => loadGenerated(course));
-  const exams = [...generated, ...course.choiceExams];
+  const exams = course.choiceExams;
   // Öppen tenta per delkurs, så att en omladdning landar i tentan.
   const [openId, setOpenId] = useState(() => {
     const saved = load(KEYS.choiceExamOpen, {})[course.id];
@@ -70,36 +69,11 @@ export default function ChoiceExam({ course, navigate = null }) {
     save(KEYS.choiceExamOpen, all);
   }, [course.id, openId]);
 
-  function storeGenerated(next) {
-    save(generatedKey(course.id), next);
-    setGenerated(next);
-  }
-  function drawNew() {
-    const number = generated.reduce((max, exam) => Math.max(max, Number(exam.title.match(/\d+$/)?.[0]) || 0), 0) + 1;
-    const exam = drawYearExam(course, `${Date.now().toString(36)}${number}`, number);
-    storeGenerated([exam, ...generated]);
-    setOpenId(exam.id);
-  }
-  function removeGenerated(id) {
-    clearChoiceExam(id);
-    storeGenerated(generated.filter((exam) => exam.id !== id));
-    if (openId === id) setOpenId(null);
-  }
-
   const exam = exams.find((item) => item.id === openId);
   return exam ? (
     <ExamRoom key={exam.id} course={course} exam={exam} navigate={navigate} onBack={() => setOpenId(null)} />
   ) : (
-    <ExamList
-      course={course}
-      generated={generated}
-      exams={course.choiceExams}
-      rule={course.answerRule}
-      table={course.answerTable}
-      onOpen={setOpenId}
-      onDraw={course.yearExam ? drawNew : null}
-      onRemove={removeGenerated}
-    />
+    <ExamList course={course} exams={exams} rule={course.answerRule} table={course.answerTable} onOpen={setOpenId} />
   );
 }
 
@@ -133,8 +107,7 @@ function ScoreLine({ course, exam, result, large = false }) {
 
 // ---------- Översikten ----------
 
-function ExamCard({ course, exam, onOpen, onRemove }) {
-  const [confirmRemove, setConfirmRemove] = useState(false);
+function ExamCard({ course, exam, onOpen }) {
   const state = loadExamState(exam.id);
   const parts = writtenParts(course, exam);
   const essays = essayParts(course, exam);
@@ -143,16 +116,25 @@ function ExamCard({ course, exam, onOpen, onRemove }) {
   const started = result.answered > 0 || essays.some((p) => state.texts[p.no]?.trim());
   return (
     <li className="card flex flex-col p-5">
-      <p className="text-sm text-ink/65">{exam.dateLabel}</p>
-      <h2 className="mt-1 font-display text-xl">{exam.title}</h2>
+      {!exam.fixed && <p className="text-sm text-ink/65">{exam.dateLabel}</p>}
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h2 className="font-display text-xl">{exam.title}</h2>
+        {exam.likely && (
+          <span className="rounded-full border border-pine/50 px-2.5 py-0.5 text-xs font-medium text-pine">{exam.likely}</span>
+        )}
+      </div>
+      {exam.covers && <p className="mt-1 text-[15px] leading-relaxed text-ink/80">{exam.covers}</p>}
       <p className="mt-1 text-sm text-ink/65">
         {parts.length} flervalsfrågor{essays.length > 0 ? ` · ${essays.length} essäer` : ""} · {result.max} p
       </p>
       <p className="tabular mt-3 text-[15px]">
         {submitted ? (
-          <ScoreLine course={course} exam={exam} result={result} />
+          <>
+            <span className="text-ink/70">Inlämnad · </span>
+            <ScoreLine course={course} exam={exam} result={result} />
+          </>
         ) : started ? (
-          <span>Pågår · {result.answered} av {parts.length} besvarade</span>
+          <span>Påbörjad · {result.answered} av {parts.length} besvarade</span>
         ) : (
           <span className="text-ink/65">Inte påbörjad</span>
         )}
@@ -161,77 +143,46 @@ function ExamCard({ course, exam, onOpen, onRemove }) {
         <button type="button" className="btn-primary" onClick={() => onOpen(exam.id)}>
           {submitted ? "Se resultatet" : started ? "Fortsätt" : "Skriv tentan"}
         </button>
-        {onRemove && !confirmRemove && (
-          <button type="button" className="btn-quiet px-0 text-sm" onClick={() => setConfirmRemove(true)}>
-            Ta bort
-          </button>
-        )}
       </div>
-      {onRemove && confirmRemove && (
-        <div className="mt-3">
-          <p className="text-sm text-ink/70">Provtentan och alla svar i den raderas.</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" className="btn-secondary" onClick={() => onRemove(exam.id)}>
-              Ja, ta bort
-            </button>
-            <button type="button" className="btn-quiet" onClick={() => setConfirmRemove(false)}>
-              Avbryt
-            </button>
-          </div>
-        </div>
-      )}
     </li>
   );
 }
 
-function ExamList({ course, generated = [], exams, rule, table, onOpen, onDraw, onRemove }) {
+function ExamList({ course, exams, rule, table, onOpen }) {
   const year = course.yearExam;
+  const fixed = exams.some((exam) => exam.fixed);
+  // Svarsregeln för de poäng och avdrag som finns i tentorna.
+  const pairs = new Set(
+    exams.flatMap((exam) => exam.sections.flatMap((section) => section.parts)).filter((part) => part.question).map((part) => `${part.points}/${part.penalty || 0}`),
+  );
+  const rows = (table || []).filter((row) => row.pairs.some(([points, penalty]) => pairs.has(`${points}/${penalty || 0}`)));
   return (
     <div className="space-y-6">
       <section>
         <h1 className="font-display text-3xl">Tenta</h1>
         <p className="mt-2 max-w-reading text-[15px] leading-relaxed text-ink/80">
-          {year
-            ? "Skriv en hel tenta som på riktigt. Byt svar så mycket du vill — facit, poäng och förklaringar visas först när du lämnat in. Svaren här räknas för sig och påverkar inte Öva."
+          {fixed
+            ? "Skriv en hel provtenta som på riktigt. Byt svar så mycket du vill — facit, poäng och förklaringar visas först när du lämnat in. Allt du skriver sparas medan du skriver. Svaren här räknas för sig och påverkar inte Öva."
             : "Skriv en hel gammal tenta som på riktigt: tentans frågor i tentans ordning, med tentans poäng och avdrag. Byt svar så mycket du vill — facit, poäng och förklaringar visas först när du lämnat in. Svaren här räknas för sig och påverkar inte Öva."}
         </p>
       </section>
 
-      {year && (
-        <section className="space-y-4">
-          <div className="max-w-reading">
-            <h2 className="font-display text-2xl">Årets format</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{year.intro}</p>
-            <p className="mt-2 text-sm text-ink/65">{year.rule}</p>
-          </div>
-          <button type="button" className="btn-primary" onClick={onDraw}>
-            Dra en ny provtenta
-          </button>
-          {generated.length > 0 && (
-            <ul className="grid gap-4 md:grid-cols-3">
-              {generated.map((exam) => (
-                <ExamCard key={exam.id} course={course} exam={exam} onOpen={onOpen} onRemove={onRemove} />
-              ))}
-            </ul>
-          )}
+      {fixed && year && (
+        <section className="max-w-reading">
+          <h2 className="font-display text-2xl">Årets format</h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{year.intro}</p>
+          <p className="mt-2 text-sm text-ink/65">{year.rule}</p>
         </section>
       )}
 
-      <section className="space-y-4">
-        {year && (
-          <div className="max-w-reading">
-            <h2 className="font-display text-2xl">Förra årets tentor</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{year.pastNote}</p>
-          </div>
-        )}
-        {table?.length > 0 && <AnswerTable rule={rule} table={table} />}
-        <ul className="grid gap-4 md:grid-cols-3">
-          {exams.map((exam) => (
-            <ExamCard key={exam.id} course={course} exam={exam} onOpen={onOpen} />
-          ))}
-        </ul>
-        {course.pastExamNote && <p className="text-sm text-ink/65">{course.pastExamNote}</p>}
-      </section>
+      {rows.length > 0 && <AnswerTable rule={rule} table={rows} />}
+
+      <ul className={fixed ? "grid max-w-3xl gap-4" : "grid gap-4 md:grid-cols-3"} aria-label={fixed ? "Provtentorna, den mest sannolika först" : undefined}>
+        {exams.map((exam) => (
+          <ExamCard key={exam.id} course={course} exam={exam} onOpen={onOpen} />
+        ))}
+      </ul>
+      {!fixed && course.pastExamNote && <p className="text-sm text-ink/65">{course.pastExamNote}</p>}
     </div>
   );
 }
@@ -288,7 +239,7 @@ function ExamRoom({ course, exam, navigate, onBack }) {
   const essays = useMemo(() => essayParts(course, exam), [course, exam]);
   const items = useMemo(() => [...parts, ...essays].sort((a, b) => Number(a.no) - Number(b.no)), [parts, essays]);
   const [state, setState] = useState(() => loadExamState(exam.id));
-  const [confirm, setConfirm] = useState(null); // "lamna-in" | "borja-om"
+  const [confirm, setConfirm] = useState(null); // "lamna-in" | "nollstall"
   const cardRef = useRef(null);
   const scrollToCard = useRef(false);
 
@@ -304,6 +255,76 @@ function ExamRoom({ course, exam, navigate, onBack }) {
 
   const submitted = Boolean(state.submittedAt);
   const result = useMemo(() => resultFor(course, exam, parts, essays, state), [course, exam, parts, essays, state]);
+  const yearFormat = Boolean(exam.generated && course.yearExam);
+  const perEssay = yearFormat ? course.yearExam.essayPoints || 0 : 0;
+  // Delarna (provtentorna): delens nummer per fråga och poängen per del.
+  const multiPart = exam.sections.length > 1;
+  const partOf = useMemo(
+    () => new Map(exam.sections.flatMap((section, index) => section.parts.map((p) => [p.no, index + 1]))),
+    [exam],
+  );
+  const sectionScores = useMemo(
+    () =>
+      exam.sections.map((section, index) => {
+        let points = 0;
+        let max = 0;
+        for (const p of section.parts) {
+          const choicePart = parts.find((item) => item.no === p.no);
+          const essayPart = essays.find((item) => item.no === p.no);
+          if (choicePart) {
+            points += scorePart(choicePart, state.choices[p.no]).points;
+            max += choicePart.points;
+          } else if (essayPart) {
+            points += essayScore(essayPart.essayItem, state.checks?.[p.no], perEssay);
+            max += perEssay;
+          }
+        }
+        return { no: index + 1, title: section.title, points, max };
+      }),
+    [exam, parts, essays, state, perEssay],
+  );
+
+  // Tidtagningen: tiden med tentan öppen och fliken synlig räknas i
+  // `elapsed` (sparas var tionde sekund och när fliken döljs), mot tentans 5
+  // timmar. Står still efter inlämningen.
+  const lastTick = useRef(null);
+  useEffect(() => {
+    if (!yearFormat || submitted) return undefined;
+    const take = () => {
+      if (lastTick.current === null) return 0;
+      const now = Date.now();
+      // Högst två minuter per steg: en dator som sovit räknas inte.
+      const delta = Math.min(now - lastTick.current, 120000);
+      lastTick.current = now;
+      return Math.max(0, delta);
+    };
+    const tick = () => {
+      const delta = take();
+      if (delta) update((prev) => ({ ...prev, elapsed: (prev.elapsed || 0) + delta }));
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") lastTick.current = Date.now();
+      else {
+        tick();
+        lastTick.current = null;
+      }
+    };
+    lastTick.current = document.visibilityState === "visible" ? Date.now() : null;
+    const timer = setInterval(tick, 10000);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+      // Sista biten direkt i lagringen: vyn kan vara på väg bort.
+      const delta = take();
+      lastTick.current = null;
+      if (delta) {
+        const saved = load(choiceExamKey(exam.id), null);
+        save(choiceExamKey(exam.id), { ...(saved && typeof saved === "object" ? saved : emptyState()), elapsed: ((saved && saved.elapsed) || 0) + delta });
+      }
+    };
+  }, [yearFormat, submitted, update, exam.id]);
+  const elapsed = state.elapsed || 0;
   const index = Math.max(0, items.findIndex((item) => item.no === state.current));
   const currentItem = items[index];
   // `part` är aktuell flervalsfråga; null när en essä visas.
@@ -357,6 +378,8 @@ function ExamRoom({ course, exam, navigate, onBack }) {
     setConfirm(null);
     scrollToCard.current = true;
   };
+  // Nollställ: svar, essätexter, bockar, tid och resultat för just den här
+  // tentan. Den enda vägen att tömma en tenta.
   const restart = () => {
     clearChoiceExam(exam.id);
     setState(emptyState());
@@ -414,7 +437,7 @@ function ExamRoom({ course, exam, navigate, onBack }) {
         <button type="button" className="btn-quiet -ml-2 text-sm" onClick={onBack}>
           ← Alla tentor
         </button>
-        <p className="mt-2 text-sm text-ink/65">{exam.dateLabel}</p>
+        {exam.dateLabel && <p className="mt-2 text-sm text-ink/65">{exam.dateLabel}</p>}
         <h1 className="font-display text-2xl">{exam.title}</h1>
 
         {submitted ? (
@@ -430,6 +453,19 @@ function ExamRoom({ course, exam, navigate, onBack }) {
                 Flerval {result.choicePoints} av {result.choiceMax} · essäer {result.essayPoints} av {result.essayMax}, din egen bedömning
               </p>
             )}
+            {multiPart && (
+              <ul className="tabular mt-2 space-y-0.5 text-sm text-ink/75" aria-label="Poäng per del">
+                {sectionScores.map((section) => (
+                  <li key={section.no} className="flex justify-between gap-3">
+                    <span>{section.title}</span>
+                    <span className="shrink-0">
+                      {section.points} av {section.max}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {yearFormat && elapsed > 0 && <p className="tabular mt-1 text-sm text-ink/65">Tid {clock(elapsed)} av {clock(EXAM_MS)}</p>}
             {exam.generated && course.yearExam?.showGrade && course.yearExam.gradeNote && (
               <p className="mt-1 text-xs text-ink/60">{course.yearExam.gradeNote}</p>
             )}
@@ -438,9 +474,16 @@ function ExamRoom({ course, exam, navigate, onBack }) {
             )}
           </div>
         ) : (
-          <p className="tabular mt-3 text-[15px] text-ink/80">
-            {result.answered} av {parts.length} besvarade
-          </p>
+          <>
+            <p className="tabular mt-3 text-[15px] text-ink/80">
+              {result.answered} av {parts.length} besvarade
+            </p>
+            {yearFormat && (
+              <p className={`tabular mt-1 text-sm ${elapsed > EXAM_MS ? "text-wrong" : "text-ink/60"}`}>
+                Tid {clock(elapsed)} av {clock(EXAM_MS)} (08–13){elapsed > EXAM_MS ? " · över tiden" : ""}
+              </p>
+            )}
+          </>
         )}
 
         <ol className="mt-4 flex flex-wrap gap-1.5" aria-label={`${exam.title}, frågor`}>
@@ -492,14 +535,16 @@ function ExamRoom({ course, exam, navigate, onBack }) {
                 </button>
               </div>
             </div>
-          ) : confirm === "borja-om" ? (
+          ) : confirm === "nollstall" ? (
             <div>
               <p className="text-sm text-ink/70">
-                Alla svar{submitted ? " och resultatet" : ""} i {exam.title.toLowerCase()} {exam.dateLabel} raderas. Öva och de andra tentorna rörs inte.
+                {exam.fixed
+                  ? `${["Alla svar", "essätexter", "bockar", yearFormat && "tiden", submitted && "resultatet"].filter(Boolean).join(", ").replace(/, ([^,]+)$/, " och $1")} i ${exam.title} raderas. Öva och de andra provtentorna rörs inte.`
+                  : `Alla svar${submitted ? " och resultatet" : ""} i ${exam.title.toLowerCase()} ${exam.dateLabel} raderas. Öva och de andra tentorna rörs inte.`}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" className="btn-secondary" onClick={restart}>
-                  Ja, börja om
+                  Ja, nollställ
                 </button>
                 <button type="button" className="btn-quiet" onClick={() => setConfirm(null)}>
                   Avbryt
@@ -513,8 +558,8 @@ function ExamRoom({ course, exam, navigate, onBack }) {
                   Lämna in
                 </button>
               )}
-              <button type="button" className="btn-quiet px-0 text-sm" onClick={() => setConfirm("borja-om")}>
-                {submitted ? "Skriv tentan igen" : "Börja om"}
+              <button type="button" className="btn-quiet px-0 text-sm" onClick={() => setConfirm("nollstall")}>
+                Nollställ
               </button>
             </div>
           )}
@@ -526,6 +571,7 @@ function ExamRoom({ course, exam, navigate, onBack }) {
           {!part ? (
             <EssayPart
               item={currentItem}
+              label={multiPart ? `Del ${partOf.get(currentItem.no)} · ` : ""}
               total={items.length}
               maxPoints={exam.generated ? course.yearExam?.essayPoints || 0 : 0}
               wordLimit={course.essayWordLimit || null}
@@ -550,7 +596,7 @@ function ExamRoom({ course, exam, navigate, onBack }) {
             tag={
               <>
                 <span className="rounded-full border border-brass/50 px-2.5 py-0.5 text-xs font-medium text-brass-text">
-                  Fråga {part.no} av {items.length}
+                  {multiPart ? `Del ${partOf.get(part.no)} · ` : ""}Fråga {part.no} av {items.length}
                 </span>
                 <span className="tabular text-ink/70">{pointsLabel(part)}</span>
                 {score && (
@@ -561,6 +607,13 @@ function ExamRoom({ course, exam, navigate, onBack }) {
               </>
             }
           >
+            {/* Provtentorna: varför frågan troligen kommer, efter inlämningen. */}
+            {submitted && part.item.why && (
+              <p className="mb-4 rounded-lg border border-line bg-surface px-4 py-3 text-[15px] leading-relaxed text-ink/80">
+                <span className="font-medium text-ink">Därför kan den komma: </span>
+                {part.item.why}
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" className="btn-secondary" disabled={index === 0} onClick={() => step(-1)}>
                 ← Föregående
@@ -600,7 +653,7 @@ function ExamRoom({ course, exam, navigate, onBack }) {
 // (bockarna sparas) och disposition. Utanför poängen.
 // En essä i en provtenta. `maxPoints` > 0 ger poäng efter den egna
 // bedömningen (andelen ibockade punkter), `wordLimit` visar taket.
-function EssayPart({ item, total, maxPoints, wordLimit, text, checks, submitted, onText, onCheck, onStep, isFirst, isLast }) {
+function EssayPart({ item, label = "", total, maxPoints, wordLimit, text, checks, submitted, onText, onCheck, onStep, isFirst, isLast }) {
   const essay = item.essayItem;
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const over = wordLimit && words > wordLimit;
@@ -609,7 +662,7 @@ function EssayPart({ item, total, maxPoints, wordLimit, text, checks, submitted,
     <article className="card mx-auto w-full max-w-reading p-5 sm:p-7">
       <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/65">
         <span className="rounded-full border border-brass/50 px-2.5 py-0.5 text-xs font-medium text-brass-text">
-          Fråga {item.no} av {total} · essä
+          {label}Fråga {item.no} av {total} · essä
         </span>
         <span>{maxPoints ? `${maxPoints} p · bedöms på djup och argumentation` : "utanför poängen"}</span>
       </div>

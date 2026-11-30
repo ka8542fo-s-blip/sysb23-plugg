@@ -11,9 +11,9 @@ import { gradeFor } from "./gradeScale.js";
 const rightOf = (question) => (Array.isArray(question.correct) ? question.correct : [question.correct]);
 
 // Tentans frågor i tentans ordning: delen med poäng, avdrag, `order` och
-// frågan själv (ur Övas bank eller tentabanken).
+// frågan själv (ur Övas bank, tentabanken eller provtentornas egna frågor).
 export function writtenParts(course, exam) {
-  const pool = [...(course.questions || []), ...(course.examBank || [])];
+  const pool = [...(course.questions || []), ...(course.examBank || []), ...(course.choiceExamQuestions || [])];
   return exam.sections
     .flatMap((section) => section.parts)
     .filter((part) => part.question)

@@ -59,7 +59,7 @@ test("manifestet följer lärarens poäng: 3/3/5 p, −1 för fel, 2 essäer à 
   assert.equal(yearExamTotal(config), 100);
   assert.equal(config.showGrade, true);
   assert.match(config.gradeNote, /inte bekräftade/);
-  for (const field of ["intro", "rule", "pastNote"]) assert.ok(config[field]?.length > 40, field);
+  for (const field of ["intro", "rule"]) assert.ok(config[field]?.length > 40, field);
   assert.match(config.rule, /−1/);
 });
 

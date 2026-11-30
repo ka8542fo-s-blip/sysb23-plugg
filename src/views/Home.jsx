@@ -74,7 +74,7 @@ export default function Home({
             views.includes("tenta") && (course.mockExams || []).length > 0 && `${course.mockExams.length} provtentor`,
             sqlExercises.length > 0 && `${sqlExercises.length} SQL-övningar`,
             course.examBank.length > 0 && `${course.examBank.length} tentafrågor`,
-            course.choiceExams.length > 0 && `${course.choiceExams.length} gamla tentor`,
+            course.choiceExams.length > 0 && `${course.choiceExams.length} ${course.choiceExamUnit ?? "gamla tentor"}`,
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -196,8 +196,12 @@ export default function Home({
           )}
           {views.includes("tenta") && course.choiceExams.length > 0 && (
             <Shortcut
-              title="Skriv en gammal tenta"
-              hint={`${course.choiceExams.length} tentor med tentans poäng och avdrag`}
+              title={course.choiceExams.some((exam) => exam.fixed) ? "Skriv en provtenta" : "Skriv en gammal tenta"}
+              hint={
+                course.choiceExams.some((exam) => exam.fixed)
+                  ? `${course.choiceExams.length} ${course.choiceExamUnit ?? "provtentor"} i årets format, den mest sannolika först`
+                  : `${course.choiceExams.length} tentor med tentans poäng och avdrag`
+              }
               onClick={() => navigate("tenta")}
             />
           )}

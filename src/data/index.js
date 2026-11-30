@@ -57,6 +57,7 @@ import {
   summary as sakerhetSummary,
 } from "./sakerhet/reading.js";
 import { en as sakerhetEn } from "./sakerhet/en/index.js";
+import { provtentor as sakerhetProvtentor, provtentaQuestions as sakerhetProvtentaQuestions } from "./sakerhet/provtentor/index.js";
 
 // Tomma listor för delkurser som ännu inte har den sortens material.
 const noContent = {
@@ -75,9 +76,13 @@ const noContent = {
   // är Öva-frågor i `questions`. pastExams pekar hit när frågan inte finns
   // i `questions` (Säkerhet tills föreläsningarna finns).
   examBank: [],
-  // Hela gamla flervalstentor att skriva i fliken Tenta, med poäng, avdrag
-  // och betyg (samma form som pastExams). Tom = fliken Tenta är Databasers.
+  // Hela flervalstentor att skriva i fliken Tenta, med poäng, avdrag och
+  // betyg (samma form som pastExams). Tom = fliken Tenta är Databasers.
   choiceExams: [],
+  // Frågor som bara finns i choiceExams (Säkerhets provtentor), inte i Öva.
+  choiceExamQuestions: [],
+  // Vad choiceExams kallas i räknare och genvägar ("5 gamla tentor").
+  choiceExamUnit: "gamla tentor",
   // Inlämningsuppgifter för fliken Uppgifter (data/<kurs>/assignments.js).
   assignments: [],
   // Övningsfrågor utanför Öva, i fliken Fördjupning (Verksamhetsarkitektur:
@@ -257,8 +262,9 @@ export const courses = [
     // föreläsning och per bokkapitel (`kind`, `label`). Öva: kapitelfrågor
     // under Alla frågor, med varianter av förra årets tentafrågor
     // (`variantOf`); förra årets frågor ordagrant under Tentafrågor
-    // (examBank via pastExams). Tenta: skriv en hel gammal tenta med poäng,
-    // avdrag och betyg; svaren räknas för sig och rör aldrig Öva.
+    // (examBank via pastExams). Tenta (30 nov): fem fasta provtentor i årets
+    // format med nyskrivna frågor, Provtenta 1 den mest sannolika; svaren
+    // räknas för sig och rör aldrig Öva.
     // Uppgifter: de två inlämningarna.
     views: ["las", "ova", "essa", "tenta", "uppgifter"],
     practiceBy: "chapter",
@@ -266,7 +272,7 @@ export const courses = [
     // ordagranna), Föreläsningarna och Bokkapitlen, med indelningen från
     // provtentans pooler (lib/practiceParts.js, lib/yearExam.js).
     practiceParts: true,
-    // Lärarens exempel och sju egna scenarioessäer i samma stil, med
+    // Lärarens exempel och nio egna scenarioessäer i samma stil, med
     // lärarens krav i checklistan; högst 700 ord (lärarens anslag 24 nov,
     // tillägget 25 nov om reflekterande scenariofrågor).
     essays: sakerhetEssays,
@@ -287,21 +293,27 @@ export const courses = [
     assignments: sakerhetAssignments,
     examBank: sakerhetExamBank,
     pastExams: sakerhetPastExams,
-    choiceExams: sakerhetPastExams,
-    // Provtentor i årets format i fliken Tenta (lib/yearExam.js), med
-    // lärarens poäng (Canvas 24 nov 2026): 3 p för varianter och
-    // föreläsningsfrågor, 5 p för bokfrågor, −1 för fel svar, 15 p per essä,
-    // totalt 100. Essäpoängen är den egna bedömningen ur checklistan.
-    // Betygsgränserna är inte bekräftade (gradeNote). Bokdelen drar `focus`
-    // frågor ur lärarens fokuskapitel, de kapitel som har ett `focus`-fält
-    // (lärarens formuleringar, visas som "Lärarens fokus" i Läs).
+    // Fliken Tenta (30 nov 2026): fem fasta provtentor i årets format med
+    // nyskrivna frågor (data/sakerhet/provtentor/), ordnade efter hur troliga
+    // de är. Förra årets tre tentor och de slumpade provtentorna visas inte
+    // längre; deras sparade svar (tenta:sak-ht25-*, provtentor:sakerhet)
+    // ligger kvar orörda.
+    choiceExams: sakerhetProvtentor,
+    choiceExamQuestions: sakerhetProvtentaQuestions,
+    choiceExamUnit: "provtentor",
+    // Årets format (lib/yearExam.js), med lärarens poäng (Canvas 24 nov
+    // 2026): 3 p för varianter och föreläsningsfrågor, 5 p för bokfrågor,
+    // −1 för fel svar, 15 p per essä, totalt 100. Essäpoängen är den egna
+    // bedömningen ur checklistan. Betygsgränserna är inte bekräftade
+    // (gradeNote). Provtentorna i Tenta har samma poäng (testet
+    // sakerhet-provtentor håller dem lika), och Övas delar har sektionernas
+    // pooler. Sektionernas `focus` och `maxPerChapter` styr den slumpade
+    // dragningen (drawYearExam), som inte används i vyn sedan 30 nov.
     yearExam: {
       intro:
-        "Läraren har angett poängen: 20 frågor och 100 poäng. 5 frågor som liknar förra årets (3 p var), 5 från föreläsningsbilderna och relaterat material (3 p), 8 från bokens kapitel (5 p) och 2 essäer (15 p var, högst 700 ord), som är reflekterande scenariofrågor. En provtenta drar just det ur sajtens frågor, med 7 av bokfrågorna ur lärarens fokuskapitel.",
+        "Läraren har angett poängen: 20 frågor och 100 poäng. 5 frågor som liknar förra årets (3 p var), 5 från föreläsningsbilderna och relaterat material (3 p), 8 från bokens kapitel (5 p) och 2 essäer (15 p var, högst 700 ord), som är reflekterande scenariofrågor. Här finns fem provtentor i just det formatet, med nya frågor som inte finns i Öva. Provtenta 1 är den mest sannolika tentan och de följande täcker resten, så börja med den. I varje provtenta kommer 7 av de 8 bokfrågorna ur lärarens fokuskapitel.",
       rule: "Fel svar på en flervalsfråga ger −1, blankt ger 0. 5-poängsfrågor: svara alltid, en ren gissning ger i snitt +0,5. 3-poängsfrågor: en ren gissning ger i snitt 0, så svara om du kan stryka minst ett alternativ. Essäerna rättas inte automatiskt: efter inlämningen bockar du i checklistan, och essäpoängen blir din egen bedömning.",
       gradeNote: "Betygsgränserna är inte bekräftade för i år; sajten räknar med förra årets: A 85, B 75, C 65, D 55, E 50.",
-      pastNote:
-        "Förra årets tentor hade ett annat format: 20 flervalsfrågor à 3–8 poäng med avdrag för fel svar, och inga essäer. Frågorna kan återkomma med små variationer.",
       sections: [
         { pool: "variant", count: 5, points: 3, penalty: 1, title: "Från tidigare tentor, med små variationer" },
         // Högst en fråga ur föreläsning 4 (digital etik): osäkert om den ingår.
@@ -318,7 +330,7 @@ export const courses = [
     pastExamNote:
       "Tentorna publicerades utan facit. Rätt svar och förklaringar är sajtens egna, skrivna utifrån Stallings & Brown.",
     homeIntro:
-      "Läs föreläsningarna och bokens kapitel, öva på frågor per kapitel och på förra årets tentafrågor, och skriv hela tentor. Årets tenta har 20 frågor och 100 poäng: 5 som liknar förra årets och 5 från föreläsningsbilderna (3 p var), 8 från boken (5 p var) och 2 essäer om scenarier (15 p var). Fel svar ger −1. Kapitlen märkta Lärarens fokus är de ämnen läraren pekat ut.",
+      "Läs föreläsningarna och bokens kapitel, öva på frågor efter tentans delar, och skriv fem provtentor i årets format. Årets tenta har 20 frågor och 100 poäng: 5 som liknar förra årets och 5 från föreläsningsbilderna (3 p var), 8 från boken (5 p var) och 2 essäer om scenarier (15 p var). Fel svar ger −1. Kapitlen märkta Lärarens fokus är de ämnen läraren pekat ut.",
   },
 ];
 

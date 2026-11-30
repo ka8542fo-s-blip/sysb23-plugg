@@ -79,11 +79,11 @@ export function readinessFor({ course, answers, exams, readChapters }) {
     parts.push(`klarat ${examDone} av ${examBank.length} tentafrågor`);
   }
 
-  // Hela gamla tentor i fliken Tenta: bara hur många som är inlämnade,
-  // inga poäng utanför fliken.
+  // Hela tentor i fliken Tenta (gamla tentor eller provtentor): bara hur
+  // många som är inlämnade, inga poäng utanför fliken.
   const choiceExams = course.choiceExams || [];
   const submitted = choiceExams.filter((exam) => load(choiceExamKey(exam.id), null)?.submittedAt).length;
-  if (submitted > 0) parts.push(`lämnat in ${submitted} av ${choiceExams.length} gamla tentor`);
+  if (submitted > 0) parts.push(`lämnat in ${submitted} av ${choiceExams.length} ${course.choiceExamUnit ?? "gamla tentor"}`);
 
   const started = chaptersRead > 0 || stats.answered > 0 || courseExams.length > 0 || examStarted || submitted > 0;
 

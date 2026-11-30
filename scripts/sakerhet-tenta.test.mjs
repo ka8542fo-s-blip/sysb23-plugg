@@ -167,8 +167,11 @@ const allWith = (examId, pick) => Object.fromEntries(partsOf(examId).map((part) 
 const right = (part) => correctIndexes(part.item)[0];
 const wrong = (part) => part.item.options.findIndex((_, index) => !correctIndexes(part.item).includes(index));
 
-test("Tenta: fliken har tentorna, 20 delar var med frågan och tentans ordning", () => {
-  assert.deepEqual(sakerhet.choiceExams.map((exam) => exam.id), pastExams.map((exam) => exam.id));
+// Fliken Tenta visar sedan 30 nov de fem provtentorna (sakerhet-provtentor);
+// förra årets tentor finns kvar i pastExams för Öva (Gamla tentor ›
+// Ordagranna) och rättas fortfarande likadant.
+test("förra årets tentor: 20 delar var med frågan och tentans ordning", () => {
+  assert.deepEqual(sakerhet.pastExams.map((exam) => exam.id), pastExams.map((exam) => exam.id));
   assert.ok(sakerhet.views.includes("tenta"));
   for (const exam of pastExams) {
     const parts = partsOf(exam.id);

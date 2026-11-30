@@ -71,7 +71,7 @@ test("manifestet: Läs, kapitelordning i Öva och sammanfattningen", () => {
 // Essäerna (lärarens anslag 24 nov och tillägget 25 nov): reflekterande
 // scenariofrågor, högst 700 ord. Essä 1 är lärarens exempel ordagrant, de
 // andra egna övningsessäer i samma stil. Checklistan följer lärarens krav.
-test("essäerna: lärarens exempel först, sex egna scenarioessäer, lärarens krav i checklistan, 700 ord", () => {
+test("essäerna: lärarens exempel först, nio egna scenarioessäer, lärarens krav i checklistan, 700 ord", () => {
   const HEADINGS = [
     "Risker som uppstår",
     "Varför de uppstår",
@@ -80,10 +80,10 @@ test("essäerna: lärarens exempel först, sex egna scenarioessäer, lärarens k
     "Eget resonemang",
     "Motargument eller begränsning",
   ];
-  assert.equal(course.essays.length, 8);
+  assert.equal(course.essays.length, 10);
   assert.ok(course.views.includes("essa"));
   assert.equal(course.essayWordLimit, 700);
-  assert.equal(new Set(course.essays.map((e) => e.id)).size, 8, "unika id");
+  assert.equal(new Set(course.essays.map((e) => e.id)).size, 10, "unika id");
 
   const [teacher, ...own] = course.essays;
   assert.equal(
