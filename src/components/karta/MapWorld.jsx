@@ -130,7 +130,7 @@ function Station({ station, rect, conceptById, detail, thread, selected, onStati
             )}
           </>
         )}
-        <span className="mt-auto pt-1 text-[11px] leading-tight text-ink/55">{count} begrepp · zooma in</span>
+        {!step && <span className="mt-auto pt-1 text-[11px] leading-tight text-ink/55">{count} begrepp · zooma in</span>}
       </button>
 
       {/* Inzoomad: begreppen med enradsförklaring, och raden "I essän". */}
@@ -274,8 +274,9 @@ function NistLayer({ map, layout }) {
     const onBase = entry.stations.includes(layout.base);
     const left = Math.min(...rects.map((rect) => rect.x));
     const right = Math.max(...rects.map((rect) => rect.x + rect.w));
+    // Govern står i grundens övre högra hörn; de andra ovanför sina stationer.
     const style = onBase
-      ? { left: right - 96, top: rects[0].y - 9, width: 86, height: 18 }
+      ? { left: right - 94, top: rects[0].y + 6, width: 86, height: 18 }
       : { left, top: layout.nist.y, width: right - left, height: layout.nist.h };
     return (
       <div
@@ -341,8 +342,6 @@ function MapWorld({ map, layout, detail, baseDetail, thread, nist, selected, onS
         </div>
       )}
 
-      {nist && <NistLayer map={map} layout={layout} />}
-
       {/* Pilarna längs banan och loopen tillbaka. */}
       <svg className="pointer-events-none absolute left-0 top-0" width={world.width} height={world.height} viewBox={`0 0 ${world.width} ${world.height}`} aria-hidden="true">
         <g fill="none" style={{ stroke: ink }} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -392,8 +391,11 @@ function MapWorld({ map, layout, detail, baseDetail, thread, nist, selected, onS
         />
       )}
 
-      {/* Den röda tråden: fyra numrerade noder på stationernas underkant och
-          stygnen mellan dem, ovanpå stationerna. */}
+      {/* NIST-etiketterna ligger ovanpå stationerna (Govern i grundens hörn). */}
+      {nist && <NistLayer map={map} layout={layout} />}
+
+      {/* Den röda tråden: noder på stationernas underkant och stygnen mellan
+          dem, ovanpå stationerna. */}
       {stitched && (
         <svg className="pointer-events-none absolute left-0 top-0" width={world.width} height={world.height} viewBox={`0 0 ${world.width} ${world.height}`} aria-hidden="true">
           {stitched.stitches.map((stitch) => (

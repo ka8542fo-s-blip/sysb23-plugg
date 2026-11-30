@@ -178,8 +178,8 @@ export default function Karta({ course, navigate, params = null }) {
         <h1 className="font-display text-2xl leading-none">Karta</h1>
         {/* Kärnmeningen: alltid synlig, också när man zoomat in. På en bred skärm står allt på en rad. */}
         <p className="order-last basis-full font-display text-[14.5px] leading-snug text-pine sm:text-[16px] xl:order-none xl:flex-1 xl:basis-0">{map.CORE}</p>
-        <div className="ml-auto flex flex-wrap items-center gap-1.5">
-          <div className="w-36 sm:w-44">
+        <div className="flex flex-wrap items-center gap-1.5 sm:ml-auto">
+          <div className="w-40 sm:w-44">
             <SegmentedControl compact label="Visa kartan som" segments={MODES} value={mode} onChange={(next) => update({ mode: next })} />
           </div>
           {mode === "karta" && (
