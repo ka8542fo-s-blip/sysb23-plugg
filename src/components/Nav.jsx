@@ -31,12 +31,12 @@ export function viewsForCourse(course) {
   }));
 }
 
-// Kompassen före ordet Karta i menyn.
+// Kompassrosen före ordet Karta i menyn: en fyruddig stjärna i en tunn ring.
 function CompassIcon() {
   return (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
-      <circle cx="8" cy="8" r="6.3" />
-      <path d="M10.6 5.4 9.1 9.1 5.4 10.6 6.9 6.9z" fill="currentColor" fillOpacity="0.35" />
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" className="shrink-0">
+      <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
+      <path d="M8 1.6 9.25 6.75 14.4 8 9.25 9.25 8 14.4 6.75 9.25 1.6 8 6.75 6.75z" fill="currentColor" />
     </svg>
   );
 }

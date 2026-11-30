@@ -1794,12 +1794,18 @@ push, changelog-id efter det högsta på origin.
     till kartan med "Tillbaka till essän"; utkastet ligger i `essays` som
     förut.
   - **Fliken och sidan (30 nov):** flikknappen är den enda med egen accent
-    (Kaspers önskan: den ska kännas som det mest värdefulla på sidan, men
-    inte skrika): `.nav-karta` i `index.css`, tunn mässingsram, svag
-    toning, mässingsfärgad text och en liten kompass; vald är den fylld
-    mässing med mörk text (`--on-brass-rgb`). Vid hovring drar ett svagt
-    ljus över knappen en gång; ingen annan animation. Kontrasten i båda
-    temana vaktas av testet. Sidan är lugn: en rad med namnet,
+    (Kaspers önskan: den ska kännas exklusiv, som det mest värdefulla på
+    sidan, men inte skrika). Första versionen var en platt mässingsyta och
+    blev "bara gul"; nu är den **svart och guld** (`.nav-karta` i
+    `index.css`): ovald papper med svag guldton, en tunn ram som går från
+    ljust guld till brons, texten i rubriktypsnittet i mässing och en
+    liten kompassros; vald en mörk platta (`--karta-plate-*`, mörk i båda
+    temana, varm brons i det mörka) med samma ram i full styrka, en tunn
+    inre linje som på en skylt, guldtext (`--karta-on-rgb`) och ett svagt
+    guldsken. Bakgrunden är lager: glansen, plattan och ramen
+    (border-box). Vid hovring drar glansen över knappen en gång; ingen
+    annan animation. Kontrasten i båda temana, också under glansen, vaktas
+    av testet, liksom att plattan är mörk. Sidan är lugn: en rad med namnet,
     kärnmeningen (som därför inte längre står på ytan) och kontrollerna
     (Karta/Som text, −, +, Visa allt, Helskärm), och under den fyller ytan
     fönstret (`useFillHeight` i `Karta.jsx`; `<main>` har full bredd för

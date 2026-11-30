@@ -7,6 +7,7 @@
 // commit. Nyast först, id räknas upp med ett, texten är kort (högst 70
 // tecken) och skriven för den som pluggar, inte för utvecklaren.
 export const changelog = [
+  { id: 128, date: "2026-11-30", text: "Säkerhet: fliken Karta i svart och guld" },
   { id: 127, date: "2026-11-30", text: "Säkerhet: Kartan har fått en egen flik, med hela fönstret" },
   { id: 126, date: "2026-11-30", text: "Säkerhet: Kartans trådar berättar hela vägen, med stationens siffra" },
   { id: 125, date: "2026-11-30", text: "Säkerhet: Kartan, hela delkursen i en modell med essärecept" },

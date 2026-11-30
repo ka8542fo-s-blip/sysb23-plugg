@@ -296,7 +296,7 @@ function contrast(a, b) {
 }
 const mix = (top, bottom, alpha) => top.map((value, i) => value * alpha + bottom[i] * (1 - alpha));
 
-test("flikknappen Karta: mässingsaccent med god kontrast, vald och ovald, ljust och mörkt", () => {
+test("flikknappen Karta: svart och guld med god kontrast, vald och ovald, ljust och mörkt", () => {
   const [lightBlock, darkBlock] = css.split(':root[data-theme="dark"]');
   for (const [name, block] of [["ljust", lightBlock], ["mörkt", darkBlock]]) {
     const channel = (variable) => {
@@ -306,12 +306,18 @@ test("flikknappen Karta: mässingsaccent med god kontrast, vald och ovald, ljust
     };
     const paper = channel("paper-rgb");
     const brass = channel("brass-rgb");
-    // Ovald: mässingsfärgad text på papper med en svag mässingston (9 %, 16 % vid hovring).
-    for (const tint of [0.09, 0.16]) {
+    // Ovald: mässingsfärgad text på papper med en svag guldton (4–13 %), också under glansen vid hovring.
+    for (const tint of [0.04, 0.13]) {
       assert.ok(contrast(channel("brass-text-rgb"), mix(brass, paper, tint)) >= 4.5, `${name}: ovald, toning ${tint}`);
     }
-    // Vald: mörk text på fylld mässing.
-    assert.ok(contrast(channel("on-brass-rgb"), brass) >= 4.5, `${name}: vald`);
+    const tinted = mix(brass, paper, 0.13);
+    assert.ok(contrast(channel("brass-text-rgb"), mix(channel("karta-gold-hi-rgb"), tinted, 0.18)) >= 4.5, `${name}: ovald, under glansen`);
+    // Vald: guldtext på den mörka plattan, i plattans ljusaste och mörkaste ände.
+    for (const plate of ["karta-plate-a-rgb", "karta-plate-b-rgb"]) {
+      assert.ok(contrast(channel("karta-on-rgb"), channel(plate)) >= 7, `${name}: vald, ${plate}`);
+    }
+    // Plattan är mörk i båda temana: fliken är inte en gul yta.
+    assert.ok(Math.max(...channel("karta-plate-a-rgb")) < 80, `${name}: plattan är mörk`);
   }
   for (const rule of [".nav-karta {", ".nav-karta:hover {", ".nav-karta-on,"]) assert.ok(css.includes(rule), rule);
 });
