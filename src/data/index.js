@@ -92,7 +92,7 @@ const noContent = {
   // Förklarakort för fritextfrågorna i Öva (Verksamhetsarkitektur), i samma
   // kö och samma answers som frågorna men utanför `questions`.
   explainCards: [],
-  // Kartan i Läs (Säkerhet): en helhetsmodell på en zoombar yta, med
+  // Kartan (Säkerhet, fliken Karta): en helhetsmodell på en zoombar yta, med
   // essärecept (data/<kurs>/karta.js, components/karta/). null = ingen karta.
   map: null,
   // Provtentor i fliken Tenta utan poäng (Verksamhetsarkitektur). Tom = fliken
@@ -270,7 +270,7 @@ export const courses = [
     // format med nyskrivna frågor, Provtenta 1 den mest sannolika; svaren
     // räknas för sig och rör aldrig Öva.
     // Uppgifter: de två inlämningarna.
-    views: ["las", "ova", "essa", "tenta", "uppgifter"],
+    views: ["las", "ova", "essa", "tenta", "karta", "uppgifter"],
     practiceBy: "chapter",
     // Öva efter tentans delar (29 nov 2026): Gamla tentor (varianter eller
     // ordagranna), Föreläsningarna och Bokkapitlen, med indelningen från
@@ -291,8 +291,9 @@ export const courses = [
     // text, introt och tentainfon (lib/courseLanguage.js, sakerhet/en/).
     // Allt annat är svenska. Bara här.
     en: sakerhetEn,
-    // Kartan (30 nov 2026): Läs › Karta, först i växeln. Sju stationer,
-    // röda trådar och essäreceptet; ingångar från Essä och Hem.
+    // Kartan (30 nov 2026): egen flik, Karta, mellan Tenta och Uppgifter
+    // (`karta` i views; components/karta/). Sju stationer, röda trådar och
+    // essäreceptet; ingångar från Essä, Hem och sökningen i Läs.
     map: sakerhetKarta,
     glossary: sakerhetGlossary,
     readingIntro: sakerhetIntro,

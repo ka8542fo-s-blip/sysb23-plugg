@@ -304,11 +304,6 @@ function MapWorld({ map, layout, detail, baseDetail, thread, nist, selected, onS
 
   return (
     <>
-      {/* Kärnmeningen: störst på kartan. */}
-      <div style={box(layout.core)} className="absolute flex items-center justify-center rounded-[10px] border border-line bg-surface px-6">
-        <p className="text-center font-display text-[21px] leading-[1.25] text-pine">{map.CORE}</p>
-      </div>
-
       {/* Sambandet, över station 2–4. Begreppen i det går att klicka på. */}
       {layout.link && (
         <div

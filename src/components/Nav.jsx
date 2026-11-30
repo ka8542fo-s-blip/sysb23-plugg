@@ -13,6 +13,7 @@ export const VIEW_LABELS = {
   java: "Java",
   modell: "Modellera",
   tenta: "Tenta",
+  karta: "Karta",
   bpmn: "BPMN-övningar",
   zachman: "Zachman (modul 4)",
   fordjupning: "Fördjupning",
@@ -28,6 +29,16 @@ export function viewsForCourse(course) {
     id,
     label: VIEW_LABELS[id] || id,
   }));
+}
+
+// Kompassen före ordet Karta i menyn.
+function CompassIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+      <circle cx="8" cy="8" r="6.3" />
+      <path d="M10.6 5.4 9.1 9.1 5.4 10.6 6.9 6.9z" fill="currentColor" fillOpacity="0.35" />
+    </svg>
+  );
 }
 
 export default function Nav({
@@ -76,18 +87,25 @@ export default function Nav({
             {tabs.map((item) => {
               const active = view === item.id;
               const showDot = item.id === "prov" && examRunning && !active;
+              // Kartan (Säkerhet) har en egen accent i mässing (.nav-karta i index.css).
+              const special = item.id === "karta";
               return (
                 <li key={item.id}>
                   <button
                     type="button"
                     onClick={() => onNavigate(item.id)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[14px] transition-colors duration-150 sm:gap-1.5 sm:px-3 sm:text-[15px] ${
-                      active
-                        ? "bg-pine font-medium text-paper hover:bg-pine-dark"
-                        : "text-ink/70 hover:bg-pine/[0.08] hover:text-pine active:bg-pine/[0.14]"
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[14px] sm:gap-1.5 sm:px-3 sm:text-[15px] ${
+                      special
+                        ? `nav-karta py-[5px] ${active ? "nav-karta-on" : ""}`
+                        : `transition-colors duration-150 ${
+                            active
+                              ? "bg-pine font-medium text-paper hover:bg-pine-dark"
+                              : "text-ink/70 hover:bg-pine/[0.08] hover:text-pine active:bg-pine/[0.14]"
+                          }`
                     }`}
                   >
+                    {special && <CompassIcon />}
                     {item.label}
                     {showDot && (
                       <>

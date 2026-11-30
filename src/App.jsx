@@ -4,6 +4,7 @@ import FloatingBackLink from "./components/FloatingBackLink.jsx";
 import { useTheme } from "./lib/useTheme.js";
 import Home from "./views/Home.jsx";
 import KnowledgeHub from "./views/KnowledgeHub.jsx";
+import Karta from "./components/karta/Karta.jsx";
 import Moduler from "./views/Moduler.jsx";
 import { migrateSplitCards } from "./lib/splitCards.js";
 import Practice from "./views/Practice.jsx";
@@ -263,7 +264,13 @@ export default function App() {
         theme={theme}
       />
 
-      <main key={course.id} id="innehall" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+      {/* Kartan (Säkerhet) får hela fönstrets bredd och mindre luft upptill,
+          så att ytan blir så stor som möjligt. */}
+      <main
+        key={course.id}
+        id="innehall"
+        className={shownView === "karta" && course.map ? "px-3 py-3 sm:px-4 sm:py-4" : "mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8"}
+      >
         {/* backLink: { view, label, title?, params? } — title är länktexten
             (standard "Tillbaka till schemat"), params skickas med tillbaka. */}
         {backLink && (
@@ -385,6 +392,7 @@ export default function App() {
             onResetPractice={handleResetPractice}
           />
         )}
+        {shownView === "karta" && course.map && <Karta course={course} navigate={navigate} params={viewParams} />}
         {shownView === "uppgifter" && <Assignments course={course} />}
         {shownView === "zachman" && (
           <Zachman

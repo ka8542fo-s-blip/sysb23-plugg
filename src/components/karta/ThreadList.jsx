@@ -93,9 +93,8 @@ export function ThreadStory({ map, thread, onThread, onStation = null }) {
 export default function ThreadList({ map, thread, onThread, onStation = null }) {
   return (
     <section aria-label="Röda trådar" className="min-w-0">
-      <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-wrong">Röda trådar</h2>
-      <p className="mt-1 text-[13px] leading-snug text-ink/65">Välj ett hot och följ det genom kartan.</p>
-      <div className="mt-2">
+      {!thread && <p className="text-[13.5px] leading-snug text-ink/70">Välj ett hot och följ det genom kartan.</p>}
+      <div className={thread ? "" : "mt-2"}>
         {thread ? (
           <ThreadStory map={map} thread={thread} onThread={onThread} onStation={onStation} />
         ) : (

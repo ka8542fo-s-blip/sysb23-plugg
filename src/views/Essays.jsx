@@ -131,7 +131,7 @@ export default function Essays({ course, params, essayState, setEssayState, navi
   const index = essays.indexOf(essay);
   // Sidokolumnen bredvid svaret: checklistan eller essäreceptet.
   const side = showChecklist ? "checklista" : showRecipe && course.map ? "recept" : null;
-  const openMap = (extra = {}) => navigate?.("las", { segment: "karta", ...extra, nonce: Date.now() }, BACK_TO_ESSAY);
+  const openMap = (extra = {}) => navigate?.("karta", { ...extra, nonce: Date.now() }, BACK_TO_ESSAY);
 
   const chip = (item, i) => (
     <button

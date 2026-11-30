@@ -176,11 +176,11 @@ export default function Home({
               onClick={() => navigate("sql")}
             />
           )}
-          {views.includes("las") && course.map && (
+          {views.includes("karta") && course.map && (
             <Shortcut
               title="Se kartan"
               hint="Hela delkursen i en modell, och hur den blir en essä"
-              onClick={() => navigate("las", { segment: "karta" })}
+              onClick={() => navigate("karta")}
             />
           )}
           {views.includes("ova") && (

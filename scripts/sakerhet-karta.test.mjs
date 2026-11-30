@@ -1,9 +1,10 @@
-// Kartan i Säkerhet (30 nov 2026): helhetsmodellen i Läs › Karta
+// Kartan i Säkerhet (30 nov 2026): helhetsmodellen i fliken Karta
 // (data/sakerhet/karta.js, components/karta/). Testet vaktar att modellen
 // hänger ihop (stationer, begrepp, trådar, NIST, essäreceptet), att varje
 // begrepp pekar på ett ställe som finns i kompendiet, att geometrin för
-// zoom och layout räknar rätt, och att de andra delkursernas Läs och Essä
-// är som förut.
+// zoom och layout räknar rätt, att det sparade läget följer med när
+// layouten ändras, att flikknappen har kontrast i båda temana, och att de
+// andra delkursernas menyer är som förut.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,7 +14,7 @@ import { CHECKLIST_HEADINGS, TEACHER_EXAMPLE } from "../src/data/sakerhet/essays
 import { anchorIdsIn } from "../src/lib/compendiumAnchor.js";
 import { BASE_DETAIL_AT, DETAIL_AT, THREAD_STEPS, firstSentence, forwardArrows, layoutMap, loopPath, threadStitches } from "../src/lib/mapLayout.js";
 import { centered, clampView, fitRect, fitView, scaleLimits, viewCenter, viewFromCenter, zoomAt } from "../src/lib/mapView.js";
-import { conceptIdsOf, readingSegments, threadsOf } from "../src/lib/mapState.js";
+import { LAYOUT_VERSION, conceptIdsOf, loadMapState, saveMapState, threadsOf } from "../src/lib/mapState.js";
 import { searchKnowledge } from "../src/lib/knowledgeSearch.js";
 
 const course = getCourse("sakerhet");
@@ -23,9 +24,11 @@ const stationById = Object.fromEntries(STATIONS.map((station) => [station.id, st
 const chapterById = Object.fromEntries(course.chapters.map((chapter) => [chapter.id, chapter]));
 const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
 
-test("delkursen har kartan, och Läs får segmentet Karta först", () => {
+test("delkursen har kartan som egen flik, mellan Tenta och Uppgifter", () => {
   assert.equal(course.map, karta);
-  assert.deepEqual(readingSegments(course), ["karta", "kompendium", "begrepp", "ordlista"]);
+  assert.deepEqual(course.views, ["las", "ova", "essa", "tenta", "karta", "uppgifter"]);
+  // Läs har sina tre segment som förut (ingen begränsning i manifestet).
+  assert.equal(course.readingSegments, undefined);
   assert.ok(CORE.length > 60, "kärnmeningen");
 });
 
@@ -162,7 +165,7 @@ test("layouten: sex stationer i rad utan att överlappa, grunden under alla, all
   const base = layout.rects[layout.base];
   assert.ok(base.y >= row[0].y + row[0].h + layout.band.h - 0.01);
   assert.ok(base.x <= row[0].x && base.x + base.w >= row[5].x + row[5].w, "grunden går under alla sex");
-  for (const rect of [...Object.values(layout.rects), layout.core, layout.link]) {
+  for (const rect of [...Object.values(layout.rects), layout.link]) {
     assert.ok(rect.x >= 0 && rect.y >= 0 && rect.x + rect.w <= layout.world.width && rect.y + rect.h <= layout.world.height);
   }
   // Skyddet (tre kolumner) är bredare än de andra.
@@ -224,12 +227,99 @@ test("sökningen i Läs hittar kartans begrepp", () => {
   assert.deepEqual(searchKnowledge({ query: "residual risk", chapters: [], topics: [], glossary: [] }).map, []);
 });
 
-test("de andra delkursernas Läs och Essä är som förut", () => {
+// Det sparade läget (sysb23:karta) i en enkel låtsaslagring.
+function withStorage(initial, run) {
+  const store = new Map(Object.entries(initial));
+  const previous = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem: (key) => (store.has(key) ? store.get(key) : null),
+    setItem: (key, value) => store.set(key, String(value)),
+    removeItem: (key) => store.delete(key),
+  };
+  try {
+    return run(store);
+  } finally {
+    if (previous === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = previous;
+  }
+}
+
+test("det som sparats före flytten till en egen flik finns kvar", () => {
+  const old = { mode: "karta", view: { k: 2.5, cx: 400, cy: 300 }, thread: "phishing", nist: true, concept: "residual-risk", recipe: true, essayRecipe: true };
+  withStorage({ "sysb23:karta": JSON.stringify({ sakerhet: old }) }, (store) => {
+    const state = loadMapState("sakerhet", karta);
+    assert.equal(state.mode, "karta");
+    assert.equal(state.thread, "phishing");
+    assert.equal(state.nist, true);
+    assert.equal(state.concept, "residual-risk");
+    assert.equal(state.essayRecipe, true);
+    // Kärnmeningen ligger inte längre på ytan: samma ställe står i mitten.
+    assert.deepEqual(state.view, { k: 2.5, cx: 400, cy: 234 });
+    // Receptet som stod öppet över kartan är nu panelens flik.
+    assert.equal(state.panel, "recept");
+    assert.equal(state.recipe, undefined);
+    assert.equal(state.v, LAYOUT_VERSION);
+    // Sparas läget skrivs den nya layouten, och vyn flyttas inte en gång till.
+    saveMapState("sakerhet", { nist: false });
+    const saved = JSON.parse(store.get("sysb23:karta")).sakerhet;
+    assert.equal(saved.v, LAYOUT_VERSION);
+    assert.equal(saved.nist, false);
+    assert.deepEqual(loadMapState("sakerhet", karta).view, { k: 2.5, cx: 400, cy: 234 });
+  });
+  // Inget sparat: kartan visas hel, med panelen hopfälld.
+  withStorage({}, () => {
+    const state = loadMapState("sakerhet", karta);
+    assert.equal(state.view, null);
+    assert.equal(state.panel, null);
+    assert.equal(state.touchTip, true);
+  });
+  // Id:n som inte finns längre faller bort.
+  withStorage({ "sysb23:karta": JSON.stringify({ sakerhet: { thread: "finns-inte", concept: "nej", panel: "okänd", v: 2 } }) }, () => {
+    const state = loadMapState("sakerhet", karta);
+    assert.equal(state.thread, null);
+    assert.equal(state.concept, null);
+    assert.equal(state.panel, null);
+  });
+});
+
+// Kontrast enligt WCAG mellan två färger [r, g, b].
+function contrast(a, b) {
+  const luminance = (color) => {
+    const [r, g, bl] = color.map((value) => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+const mix = (top, bottom, alpha) => top.map((value, i) => value * alpha + bottom[i] * (1 - alpha));
+
+test("flikknappen Karta: mässingsaccent med god kontrast, vald och ovald, ljust och mörkt", () => {
+  const [lightBlock, darkBlock] = css.split(':root[data-theme="dark"]');
+  for (const [name, block] of [["ljust", lightBlock], ["mörkt", darkBlock]]) {
+    const channel = (variable) => {
+      const match = new RegExp(`--${variable}:\\s*(\\d+) (\\d+) (\\d+)`).exec(block);
+      assert.ok(match, `${name}: --${variable}`);
+      return match.slice(1).map(Number);
+    };
+    const paper = channel("paper-rgb");
+    const brass = channel("brass-rgb");
+    // Ovald: mässingsfärgad text på papper med en svag mässingston (9 %, 16 % vid hovring).
+    for (const tint of [0.09, 0.16]) {
+      assert.ok(contrast(channel("brass-text-rgb"), mix(brass, paper, tint)) >= 4.5, `${name}: ovald, toning ${tint}`);
+    }
+    // Vald: mörk text på fylld mässing.
+    assert.ok(contrast(channel("on-brass-rgb"), brass) >= 4.5, `${name}: vald`);
+  }
+  for (const rule of [".nav-karta {", ".nav-karta:hover {", ".nav-karta-on,"]) assert.ok(css.includes(rule), rule);
+});
+
+test("de andra delkursernas menyer, Läs och Essä är som förut", () => {
   for (const other of courses) {
     if (other.id === "sakerhet") continue;
     assert.equal(other.map, null, other.id);
-    const segments = readingSegments(other);
-    assert.ok(!segments.includes("karta"), other.id);
-    assert.deepEqual(segments, other.readingSegments ?? ["kompendium", "begrepp", "ordlista"], other.id);
+    assert.ok(!(other.views || []).includes("karta"), other.id);
   }
 });

@@ -9,9 +9,10 @@
 //
 // Sex stationer på en bana, vänster till höger; stationen med `columns`
 // (Skyddet) är bredare. Stationen med `base` ligger som en grund under alla.
-// Ovanför banan: kärnmeningen, sambandet (över station 2–4) och raden för
-// NIST-etiketterna. Mellan banan och grunden: bandet med loopen tillbaka och
-// de röda trådarnas stygn.
+// Ovanför banan: sambandet (över station 2–4) och raden för NIST-etiketterna.
+// Mellan banan och grunden: bandet med loopen tillbaka och de röda trådarnas
+// stygn. Kärnmeningen står i sidans huvud, inte på ytan (sedan 30 nov, när
+// kartan fick en egen flik; lib/mapState.js flyttar äldre sparade vyer).
 
 export const WORLD_WIDTH = 1000;
 export const DETAIL = 3.2; // stationernas detaljyta är ritad i den skalan
@@ -22,10 +23,9 @@ export const BASE_DETAIL_AT = 1.3;
 const PAD = 10;
 const GAP = 14;
 const WIDE = 255;
-const CORE = { y: 10, h: 62 };
-const LINK = { y: 78, h: 38 };
-const NIST = { y: 120, h: 26 };
-const ROW = { y: 148, h: 238 };
+const LINK = { y: 12, h: 38 };
+const NIST = { y: 54, h: 26 };
+const ROW = { y: 82, h: 238 };
 const BAND = { h: 50 };
 const BASE = { h: 120 };
 
@@ -68,7 +68,6 @@ export function layoutMap(stations) {
 
   return {
     world: { width: WORLD_WIDTH, height },
-    core: { x: PAD, y: CORE.y, w: WORLD_WIDTH - 2 * PAD, h: CORE.h },
     link,
     nist: { y: NIST.y, h: NIST.h },
     band,

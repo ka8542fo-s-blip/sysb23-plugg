@@ -16,7 +16,7 @@ under prefixet `sysb23:`. All UI-text på svenska.
   bygger och publicerar via `.github/workflows/deploy.yml` (~40 s). Vänta in
   körningen med `gh run watch` och verifiera live efter varje push.
 - **Dev-server:** `preview_start {name: "sysb23-plugg"}` (`.claude/launch.json`), port 5173.
-- **Test:** `npm test` = 857 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-30.
+- **Test:** `npm test` = 859 fall (node:test, `scripts/*.test.mjs`), alla gröna 2026-11-30.
 - **Kursmaterialet ligger lokalt, aldrig i repot:** decken i
   `~/Desktop/Skola/SKOLA T3/___Lectures_export` (nya HT26-decken Fö1, Fö2–3,
   Fö4, Fö5, Fö7). **Fö6 finns i HT2026-version sedan 2026-09-30:**
@@ -50,7 +50,7 @@ kapitel: allt UI läser `chapter.number`.
 | strategi | komplett | 11 kapitel (kap `digital` = nr 9 ur Weavers föreläsning 1; kap9/kap10 är nr 10/11), 14 ämnen, 124 termer, 71 frågor (designregler i filens kommentar, mätskript `scripts/check-fragebank.mjs`), 4 essäer, `practiceBy: "chapter"`. Tillägg 2026-09-09 ur Weavers föreläsning 2: kapitel 2 value creation/value capture, kapitel 6 stuck in the middle + omskrivet RBV-avsnitt med VRIO och de tre imitationshindren + nya avsnitt "Dynamiska förmågor" (Teece: sensing/seizing/transforming) och "Sex sätt att nå uthållig konkurrensfördel" + omskrivet Mintzberg-avsnitt med Waters fem termer och Honda/Netflix, kapitel 8 hållbarhetens tidslinje (CSRD) och "Tre termer att hålla isär: CSR, TBL och ESG" (internt/externt är det som prövas). Sju frågor str-q67…73, sju ordlistetermer, essächecklistan för lärande organisation har de tre godtagbara perspektiven |
 | databaser | komplett mot tentan | se nedan |
 | process | aktiv (2026-09-29) | se "Processorienterad verksamhetsutveckling (BPM)" nedan |
-| sakerhet | aktiv (2026-11-13, utbyggd 22, 24, 25 och 30 nov) | Läs (Kartan: helhetsmodell på en zoombar yta med essärecept, 30 nov; sammanfattning med lärarens poäng och fokus, tre föreläsningar, 16 bokkapitel, ordlista), Öva (tentans tre flervalsdelar: Gamla tentor, Föreläsningarna, Bokkapitlen), Essä (lärarens exempel + 9 scenarioessäer), Tenta (fem fasta provtentor i årets format, Provtenta 1 mest sannolik, 30 nov), Uppgifter — se "Säkerhet i informationssystem" nedan |
+| sakerhet | aktiv (2026-11-13, utbyggd 22, 24, 25 och 30 nov) | Karta (egen flik: helhetsmodell på en zoombar yta med essärecept, 30 nov), Läs (sammanfattning med lärarens poäng och fokus, tre föreläsningar, 16 bokkapitel, ordlista), Öva (tentans tre flervalsdelar: Gamla tentor, Föreläsningarna, Bokkapitlen), Essä (lärarens exempel + 9 scenarioessäer), Tenta (fem fasta provtentor i årets format, Provtenta 1 mest sannolik, 30 nov), Uppgifter — se "Säkerhet i informationssystem" nedan |
 | arkitektur | aktiv (2026-11-13) | Lärarens tre moduldokument på svenska (22 nov): Moduler (12 moduler med frågorna på sidan), Öva (136 frågor + 53 förklarakort), Statistik — se "Verksamhetsarkitektur" nedan |
 
 **Databaser** (`views: las, sql, modell, tenta, ova, statistik`; Prov medvetet borta):
@@ -1146,7 +1146,7 @@ commit 36eb36f–55059a1.)
 `"<kurs>:tenta"` —, `practiceOrder`, `practiceTopics`, `practiceScope`,
 `practiceExams`, `practiceExamOrder`, och för Säkerhets delar
 `practicePart`, `practiceOldMode`, `practicePartTopics["<kurs>:<del>"]`), `lasSegment`, `delkurs`, `schemaVy`,
-`upplasningstakt`, `sprak` (kompendiets språk per delkurs, Säkerhet), `karta` (Kartan i Säkerhet: läge, vy, tråd, NIST, begrepp, recept), `sqlSlump`, `sqlLage`, `sqlOppen`, `sqlHjalp`,
+`upplasningstakt`, `sprak` (kompendiets språk per delkurs, Säkerhet), `karta` (fliken Karta i Säkerhet: läge, vy, tråd, NIST, begrepp, panel), `sqlSlump`, `sqlLage`, `sqlOppen`, `sqlHjalp`,
 `sqlSlumpUppgift`, `bpmnUppgift` (senast öppna BPMN-uppgiften), `bpmnOrdning`
 ("ordning" | "slump"), `ovaGenomgang` (Genomgång i Öva per delkurs: avbetade
 frågor och fel att göra om; nollställs bara med "Börja om genomgången"),
@@ -1718,9 +1718,12 @@ push, changelog-id efter det högsta på origin.
   kvar. En mening vid `#incidentstegen` (svenska och engelska), i
   ordlistan och i fallgropen i `risk-privacy` säger att NIST SP 800-61
   rev. 2 också har Preparation, före incidenten. Ändra inte svaret.
-- **Kartan (30 nov, `cc-prompt-sakerhet-kartan.md`):** Läs › Karta, först
-  i växeln och bara här (`map` i manifestet; `readingSegments` i
-  `lib/mapState.js` lägger segmentet först). Kasper ville ha en enda modell
+- **Kartan (30 nov, `cc-prompt-sakerhet-kartan.md` och
+  `-kartan-tradar.md`):** egen flik, **Karta**, mellan Tenta och Uppgifter
+  (`karta` i `views` och `map` i manifestet; bara Säkerhet). Byggdes först
+  som ett segment i Läs och flyttades samma kväll: Läs har Kompendium,
+  Begrepp och Ordlista som förut, och ett sparat `lasSegment: "karta"`
+  faller tillbaka på Kompendium. Kasper ville ha en enda modell
   som visar hur allt hänger ihop och som blir skelettet i vilken essä som
   helst: övergripande förståelse, inte detaljer till flervalsdelen.
   - **Innehållet** är `data/sakerhet/karta.js`: `CORE` (kärnmeningen),
@@ -1781,19 +1784,40 @@ push, changelog-id efter det högsta på origin.
     tråden tänder sina begrepp och tonar ned resten, och stygnen under
     banan har pilar som visar riktningen; tråden börjar i ringen på station
     3. **NIST-lagret** är mässingsfärgade etiketter över stationerna.
-  - **Som text** (`MapText`): samma innehåll som en läsbar sida, förvalt
-    på en smal skärm. Sökningen i Läs hittar kartans begrepp (gruppen
-    Kartan) och öppnar dem på kartan.
-  - **Essäreceptet** (`EssayRecipe`): panel över kartan, sist i textvyn,
+  - **Som text** (`MapText`): samma innehåll som en läsbar sida, med
+    hopplänkar till stationerna, trådarna och receptet. Sökningen i Läs
+    hittar kartans begrepp (gruppen Kartan) och öppnar dem i fliken Karta.
+  - **Essäreceptet** (`EssayRecipe`): i kartans sidopanel, sist i textvyn,
     och bredvid svaret i Essä (knappen "Visa essäreceptet" på varje essä
     och rutan "Kartan och essäreceptet" överst; samma kolumn som
     checklistan). Från Essä går "Öppna kartan" och stationernas etiketter
     till kartan med "Tillbaka till essän"; utkastet ligger i `essays` som
     förut.
+  - **Fliken och sidan (30 nov):** flikknappen är den enda med egen accent
+    (Kaspers önskan: den ska kännas som det mest värdefulla på sidan, men
+    inte skrika): `.nav-karta` i `index.css`, tunn mässingsram, svag
+    toning, mässingsfärgad text och en liten kompass; vald är den fylld
+    mässing med mörk text (`--on-brass-rgb`). Vid hovring drar ett svagt
+    ljus över knappen en gång; ingen annan animation. Kontrasten i båda
+    temana vaktas av testet. Sidan är lugn: en rad med namnet,
+    kärnmeningen (som därför inte längre står på ytan) och kontrollerna
+    (Karta/Som text, −, +, Visa allt, Helskärm), och under den fyller ytan
+    fönstret (`useFillHeight` i `Karta.jsx`; `<main>` har full bredd för
+    den här vyn). Trådar, essärecept och NIST-lagret ligger i
+    `MapSidePanel`: hopfälld från början som en smal list med tre knappar,
+    utfälld en panel med flikarna Trådar och Essärecept; på en smal skärm
+    ligger listen under kartan och panelen kommer upp underifrån. Inget
+    stående tips; tipset för pekskärm visas bara på pekskärm och går att
+    stänga. Ingångarna pekar på fliken: Essä (`navigate("karta", …)` med
+    "Tillbaka till essän"), Hem, sökningen i Läs (gruppen Kartan) och
+    "Läs i kompendiet" med vägen tillbaka till kartan.
   - **Sparas** i `sysb23:karta` per delkurs (`lib/mapState.js`): läget
     (karta/text), vyn som mittpunkt och skala (null = Visa allt), vald
-    tråd, NIST-lagret, öppet begrepp, om receptet står öppet över kartan
-    och om det står öppet i Essä.
+    tråd, NIST-lagret, öppet begrepp, panelens flik (null = hopfälld), om
+    tipset för pekskärm är stängt och om receptet står öppet i Essä. `v`
+    är layoutens version: lägen sparade före flytten (v 1) får vyn
+    flyttad 66 enheter uppåt, eftersom kärnmeningen lämnade ytan, och
+    `recipe: true` blir panelens flik Essärecept.
   - **Stationernas kulörer** är `--st-<id>` i `index.css` (ljust och
     mörkt), samma i kartan, panelen, textvyn och receptet; rött är
     trådarna. Loopens text ("Lär av det och börja om (Plan-Do-Check-Act)")

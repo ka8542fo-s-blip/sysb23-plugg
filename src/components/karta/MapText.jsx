@@ -3,15 +3,16 @@ import { THREAD_STEPS } from "../../lib/mapLayout.js";
 import EssayRecipe from "./EssayRecipe.jsx";
 import StationTag, { StationNumber, stationStyle } from "./StationTag.jsx";
 
-// "Visa som text": hela kartan som en vanlig, läsbar sida, i samma ordning
-// som på canvasen: kärnmeningen, sambandet, de sju stationerna med sina
-// begrepp, de röda trådarna, NIST:s ord och essäreceptet. För mobilen, och
-// för den som hellre läser än zoomar. `focus` ({ concept } eller
-// { station } eller { recipe: true }, med `key`) rullar till stället.
+// "Som text": hela kartan som en vanlig, läsbar sida, i samma ordning som på
+// ytan: sambandet, de sju stationerna med sina begrepp, de röda trådarna,
+// NIST:s ord och essäreceptet (kärnmeningen står i sidans huvud). För den
+// som hellre läser än zoomar. `focus` ({ concept } eller { station } eller
+// { threads: true } eller { recipe: true }, med `key`) rullar till stället.
 
 export const textId = {
   concept: (id) => `karta-begrepp-${id}`,
   station: (id) => `karta-station-${id}`,
+  threads: "karta-tradar",
   recipe: "karta-recept",
 };
 
@@ -39,7 +40,15 @@ export default function MapText({ map, focus = null, onRead, onStation = null })
 
   useEffect(() => {
     if (!focus) return;
-    const id = focus.concept ? textId.concept(focus.concept) : focus.station ? textId.station(focus.station) : focus.recipe ? textId.recipe : null;
+    const id = focus.concept
+      ? textId.concept(focus.concept)
+      : focus.station
+        ? textId.station(focus.station)
+        : focus.threads
+          ? textId.threads
+          : focus.recipe
+            ? textId.recipe
+            : null;
     if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
   }, [focus]);
 
@@ -57,8 +66,7 @@ export default function MapText({ map, focus = null, onRead, onStation = null })
   return (
     <div className="max-w-3xl space-y-10 text-[15px] leading-relaxed">
       <section>
-        <p className="font-display text-2xl leading-snug text-pine">{map.CORE}</p>
-        <p className="mt-4 rounded-lg border border-dashed border-line-strong px-4 py-3">
+        <p className="rounded-lg border border-dashed border-line-strong px-4 py-3">
           {map.LINK.map((part, index) => (
             <span key={index}>
               {part.en ? (
@@ -109,7 +117,7 @@ export default function MapText({ map, focus = null, onRead, onStation = null })
         ))}
       </section>
 
-      <section>
+      <section id={textId.threads} className="scroll-mt-40">
         <h2 className="font-display text-xl text-wrong">Röda trådar</h2>
         <p className="mt-1 text-ink/75">
           En tråd följer ett hot genom kartan: vad som händer, vad som står på spel, hur vi skyddar oss och vad vi gör om det ändå händer. Siffran visar
