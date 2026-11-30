@@ -142,7 +142,9 @@ export default function Karta({ course, navigate, params = null }) {
 
   const zoomButton = "btn-secondary px-3 py-1.5 text-sm";
   return (
-    <div className={full ? "fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-paper p-3 sm:p-4" : "flex flex-col gap-3"}>
+    // !mt-0: Läs lägger luft mellan sina delar (space-y), och den luften
+    // skulle annars flytta ned helskärmsytan så att sidhuvudet syntes ovanför.
+    <div className={full ? "fixed inset-0 z-50 !mt-0 flex flex-col gap-3 overflow-y-auto bg-paper p-3 sm:p-4" : "flex flex-col gap-3"}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="w-56 max-w-full">
           <SegmentedControl compact label="Visa kartan som" segments={MODES} value={mode} onChange={(next) => update({ mode: next })} />
