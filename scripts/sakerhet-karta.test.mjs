@@ -1,0 +1,214 @@
+// Kartan i Säkerhet (30 nov 2026): helhetsmodellen i Läs › Karta
+// (data/sakerhet/karta.js, components/karta/). Testet vaktar att modellen
+// hänger ihop (stationer, begrepp, trådar, NIST, essäreceptet), att varje
+// begrepp pekar på ett ställe som finns i kompendiet, att geometrin för
+// zoom och layout räknar rätt, och att de andra delkursernas Läs och Essä
+// är som förut.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { courses, getCourse } from "../src/data/index.js";
+import * as karta from "../src/data/sakerhet/karta.js";
+import { CHECKLIST_HEADINGS, TEACHER_EXAMPLE } from "../src/data/sakerhet/essays.js";
+import { anchorIdsIn } from "../src/lib/compendiumAnchor.js";
+import { BASE_DETAIL_AT, DETAIL_AT, THREAD_STEPS, forwardArrows, layoutMap, loopPath, threadStitches } from "../src/lib/mapLayout.js";
+import { centered, clampView, fitRect, fitView, scaleLimits, viewCenter, viewFromCenter, zoomAt } from "../src/lib/mapView.js";
+import { conceptIdsOf, readingSegments, threadsOf } from "../src/lib/mapState.js";
+import { searchKnowledge } from "../src/lib/knowledgeSearch.js";
+
+const course = getCourse("sakerhet");
+const { STATIONS, CONCEPTS, THREADS, NIST, RECIPE, LINK, CORE } = karta;
+const conceptById = Object.fromEntries(CONCEPTS.map((concept) => [concept.id, concept]));
+const stationById = Object.fromEntries(STATIONS.map((station) => [station.id, station]));
+const chapterById = Object.fromEntries(course.chapters.map((chapter) => [chapter.id, chapter]));
+const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+
+test("delkursen har kartan, och Läs får segmentet Karta först", () => {
+  assert.equal(course.map, karta);
+  assert.deepEqual(readingSegments(course), ["karta", "kompendium", "begrepp", "ordlista"]);
+  assert.ok(CORE.length > 60, "kärnmeningen");
+});
+
+test("sju stationer: sex på banan och styrningen som grund, Skyddet med tre kolumner", () => {
+  assert.deepEqual(STATIONS.map((station) => station.number), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(STATIONS.filter((station) => station.base).map((station) => station.number), [7]);
+  const withColumns = STATIONS.filter((station) => station.columns);
+  assert.deepEqual(withColumns.map((station) => station.number), [5]);
+  assert.deepEqual(withColumns[0].columns.map((column) => column.en), ["management controls", "operational controls", "technical controls"]);
+  for (const station of STATIONS) {
+    for (const field of ["name", "question", "sources", "essay", "english", "example"]) {
+      assert.ok(station[field]?.trim(), `${station.id}.${field}`);
+    }
+    // En kulör per station, i båda temana (index.css).
+    assert.equal(css.split(`--st-${station.id}:`).length - 1, 2, `--st-${station.id} i ljust och mörkt`);
+    // 4–8 begrepp per station; i Skyddet per kolumn.
+    const groups = station.columns ? station.columns.map((column) => column.concepts) : [station.concepts];
+    for (const ids of groups) assert.ok(ids.length >= 4 && ids.length <= 8, `${station.id}: ${ids.length} begrepp`);
+  }
+});
+
+test("varje begrepp har text, en station och ett ställe som finns i kompendiet", () => {
+  assert.equal(new Set(CONCEPTS.map((concept) => concept.id)).size, CONCEPTS.length, "unika id");
+  const placed = STATIONS.flatMap((station) => conceptIdsOf(station).map((id) => [id, station.id]));
+  assert.equal(new Set(placed.map(([id]) => id)).size, placed.length, "ett begrepp står på ett ställe");
+  assert.deepEqual(placed.map(([id]) => id).sort(), CONCEPTS.map((concept) => concept.id).sort(), "alla begrepp står på kartan");
+  const stationOf = Object.fromEntries(placed);
+  for (const concept of CONCEPTS) {
+    assert.ok(concept.term?.trim() && concept.text?.trim(), concept.id);
+    // Enradsförklaringen ska rymmas på stationen.
+    assert.ok(concept.short?.trim() && concept.short.length <= 90, `${concept.id}: short`);
+    assert.equal(concept.station, stationOf[concept.id], `${concept.id}: station`);
+    const chapter = chapterById[concept.chapter];
+    assert.ok(chapter, `${concept.id}: kapitlet ${concept.chapter}`);
+    assert.ok(anchorIdsIn(chapter.body).includes(concept.anchor), `${concept.id}: ${concept.chapter}#${concept.anchor} finns inte`);
+  }
+});
+
+test("sambandet pekar på begrepp som finns", () => {
+  const linked = LINK.filter((part) => part.concept);
+  assert.ok(linked.length >= 4);
+  for (const part of linked) assert.ok(conceptById[part.concept], part.concept);
+  assert.ok(LINK.map((part) => part.text).join("").length > 60);
+});
+
+test("varje röd tråd går hot → mål → skydd → om det händer, och tänder begrepp som finns", () => {
+  assert.ok(THREADS.length >= 6);
+  assert.equal(new Set(THREADS.map((thread) => thread.id)).size, THREADS.length);
+  assert.deepEqual(THREAD_STEPS.map((step) => step.station), ["hot", "mal", "skydd", "hantering"]);
+  for (const step of THREAD_STEPS) assert.ok(stationById[step.station], step.station);
+  for (const thread of THREADS) {
+    for (const step of THREAD_STEPS) assert.ok(thread.cells[step.station]?.trim(), `${thread.id}: ${step.station}`);
+    assert.ok(thread.concepts.length >= 3, thread.id);
+    for (const id of thread.concepts) assert.ok(conceptById[id], `${thread.id}: ${id}`);
+    // Tråden tänder begrepp på hotet, målet och skyddet. Det fjärde steget
+    // har alltid sin text, men inte alltid ett begrepp (avlyssning går
+    // knappt att upptäcka: där ligger tyngden på att förebygga).
+    const lit = new Set(thread.concepts.map((id) => conceptById[id].station));
+    for (const step of THREAD_STEPS.slice(0, 3)) assert.ok(lit.has(step.station), `${thread.id}: inget begrepp på ${step.station}`);
+  }
+  assert.ok(threadsOf(karta, THREADS[0].concepts[0]).includes(THREADS[0]));
+});
+
+test("NIST-lagret täcker station 2–7", () => {
+  const covered = NIST.flatMap((entry) => entry.stations);
+  for (const id of covered) assert.ok(stationById[id], id);
+  assert.deepEqual([...covered].sort(), STATIONS.filter((station) => station.number >= 2).map((station) => station.id).sort());
+  assert.deepEqual(NIST.find((entry) => entry.stations.includes("styrning"))?.name, "Govern");
+});
+
+test("essäreceptet: lärarens sex krav, sex delar, fem frågor, spänningar med ställe i kompendiet", () => {
+  assert.deepEqual(RECIPE.requirements.map((item) => item.heading), CHECKLIST_HEADINGS);
+  assert.equal(RECIPE.outline.length, 6);
+  for (const item of [...RECIPE.requirements, ...RECIPE.outline]) {
+    assert.ok(item.stations.length > 0);
+    for (const id of item.stations) assert.ok(stationById[id], id);
+  }
+  // Varje station används av någon del av essän.
+  const used = new Set(RECIPE.outline.flatMap((part) => part.stations));
+  for (const station of STATIONS) assert.ok(used.has(station.id), `${station.id} används inte i essäns delar`);
+  // Ordförslaget summerar till tentans 700 ord, och sägs vara ett förslag.
+  assert.equal(RECIPE.outline.reduce((sum, part) => sum + part.words, 0), course.essayWordLimit);
+  assert.match(RECIPE.wordsNote, /förslag/);
+  assert.equal(RECIPE.questions.length, 5);
+  assert.ok(RECIPE.tensions.length >= 4);
+  for (const tension of RECIPE.tensions) {
+    assert.ok(tension.title?.trim() && tension.text?.trim(), tension.id);
+    assert.ok(anchorIdsIn(chapterById[tension.chapter]?.body).includes(tension.anchor), `${tension.id}: ${tension.chapter}#${tension.anchor}`);
+  }
+  assert.equal(RECIPE.example.question, TEACHER_EXAMPLE);
+});
+
+test("klartext: inga interna id eller förkortningar i det som visas", () => {
+  const visible = [
+    CORE,
+    ...LINK.map((part) => part.text),
+    ...STATIONS.flatMap((station) => [station.name, station.question, station.sources, station.essay, station.example, ...(station.columns || []).map((column) => column.title)]),
+    ...CONCEPTS.flatMap((concept) => [concept.term, concept.short, concept.text]),
+    ...THREADS.flatMap((thread) => [thread.name, ...Object.values(thread.cells)]),
+    ...RECIPE.outline.flatMap((part) => [part.part, part.write]),
+    ...RECIPE.requirements.map((item) => item.how),
+    ...RECIPE.tensions.flatMap((tension) => [tension.title, tension.text]),
+    ...RECIPE.questions,
+    RECIPE.wordsNote,
+    RECIPE.conceptsNote,
+  ].join("\n");
+  assert.doesNotMatch(visible, /\bFö ?\d|HT ?25|\bUF\b|sak-\d|\bbok\d+\b|docx/);
+});
+
+test("layouten: sex stationer i rad utan att överlappa, grunden under alla, allt inom världen", () => {
+  const layout = layoutMap(STATIONS);
+  assert.deepEqual(layout.row, STATIONS.filter((station) => !station.base).map((station) => station.id));
+  assert.equal(layout.base, "styrning");
+  const row = layout.row.map((id) => layout.rects[id]);
+  for (let i = 1; i < row.length; i++) assert.ok(row[i].x >= row[i - 1].x + row[i - 1].w + 8, "mellanrum mellan stationerna");
+  const base = layout.rects[layout.base];
+  assert.ok(base.y >= row[0].y + row[0].h + layout.band.h - 0.01);
+  assert.ok(base.x <= row[0].x && base.x + base.w >= row[5].x + row[5].w, "grunden går under alla sex");
+  for (const rect of [...Object.values(layout.rects), layout.core, layout.link]) {
+    assert.ok(rect.x >= 0 && rect.y >= 0 && rect.x + rect.w <= layout.world.width && rect.y + rect.h <= layout.world.height);
+  }
+  // Skyddet (tre kolumner) är bredare än de andra.
+  assert.ok(layout.rects.skydd.w > 1.5 * layout.rects.hot.w);
+  // Sambandet ligger över station 2–4.
+  assert.equal(layout.link.x, layout.rects.mal.x);
+  assert.ok(Math.abs(layout.link.x + layout.link.w - (layout.rects.risk.x + layout.rects.risk.w)) < 0.01);
+  assert.equal(forwardArrows(layout).length, 5);
+  assert.ok(loopPath(layout, "hantering", "risk").d.startsWith("M"));
+  const { nodes, stitches } = threadStitches(layout);
+  assert.deepEqual(nodes.map((node) => node.station), ["hot", "mal", "skydd", "hantering"]);
+  assert.equal(stitches.length, 3);
+  assert.ok(BASE_DETAIL_AT < DETAIL_AT, "grundens detaljer visas före stationernas");
+});
+
+test("zoom och panorering: geometrin", () => {
+  const world = layoutMap(STATIONS).world;
+  const viewport = { width: 960, height: 540 };
+  const fit = fitView(viewport, world);
+  // "Visa allt": hela världen syns, centrerad, och den utzoomade nivån gäller.
+  assert.ok(fit.x >= 0 && fit.y >= 0);
+  assert.ok(world.width * fit.k <= viewport.width && world.height * fit.k <= viewport.height);
+  assert.ok(fit.k < BASE_DETAIL_AT);
+  // Mittpunkten överlever sparning och en annan fönsterstorlek.
+  const center = viewCenter(fit, viewport);
+  assert.ok(Math.abs(center.cx - world.width / 2) < 0.01 && Math.abs(center.cy - world.height / 2) < 0.01);
+  const restored = viewFromCenter(center, { width: 1200, height: 700 });
+  assert.deepEqual(viewCenter(restored, { width: 1200, height: 700 }), center);
+  assert.equal(viewFromCenter(null, viewport), null);
+  assert.equal(viewFromCenter({ k: 0, cx: 1, cy: 1 }, viewport), null);
+  // Zoom mot pekaren: punkten under pekaren står still.
+  const point = { x: 300, y: 200 };
+  const before = { x: (point.x - fit.x) / fit.k, y: (point.y - fit.y) / fit.k };
+  const limits = scaleLimits(viewport, world);
+  const zoomed = zoomAt(fit, point, 2, limits);
+  assert.ok(Math.abs(zoomed.k - fit.k * 2) < 1e-9);
+  assert.ok(Math.abs((point.x - zoomed.x) / zoomed.k - before.x) < 1e-6 && Math.abs((point.y - zoomed.y) / zoomed.k - before.y) < 1e-6);
+  // Skalan hålls inom gränserna.
+  assert.equal(zoomAt(fit, point, 1000, limits).k, limits.max);
+  assert.equal(zoomAt(fit, point, 0.001, limits).k, limits.min);
+  // Världen går inte att dra ur bild.
+  const lost = clampView({ k: 1, x: 5000, y: -5000 }, viewport, world);
+  assert.ok(lost.x < viewport.width && lost.y + world.height > 0);
+  // Zooma till en station: begreppen blir läsbara och stationens vänsterkant syns.
+  const rect = layoutMap(STATIONS).rects.hot;
+  const focused = fitRect(viewport, rect, { minScale: DETAIL_AT + 0.05, maxScale: 3.5 });
+  assert.ok(focused.k >= DETAIL_AT);
+  assert.ok(rect.x * focused.k + focused.x >= 0 && rect.y * focused.k + focused.y >= 0);
+  assert.deepEqual(centered(viewport, 0, 0, 1), { k: 1, x: 480, y: 270 });
+});
+
+test("sökningen i Läs hittar kartans begrepp", () => {
+  const results = searchKnowledge({ query: "residual risk", chapters: [], topics: [], glossary: [], map: karta });
+  assert.ok(results.map.some((hit) => hit.id === "residual-risk" || /residual/i.test(hit.title)), "residual risk");
+  assert.equal(results.total, results.map.length);
+  assert.deepEqual(searchKnowledge({ query: "residual risk", chapters: [], topics: [], glossary: [] }).map, []);
+});
+
+test("de andra delkursernas Läs och Essä är som förut", () => {
+  for (const other of courses) {
+    if (other.id === "sakerhet") continue;
+    assert.equal(other.map, null, other.id);
+    const segments = readingSegments(other);
+    assert.ok(!segments.includes("karta"), other.id);
+    assert.deepEqual(segments, other.readingSegments ?? ["kompendium", "begrepp", "ordlista"], other.id);
+  }
+});

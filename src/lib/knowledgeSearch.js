@@ -1,4 +1,5 @@
-// Gemensam sökning över kompendium, begrepp och ordlista.
+// Gemensam sökning över kompendium, begrepp och ordlista, och över kartans
+// begrepp i delkurser som har en karta (Säkerhet).
 
 const EXCERPT_RADIUS = 90;
 
@@ -34,7 +35,7 @@ function plain(markdown) {
     .trim();
 }
 
-export function searchKnowledge({ query, chapters, topics, glossary }) {
+export function searchKnowledge({ query, chapters, topics, glossary, map = null }) {
   const needle = query.trim();
   if (needle.length < 2) return null;
   const q = normalize(needle);
@@ -85,11 +86,24 @@ export function searchKnowledge({ query, chapters, topics, glossary }) {
       excerpt: excerptAround(entry.definition, needle),
     }));
 
+  // Kartans begrepp: träff i termen, enradsförklaringen eller texten.
+  const stationName = Object.fromEntries((map?.STATIONS || []).map((station) => [station.id, `${station.number} ${station.name}`]));
+  const mapHits = (map?.CONCEPTS || [])
+    .filter((concept) => [concept.term, concept.short, concept.text].some((text) => normalize(text).includes(q)))
+    .map((concept) => ({
+      kind: "map",
+      id: concept.id,
+      title: concept.term,
+      where: stationName[concept.station] ?? "",
+      excerpt: excerptAround(concept.text, needle) || excerptAround(concept.short, needle),
+    }));
+
   return {
     query: needle,
     chapters: chapterHits,
     topics: topicHits,
     glossary: glossaryHits,
-    total: chapterHits.length + topicHits.length + glossaryHits.length,
+    map: mapHits,
+    total: chapterHits.length + topicHits.length + glossaryHits.length + mapHits.length,
   };
 }

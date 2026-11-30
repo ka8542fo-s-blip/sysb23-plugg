@@ -9,8 +9,12 @@ import { searchKnowledge } from "../lib/knowledgeSearch.js";
 import { chapterPracticeGroups, groupsForTopics, practicedGroupIds } from "../lib/practiceAxis.js";
 import { KEYS, load, save } from "../lib/storage.js";
 import { compendiumIn, useLanguage } from "../lib/courseLanguage.js";
+import { readingSegments } from "../lib/mapState.js";
+import Karta from "../components/karta/Karta.jsx";
 
+// Karta finns bara i delkurser med `map` (Säkerhet) och står då först.
 const SEGMENTS = [
+  { id: "karta", label: "Karta" },
   { id: "kompendium", label: "Kompendium" },
   { id: "begrepp", label: "Begrepp" },
   { id: "ordlista", label: "Ordlista" },
@@ -47,7 +51,7 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
   // `course.readingSegments` begränsar Läs (Verksamhetsarkitektur: bara
   // Kompendium). Då döljs växeln, sökningen gäller bara kompendiet och det
   // sparade valet för de andra delkurserna rörs inte.
-  const allowedSegments = course.readingSegments ?? SEGMENTS.map((item) => item.id);
+  const allowedSegments = readingSegments(course);
   const onlyCompendium = allowedSegments.length === 1 && allowedSegments[0] === "kompendium";
   const segment = allowedSegments.includes(segmentState) ? segmentState : "kompendium";
   const [chapterId, setChapterId] = useState(null);
@@ -55,6 +59,8 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
   const [highlightTerm, setHighlightTerm] = useState(null);
   // "Visa i kompendiet" (lib/compendiumAnchor.js): stället i ett kapitel.
   const [anchor, setAnchor] = useState(null);
+  // Ingång till kartan: { concept | station | recipe, nonce }.
+  const [mapParams, setMapParams] = useState(null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -72,6 +78,10 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
     if (params.term) setHighlightTerm(params.term);
     setAnchor(params.anchor && params.chapterId ? { chapterId: params.chapterId, id: params.anchor, key: params.nonce } : null);
     if (params.anchor) setQuery("");
+    if (params.segment === "karta") {
+      setMapParams(params.concept || params.station || params.recipe ? params : null);
+      setQuery("");
+    }
   }, [params]);
 
   const results = useMemo(
@@ -81,8 +91,9 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
         chapters: compendium.chapters,
         topics: onlyCompendium ? [] : course.topics,
         glossary: onlyCompendium ? [] : glossary,
+        map: course.map,
       }),
-    [query, compendium.chapters, course.topics, glossary, onlyCompendium],
+    [query, compendium.chapters, course.topics, glossary, onlyCompendium, course.map],
   );
 
   function openChapter(id) {
@@ -95,6 +106,14 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
   function openTopic(topicId) {
     setSegment("begrepp");
     setOpenTopicId(topicId);
+    setQuery("");
+    window.scrollTo({ top: 0 });
+  }
+
+  // En träff i kartan: begreppet öppnas på kartan (eller i dess textvy).
+  function openMapConcept(conceptId) {
+    setSegment("karta");
+    setMapParams({ concept: conceptId, nonce: Date.now() });
     setQuery("");
     window.scrollTo({ top: 0 });
   }
@@ -122,17 +141,14 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
     if (next) openChapter(next.id);
   }
 
-  const segmentsWithCounts = [
-    { ...SEGMENTS[0], count: chapters.length || undefined },
-    { ...SEGMENTS[1], count: course.topics.length },
-    { ...SEGMENTS[2], count: glossary.length || undefined },
-  ];
+  const counts = { kompendium: chapters.length || undefined, begrepp: course.topics.length, ordlista: glossary.length || undefined };
+  const segmentsWithCounts = SEGMENTS.filter((item) => allowedSegments.includes(item.id)).map((item) => ({ ...item, count: counts[item.id] }));
 
   return (
     <div className="space-y-6">
       {/* Under läsning är kapitlet sidans rubrik — inledningen skulle bara
           konkurrera med den. */}
-      {!(segment === "kompendium" && current) && (
+      {!(segment === "kompendium" && current) && segment !== "karta" && (
         <section>
           <h1 className="font-display text-2xl">Läs</h1>
           <p className="mt-1 max-w-reading text-[15px] text-ink/70">
@@ -163,6 +179,7 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
           onOpenChapter={openChapter}
           onOpenTopic={openTopic}
           onOpenTerm={openTerm}
+          onOpenMapConcept={openMapConcept}
         />
       ) : (
         <>
@@ -179,6 +196,8 @@ export default function KnowledgeHub({ course, params, navigate, readChapters, o
               />
             </div>
           )}
+
+          {segment === "karta" && course.map && <Karta course={course} navigate={navigate} params={mapParams} />}
 
           {segment === "kompendium" &&
             (current ? (

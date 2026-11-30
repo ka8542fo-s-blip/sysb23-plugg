@@ -176,6 +176,13 @@ export default function Home({
               onClick={() => navigate("sql")}
             />
           )}
+          {views.includes("las") && course.map && (
+            <Shortcut
+              title="Se kartan"
+              hint="Hela delkursen i en modell, och hur den blir en essä"
+              onClick={() => navigate("las", { segment: "karta" })}
+            />
+          )}
           {views.includes("ova") && (
             <Shortcut
               title={examOnlyPractice ? "Öva tentafrågorna" : "Öva frågor"}

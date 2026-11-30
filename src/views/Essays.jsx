@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { KEYS, load, save } from "../lib/storage.js";
+import { loadMapState, saveMapState } from "../lib/mapState.js";
+import EssayRecipe from "../components/karta/EssayRecipe.jsx";
 
 // Ordgränsen gäller tentor som har en (Strategi och BPM: 300 ord). En
 // delkurs utan ordtak sätter `essayWordLimit: null` i manifestet
@@ -27,7 +29,11 @@ function loadOpen(courseId) {
   return load(KEYS.essayOpen, {})[courseId];
 }
 
-export default function Essays({ course, params, essayState, setEssayState }) {
+// Vägen tillbaka från kartan och kompendiet. Utkastet ligger sparat, så
+// essän står kvar som den var.
+const BACK_TO_ESSAY = { view: "essa", title: "Tillbaka till essän", floating: true };
+
+export default function Essays({ course, params, essayState, setEssayState, navigate = null }) {
   const allEssays = course.essays || [];
   // Med prioritet följer förvalet och Nästa fråga gruppernas ordning.
   const prioritized = allEssays.some((item) => item.prioritet);
@@ -41,6 +47,14 @@ export default function Essays({ course, params, essayState, setEssayState }) {
     return essays.some((item) => item.id === saved) ? saved : essays[0]?.id;
   });
   const [showChecklist, setShowChecklist] = useState(false);
+  // Essäreceptet (delkurser med karta, Säkerhet) bredvid svaret. Valet
+  // sparas, så att receptet står kvar medan man skriver flera essäer.
+  const [showRecipe, setShowRecipeState] = useState(() => Boolean(course.map) && loadMapState(course.id).essayRecipe);
+  const setShowRecipe = (open) => {
+    setShowRecipeState(open);
+    saveMapState(course.id, { essayRecipe: open });
+    if (open) setShowChecklist(false);
+  };
   const [confirmReset, setConfirmReset] = useState(false);
   const essay = essays.find((item) => item.id === activeId) || essays[0];
 
@@ -115,6 +129,9 @@ export default function Essays({ course, params, essayState, setEssayState }) {
   const titled = !grouped && essays.some((item) => item.title);
   const markable = grouped || titled;
   const index = essays.indexOf(essay);
+  // Sidokolumnen bredvid svaret: checklistan eller essäreceptet.
+  const side = showChecklist ? "checklista" : showRecipe && course.map ? "recept" : null;
+  const openMap = (extra = {}) => navigate?.("las", { segment: "karta", ...extra, nonce: Date.now() }, BACK_TO_ESSAY);
 
   const chip = (item, i) => (
     <button
@@ -151,6 +168,27 @@ export default function Essays({ course, params, essayState, setEssayState }) {
         ))}
       </section>
 
+      {course.map && (
+        <section className="card flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 sm:p-5">
+          <div className="min-w-0 flex-1 basis-64">
+            <h2 className="font-display text-lg">Kartan och essäreceptet</h2>
+            <p className="mt-1 text-[15px] leading-relaxed text-ink/75">
+              En modell över hela delkursen i sju stationer. Essäreceptet visar hur du går igenom stationerna och får essäns delar, för vilket scenario som helst.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {navigate && (
+              <button type="button" className="btn-secondary" onClick={() => openMap()}>
+                Öppna kartan
+              </button>
+            )}
+            <button type="button" className="btn-emphasis" aria-expanded={side === "recept"} onClick={() => setShowRecipe(side !== "recept")}>
+              {side === "recept" ? "Dölj essäreceptet" : "Visa essäreceptet"}
+            </button>
+          </div>
+        </section>
+      )}
+
       {grouped ? (
         <EssayIndex course={course} essays={essays} activeId={essay.id} essayState={essayState} onSelect={select} />
       ) : prioritized ? (
@@ -173,7 +211,7 @@ export default function Essays({ course, params, essayState, setEssayState }) {
       )}
 
       <article className="card p-5 sm:p-7">
-        <div className={showChecklist ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(22rem,26rem)] lg:gap-10" : ""}>
+        <div className={side ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(22rem,26rem)] lg:gap-10" : ""}>
         <div className="min-w-0">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <p className="text-sm text-ink/65">
@@ -244,6 +282,11 @@ export default function Essays({ course, params, essayState, setEssayState }) {
           >
             {showChecklist ? "Dölj checklista" : "Visa checklista"}
           </button>
+          {course.map && (
+            <button type="button" className="btn-secondary" onClick={() => setShowRecipe(side !== "recept")} aria-expanded={side === "recept"}>
+              {side === "recept" ? "Dölj essäreceptet" : "Visa essäreceptet"}
+            </button>
+          )}
           {markable && (
             // Genomgången: Kaspers egen markering, som räknas i modulstatusen
             // (fliken Tentan) och i Statistik (essätemana). Sparas i essäns
@@ -266,7 +309,40 @@ export default function Essays({ course, params, essayState, setEssayState }) {
 
         </div>
 
-        {showChecklist && (
+        {side === "recept" && (
+          // Essäreceptet bredvid svaret, i samma kolumn som checklistan.
+          <div className="mt-6 border-t border-line pt-5 lg:relative lg:mt-0 lg:border-l lg:border-t-0 lg:pt-0">
+            <div className="lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain lg:pl-8 lg:pr-3">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="font-display text-lg">Essäreceptet</h3>
+                {navigate && (
+                  <button type="button" className="btn-quiet px-2 py-0.5 text-sm" onClick={() => openMap()}>
+                    Öppna kartan
+                  </button>
+                )}
+              </div>
+              <div className="mt-2">
+                <EssayRecipe
+                  map={course.map}
+                  compact
+                  onStation={navigate ? (id) => openMap({ station: id }) : null}
+                  onRead={
+                    navigate
+                      ? (target) =>
+                          navigate(
+                            "las",
+                            { segment: "kompendium", chapterId: target.chapter, anchor: target.anchor ?? undefined, nonce: Date.now() },
+                            BACK_TO_ESSAY,
+                          )
+                      : null
+                  }
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {side === "checklista" && (
           // Bred skärm: checklistan är exakt lika hög som svarskolumnen och
           // scrollar för sig, så att man inte behöver scrolla bort svaret.
           <div className="mt-6 border-t border-line pt-5 lg:relative lg:mt-0 lg:border-l lg:border-t-0 lg:pt-0">

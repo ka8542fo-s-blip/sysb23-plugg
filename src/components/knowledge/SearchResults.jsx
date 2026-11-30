@@ -25,7 +25,7 @@ function Group({ title, count, children }) {
 }
 
 // Träffar från alla tre segmenten, grupperade.
-export default function SearchResults({ results, onOpenChapter, onOpenTopic, onOpenTerm }) {
+export default function SearchResults({ results, onOpenChapter, onOpenTopic, onOpenTerm, onOpenMapConcept = null }) {
   if (results.total === 0) {
     return (
       <p className="card p-5 text-[15px] text-ink/70">
@@ -39,6 +39,22 @@ export default function SearchResults({ results, onOpenChapter, onOpenTopic, onO
       <p className="tabular text-sm text-ink/65">
         {results.total} träffar på ”{results.query}”
       </p>
+
+      {onOpenMapConcept && (
+        <Group title="Kartan" count={(results.map || []).length}>
+          {(results.map || []).map((hit) => (
+            <li key={hit.id}>
+              <button type="button" onClick={() => onOpenMapConcept(hit.id)} className="card-action p-4">
+                <span className="flex flex-wrap items-baseline gap-2">
+                  <span className="font-medium text-pine">{hit.title}</span>
+                  <span className="text-sm text-ink/65">{hit.where}</span>
+                </span>
+                <Excerpt excerpt={hit.excerpt} />
+              </button>
+            </li>
+          ))}
+        </Group>
+      )}
 
       <Group title="Kapitel" count={results.chapters.length}>
         {results.chapters.map((hit) => (

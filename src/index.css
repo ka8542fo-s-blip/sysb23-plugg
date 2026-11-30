@@ -60,6 +60,19 @@
   --c-sakerhet: #8d2b6c; /* mörk hallon */
   --c-ansvarsfull: #0498a2; /* petrol */
   --c-isprojekt: #8768b6; /* ljungviolett */
+
+  /* Kartans sju stationer (Säkerhet, components/karta/): en kulör per
+     station, samma i kartan, panelen och essäreceptet. Som kanaler, så att
+     de tar opacitet (rgb(var(--st-hot) / 0.1)). Minst 4,5:1 som text mot
+     kortens yta i båda temana. Rött är inte med: det är de röda trådarna
+     (--wrong). */
+  --st-varlden: 48 92 170; /* blå */
+  --st-mal: 13 118 115; /* petrol */
+  --st-hot: 166 52 120; /* hallon */
+  --st-risk: 112 76 172; /* violett */
+  --st-skydd: 34 120 78; /* grön */
+  --st-hantering: 176 92 12; /* bränd orange */
+  --st-styrning: 84 96 108; /* skiffer */
 }
 
 /* Mörkt läge, för plugg i mörker. Varm, dämpad bakgrund och text som inte
@@ -100,6 +113,14 @@
   --c-sakerhet: #c25c9c;
   --c-ansvarsfull: #56cbd5;
   --c-isprojekt: #b899eb;
+
+  --st-varlden: 126 170 240;
+  --st-mal: 86 200 192;
+  --st-hot: 240 138 190;
+  --st-risk: 184 156 240;
+  --st-skydd: 116 204 156;
+  --st-hantering: 240 166 88;
+  --st-styrning: 166 178 190;
 }
 
 @layer base {

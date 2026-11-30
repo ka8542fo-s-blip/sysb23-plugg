@@ -39,6 +39,7 @@ export const KEYS = {
   modulInledning: "modulInledning", // true/false — lärarens inledning utfälld överst i Moduler
   modulEngelska: "modulEngelska", // true = engelska originalet under varje block och fråga i Moduler
   kortdelning: "kortdelning", // true när de uppdelade förklarakortens status har ärvts en gång (lib/splitCards.js)
+  map: "karta", // { [delkursId]: { mode: "karta" | "text", view: { k, cx, cy } | null, thread, nist, concept, recipe, essayRecipe } } — Kartan i Läs (Säkerhet), components/karta/
 };
 
 // Fliken Tenta för flervalstentor (Säkerhet): sysb23:tenta:<tentaId> =
