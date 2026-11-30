@@ -29,13 +29,21 @@ const ROW = { y: 148, h: 238 };
 const BAND = { h: 50 };
 const BASE = { h: 120 };
 
-// Trådens fyra steg, i ordning: stationens id och stegets rubrik.
+// Trådens fyra steg, i ordning, och frågan varje steg svarar på. Stegen
+// följer stationerna 3 → 2 → 5 → 6: först hotet, sedan vad det skadar.
+// Stegen har inga egna nummer; det är stationens nummer som visas.
 export const THREAD_STEPS = [
-  { station: "hot", label: "Hot och sårbarhet" },
-  { station: "mal", label: "Mål som hotas" },
-  { station: "skydd", label: "Skydd" },
-  { station: "hantering", label: "Om det händer" },
+  { station: "hot", label: "Vad händer?" },
+  { station: "mal", label: "Vad står på spel?" },
+  { station: "skydd", label: "Hur skyddar vi oss?" },
+  { station: "hantering", label: "Om det ändå händer?" },
 ];
+
+// Första meningen i en text: det korta som ryms på kartan och i listan.
+export function firstSentence(text) {
+  const match = /^.*?[.!?](?=\s|$)/.exec(String(text ?? "").trim());
+  return match ? match[0] : String(text ?? "").trim();
+}
 
 export function layoutMap(stations) {
   const row = stations.filter((station) => !station.base);
@@ -71,8 +79,8 @@ export function layoutMap(stations) {
 }
 
 const centerX = (rect) => rect.x + rect.w / 2;
-// Trådens numrerade nod på stationens underkant.
-export const NODE_RADIUS = 7;
+// Trådens nod på stationens underkant.
+export const NODE_RADIUS = 5;
 
 // Pilarna längs banan: en liten pil i varje mellanrum.
 export function forwardArrows(layout) {
@@ -103,8 +111,9 @@ export function loopPath(layout, fromId, toId) {
 }
 
 // De röda trådarnas stygn i bandet under banan: ett stygn mellan varje par
-// av steg, grunt mellan grannar och djupare ju längre det är emellan, så att
-// stygnen inte ligger på varandra.
+// av steg (station 3 → 2 → 5 → 6, samma ordning som trådens berättelse),
+// grunt mellan grannar och djupare ju längre det är emellan, så att stygnen
+// inte ligger på varandra. Varje stygn har en pil mitt på och en i änden.
 export function threadStitches(layout) {
   const y = layout.band.y;
   const nodes = THREAD_STEPS.map((step, index) => {
@@ -123,6 +132,8 @@ export function threadStitches(layout) {
     stitches.push({
       d: `M ${x1} ${y + NODE_RADIUS} C ${x1} ${y + depth * 1.33} ${x2} ${y + depth * 1.33} ${x2} ${y + 7}`,
       arrow: { x: x2, y: y + 2 },
+      // Mitt på stygnet går linjen vågrätt: där sitter en pil som visar riktningen.
+      mid: { x: (x1 + x2) / 2, y: y + (NODE_RADIUS + 7) / 8 + depth * 0.9975, direction },
     });
   }
   return { nodes, stitches };

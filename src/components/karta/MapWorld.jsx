@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { BASE_DETAIL, DETAIL, NODE_RADIUS, THREAD_STEPS, forwardArrows, loopPath, threadStitches } from "../../lib/mapLayout.js";
+import { BASE_DETAIL, DETAIL, NODE_RADIUS, THREAD_STEPS, firstSentence, forwardArrows, loopPath, threadStitches } from "../../lib/mapLayout.js";
 import { StationNumber, stationStyle } from "./StationTag.jsx";
 
 // Kartans värld (Säkerhet): allt som ligger på den zoombara ytan, i
@@ -21,12 +21,13 @@ const hiddenProps = (hidden) => (hidden ? { inert: "", "aria-hidden": true } : {
 
 const box = (rect) => ({ left: rect.x, top: rect.y, width: rect.w, height: rect.h });
 
-// Trådens steg på en station: rubriken ("Hot och sårbarhet") och texten.
+// Trådens steg på en station: frågan ("Vad händer?") och texten. Stegen har
+// inga egna nummer; stationens nummer står redan på stationen.
 function threadStep(thread, stationId) {
   if (!thread) return null;
-  const index = THREAD_STEPS.findIndex((step) => step.station === stationId);
-  const text = index === -1 ? null : thread.cells?.[stationId];
-  return text ? { no: index + 1, label: THREAD_STEPS[index].label, text } : null;
+  const step = THREAD_STEPS.find((item) => item.station === stationId);
+  const text = step ? thread.cells?.[stationId] : null;
+  return text ? { label: step.label, text } : null;
 }
 
 function ConceptButton({ concept, selected, lit, dimmed, onConcept, size = "md" }) {
@@ -56,7 +57,7 @@ function ThreadBanner({ step, thread }) {
   return (
     <p className="mt-2 rounded-lg border border-wrong/50 bg-wrong-bg px-3 py-2 text-[13.5px] leading-snug">
       <span className="font-semibold text-wrong">
-        Tråden {thread.name} · {step.no}. {step.label}:
+        Tråden {thread.name} · {step.label}
       </span>{" "}
       {step.text}
     </p>
@@ -108,10 +109,9 @@ function Station({ station, rect, conceptById, detail, thread, selected, onStati
         <span className="mt-1.5 font-display text-[15px] font-semibold leading-[1.15] text-[rgb(var(--st))]">{station.name}</span>
         {step ? (
           <span className="mt-1.5 block w-full rounded-md border border-wrong/50 bg-wrong-bg px-1.5 py-1 text-[11.5px] leading-[1.3] [hyphens:auto] [overflow-wrap:anywhere]">
-            <span className="block font-semibold text-wrong">
-              {step.no}. {step.label}
-            </span>
-            {step.text}
+            <span className="block font-semibold text-wrong">{step.label}</span>
+            {/* På de smala stationerna ryms första meningen; hela texten står i trådens panel. */}
+            {columns ? step.text : firstSentence(step.text)}
           </span>
         ) : (
           <>
@@ -402,17 +402,18 @@ function MapWorld({ map, layout, detail, baseDetail, thread, nist, selected, onS
       {stitched && (
         <svg className="pointer-events-none absolute left-0 top-0" width={world.width} height={world.height} viewBox={`0 0 ${world.width} ${world.height}`} aria-hidden="true">
           {stitched.stitches.map((stitch) => (
-            <g key={stitch.d}>
-              <path d={stitch.d} fill="none" style={{ stroke: red }} strokeWidth="2.2" strokeLinecap="round" />
-              <path d={`M ${stitch.arrow.x - 4} ${stitch.arrow.y + 6} L ${stitch.arrow.x} ${stitch.arrow.y + 0.5} L ${stitch.arrow.x + 4} ${stitch.arrow.y + 6}`} fill="none" style={{ stroke: red }} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <g key={stitch.d} fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: red }}>
+              <path d={stitch.d} />
+              {/* Riktningen: en pil mitt på stygnet och en där det når nästa station. */}
+              <path d={`M ${stitch.mid.x - stitch.mid.direction * 4} ${stitch.mid.y - 4.5} L ${stitch.mid.x + stitch.mid.direction * 2} ${stitch.mid.y} L ${stitch.mid.x - stitch.mid.direction * 4} ${stitch.mid.y + 4.5}`} />
+              <path d={`M ${stitch.arrow.x - 4.5} ${stitch.arrow.y + 6.5} L ${stitch.arrow.x} ${stitch.arrow.y + 0.5} L ${stitch.arrow.x + 4.5} ${stitch.arrow.y + 6.5}`} />
             </g>
           ))}
-          {stitched.nodes.map((node) => (
+          {/* Noderna har inga nummer: stationens eget nummer gäller. Tråden börjar i ringen. */}
+          {stitched.nodes.map((node, index) => (
             <g key={node.station}>
+              {index === 0 && <circle cx={node.x} cy={node.y} r={NODE_RADIUS + 3} fill="none" strokeWidth="1.5" style={{ stroke: red }} />}
               <circle cx={node.x} cy={node.y} r={NODE_RADIUS} strokeWidth="1.5" style={{ fill: red, stroke: "rgb(var(--surface-rgb))" }} />
-              <text x={node.x} y={node.y + 3.4} textAnchor="middle" fontSize="9.5" fontWeight="700" style={{ fill: "rgb(var(--surface-rgb))" }}>
-                {node.index + 1}
-              </text>
             </g>
           ))}
         </svg>

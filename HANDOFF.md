@@ -1762,12 +1762,25 @@ push, changelog-id efter det högsta på origin.
     begrepp öppnar panelen (förklaring, station, trådar, "Läs i
     kompendiet" med vägen tillbaka till kartan). `lib/diagramZoom.js`
     passade inte (fasta steg för BPMN); inga nya beroenden.
-  - **Röda trådar:** listan står vid sidan från `xl`, annars som en rad
-    över kartan. En vald tråd visar sina fyra steg på stationerna (i den
-    utzoomade ytan i stället för frågan, i detaljytan som en rad överst),
-    tänder sina begrepp, tonar ned resten och ritar numrerade noder och
-    stygn under banan. **NIST-lagret** är mässingsfärgade etiketter över
-    stationerna.
+  - **Röda trådar** (omskrivna 30 nov, `cc-prompt-sakerhet-kartan-tradar.md`):
+    varje tråd är en berättelse i fyra steg som följer stationerna 3 → 2 →
+    5 → 6 (`THREAD_STEPS`: Vad händer? / Vad står på spel? / Hur skyddar vi
+    oss? / Om det ändå händer?), med hela meningar för en nybörjare och
+    raden "Passar i en essä om" (`essayFit`). **Stegen har inga egna
+    nummer**: varje steg inleds med stationens bricka, så att siffran alltid
+    betyder var på kartan man är (Kasper blandade ihop stegnummer och
+    stationsnummer). I skyddet står kolumnen på station 5 inom parentes, med
+    kartans indelning (bokens tabeller), inte uppdragstextens. Texterna är
+    Kaspers, kontrollerade mot kompendiet; nio ändringar står i `CHANGES`
+    (bl.a. struket utan stöd: "kontot spärras och lösenordet byts", "byt
+    nycklar och lösenord", "det måste stå i avtalet"). Listan
+    (`ThreadPicker`) visar namnet och första meningen ur "Vad händer?"
+    (`firstSentence`); den valda trådens berättelse är `ThreadStory`, och
+    ett klick på ett steg går till stationen. På kartan visar stationerna
+    stegets fråga och första mening (Skyddet, som är bred, hela texten),
+    tråden tänder sina begrepp och tonar ned resten, och stygnen under
+    banan har pilar som visar riktningen; tråden börjar i ringen på station
+    3. **NIST-lagret** är mässingsfärgade etiketter över stationerna.
   - **Som text** (`MapText`): samma innehåll som en läsbar sida, förvalt
     på en smal skärm. Sökningen i Läs hittar kartans begrepp (gruppen
     Kartan) och öppnar dem på kartan.

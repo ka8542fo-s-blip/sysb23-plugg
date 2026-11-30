@@ -537,88 +537,102 @@ export const CONCEPTS = [
   },
 ];
 
-// Röda trådar: hot → mål som hotas → skydd → om det ändå händer.
-// `cells` är tabellens text per station (hot = station 3, mal = 2, skydd = 5,
-// hantering = 6). `concepts` är de begrepp som tänds (måste finnas i CONCEPTS).
+// Röda trådar: en hel berättelse per tråd, i fyra steg som följer
+// stationerna 3 → 2 → 5 → 6: vad som händer (hotet), vad som står på spel
+// (målet som hotas), hur vi skyddar oss och vad vi gör om det ändå händer
+// (rubrikerna är THREAD_STEPS i lib/mapLayout.js). `cells` är stegens text
+// per station-id, hela meningar för en nybörjare; i skyddet står inom
+// parentes vilken kolumn på station 5 åtgärden hör till, som på kartan.
+// `essayFit` är raden "Passar i en essä om". `concepts` är de begrepp som
+// tänds (måste finnas i CONCEPTS). Texterna är Kaspers (30 nov), kontrollerade
+// mot kompendiet; det som ändrades står i CHANGES.
 export const THREADS = [
   {
     id: "phishing", name: "Phishing",
     cells: {
-      hot: "Någon luras att lämna ut sitt lösenord på en falsk inloggningssida.",
-      mal: "Confidentiality",
-      skydd: "Awareness och MFA",
-      hantering: "Rapportera direkt, så att incidenthanteringen kan begränsa skadan (containment)",
+      hot: "Någon får ett mejl som ser äkta ut och skriver in sitt lösenord på en falsk inloggningssida. Sårbarheten är människan, inte tekniken.",
+      mal: "Confidentiality. Angriparen kan logga in som den anställde och läsa allt som den personen kommer åt.",
+      skydd: "Awareness: utbildning så att folk känner igen falska mejl (människor och rutiner). MFA: ett stulet lösenord räcker inte ensamt för att logga in (teknik).",
+      hantering: "Den anställde rapporterar direkt, så att incidenthanteringen kan begränsa skadan (containment).",
     },
+    essayFit: "distansarbete, nya system med nya inloggningar, eller många nya användare.",
     concepts: ["social-engineering", "confidentiality", "awareness", "mfa", "upptacka", "incidenthantering"],
   },
   {
     id: "ransomware", name: "Ransomware",
     cells: {
-      hot: "Skadlig kod krypterar filerna och kräver lösen.",
-      mal: "Availability och integrity",
-      skydd: "Patchning, least privilege och awareness",
-      hantering: "Backup, RTO och incidenthantering",
+      hot: "Skadlig kod kommer in, ofta via en bilaga i ett mejl eller en sårbarhet som inte har rättats, och krypterar filerna. Angriparen kräver pengar för nyckeln.",
+      mal: "Availability och integrity. Verksamheten kommer inte åt sina data och kan stå helt still.",
+      skydd: "Patchning rättar kända fel i tid (människor och rutiner). Least privilege gör att koden inte når allt (teknik). Awareness minskar risken att någon öppnar bilagan (människor och rutiner).",
+      hantering: "Smittade system kopplas bort, så att skadan begränsas (containment). Backup gör att data kan återställas. RTO säger hur länge verksamheten tål att stå still.",
     },
+    essayFit: "verksamheter som inte får stå still, till exempel sjukvård, eller om backup och kontinuitet.",
     concepts: ["malware", "availability", "integrity", "patchning", "atkomst", "awareness", "backup", "rto", "incidenthantering"],
   },
   {
     id: "sql-injection", name: "SQL injection",
     cells: {
-      hot: "Det någon skriver in ändrar databasfrågan.",
-      mal: "Confidentiality och integrity",
-      skydd: "Prepared statements och pentest",
-      hantering: "Loggar och IDS upptäcker försöken",
+      hot: "En angripare skriver databaskod där webbsidan väntar sig vanlig text, och sidan skickar den vidare till databasen. Sårbarheten är kod som litar på det användaren skriver in.",
+      mal: "Confidentiality och integrity. Angriparen kan läsa ut kunddata, och ändra eller ta bort data.",
+      skydd: "Prepared statements: det användaren skriver kan aldrig bli en del av databasfrågan (människor och rutiner: säker kod). Ett pentest hittar felet innan en angripare gör det (organisation).",
+      hantering: "Loggar och IDS kan visa de konstiga frågorna. Sedan rättas felet i koden (eradication).",
     },
+    essayFit: "nya webbtjänster, e-handel, eller integration mellan system.",
     concepts: ["fel-i-program", "confidentiality", "integrity", "saker-kod", "pentest", "ids", "upptacka"],
   },
   {
     id: "ddos", name: "DDoS",
     cells: {
-      hot: "Tjänsten dränks i trafik från många kapade datorer (botnet).",
-      mal: "Availability",
-      skydd: "Filtrering hos internetleverantören och servrar på flera platser",
-      hantering: "En plan med internetleverantören: identifiera attacken, filtrera, byt plats om det behövs",
+      hot: "Tusentals kapade datorer (ett botnet) skickar trafik samtidigt, så att tjänsten inte hinner svara riktiga användare.",
+      mal: "Availability. Inga data läcker eller ändras, men tjänsten ligger nere.",
+      skydd: "Filtrering av trafiken (teknik), och kopior av servrarna på flera platser. Det går inte att förhindra helt.",
+      hantering: "En färdig plan tillsammans med internetleverantören, som kan filtrera trafiken innan den når fram. Räcker inte det går man över till reservservrar.",
     },
+    essayFit: "tjänster som kunderna måste nå, eller som begränsning: allt går inte att förebygga.",
     concepts: ["dos", "availability", "brandvagg", "backup", "incidenthantering"],
   },
   {
     id: "insider", name: "Insider och gamla behörigheter",
     cells: {
-      hot: "Någon har mer åtkomst än jobbet kräver, till exempel gamla behörigheter.",
-      mal: "Confidentiality och integrity",
-      skydd: "RBAC, least privilege och separation of duties, och behörigheterna tas bort när någon slutar",
-      hantering: "Loggar visar vem som gjorde vad (accountability)",
+      hot: "En anställd, eller någon som har slutat, har mer åtkomst än den behöver. Det kan missbrukas med avsikt eller av misstag.",
+      mal: "Confidentiality och integrity. Personen kan läsa eller ändra sådant som den inte ska.",
+      skydd: "RBAC och least privilege: man får bara det som rollen kräver (teknik). Separation of duties: den som kontrollerar ska inte själv kunna missbruka (teknik). Behörigheterna tas bort när någon slutar (människor och rutiner).",
+      hantering: "Loggar visar vem som gjorde vad (accountability), så att det går att utreda.",
     },
+    essayFit: "migrering där gamla konton följer med, företagsfusion, eller personalsäkerhet.",
     concepts: ["hot", "sarbarhet", "confidentiality", "integrity", "atkomst", "borjar-slutar", "accountability", "upptacka"],
   },
   {
     id: "avlyssning", name: "Avlyssning när data flyttas",
     cells: {
-      hot: "Data skickas okrypterade, och någon avlyssnar.",
-      mal: "Confidentiality",
-      skydd: "Kryptering in transit",
-      hantering: "Avlyssning är svår att upptäcka (en passiv attack), så tyngden ligger på att förebygga",
+      hot: "Data skickas över nätet utan skydd, och någon på vägen läser med. Det är en passiv attack: inget ändras, så den är svår att upptäcka.",
+      mal: "Confidentiality. Den som lyssnar kan läsa allt som skickas.",
+      skydd: "Kryptering in transit: det som skickas är oläsligt för den som lyssnar (teknik). Passiva attacker ska förebyggas, eftersom de sällan upptäcks.",
+      hantering: "Avlyssning märks sällan, så det finns lite att hantera efteråt. Därför ligger tyngden på att förebygga.",
     },
+    essayFit: "migrering av data mellan plattformar, eller distansarbete.",
     concepts: ["sarbarhet", "confidentiality", "kryptering", "tre-uppgifter"],
   },
   {
     id: "strom-brand", name: "Strömavbrott eller brand",
     cells: {
-      hot: "Allt står i ett enda serverrum, som slås ut av brand eller strömavbrott.",
-      mal: "Availability",
-      skydd: "UPS, generator och brandskydd",
-      hantering: "Redundans: kopior på annan plats (off site), i kritiska fall en hot site",
+      hot: "Allt står i ett enda serverrum. Ett strömavbrott, en brand eller en vattenläcka slår ut det.",
+      mal: "Availability. Vid en brand kan data dessutom gå förlorade för gott.",
+      skydd: "UPS för korta avbrott och generator för långa. Branddetektorer, släckning och vattensensorer (människor och rutiner: fysisk säkerhet).",
+      hantering: "Redundans: data som också finns på en annan plats (off site) kan läsas tillbaka. I kritiska fall finns en hot site som kan ta över direkt.",
     },
+    essayFit: "eget serverrum mot moln, eller fysisk säkerhet.",
     concepts: ["fysiska-hot", "sarbarhet", "availability", "fysisk", "backup"],
   },
   {
     id: "molnflytt", name: "Molnflytt",
     cells: {
-      hot: "Osäkra API:er och kapade konton (stulna inloggningsuppgifter).",
-      mal: "Alla tre: confidentiality, integrity och availability",
-      skydd: "MFA, identitets- och åtkomsthantering (IAM) och kryptering där kunden har nyckeln",
-      hantering: "Kunden har kvar ansvaret och måste själv märka misstänkt aktivitet",
+      hot: "Företaget flyttar data till en molntjänst. Då uppstår nya vägar in: osäkra API:er och konton som kan kapas.",
+      mal: "Alla tre målen. Data kan läcka, ändras eller bli oåtkomliga.",
+      skydd: "MFA och styrning av identiteter och behörigheter (IAM), eftersom identiteten är gränsen i molnet (teknik). Kryptering där kunden själv har nyckeln (teknik).",
+      hantering: "Leverantören sköter plattformen, men ansvaret för konfigurationen, data och policyerna ligger kvar hos kunden. Kunden måste själv märka misstänkt aktivitet.",
     },
+    essayFit: "lärarens exempel (digital transition), molnmigrering, eller nya leverantörer.",
     concepts: ["leverantorer", "sarbarhet", "confidentiality", "integrity", "availability", "mfa", "atkomst", "kryptering", "upptacka"],
   },
 ];
@@ -757,4 +771,14 @@ export const CHANGES = [
   "Spänningen Säkerhet mot privatliv: att övervakning \"inkräktar på de anställda\" har inget stöd i kompendiet. Texten bygger på ATS (Föreläsning 2) och big data mot privacy (bokens kapitel 19).",
   "Exemplet, station 1: \"data är det mest värdefulla de har\" har inget stöd. Raden säger i stället att verksamheten hänger på data (källa: Föreläsning 1).",
   "Exemplet, station 5: change management står under Människor och rutiner (operational), inte Organisation, och \"behörigheter prövas om\" blev RBAC med least privilege och att gamla konton tas bort, som i checklistan till sak-e8 (källa: bokens kapitel 15, essays.js).",
+  // Trådarnas berättelser (cc-prompt-sakerhet-kartan-tradar.md, 30 nov):
+  "Trådarna, kolumnerna: parentesen i skyddet följer kartans station 5 (bokens Table 15.1 och 15.3), inte uppdragstexten: patchning och säker kod (prepared statements) står under Människor och rutiner, least privilege och separation of duties under Teknik.",
+  "Tråden Phishing: 'Kontot spärras och lösenordet byts' saknar stöd i kompendiet. Steget säger att den anställde rapporterar direkt, så att incidenthanteringen kan begränsa skadan (föreläsning 2: containment; bokens kapitel 17: upptäckten börjar med att personalen rapporterar).",
+  "Tråden Ransomware: målet är availability och integrity (boken: system corruption). 'Utan att betala' är struket; kompendiet säger bara att data sällan går att få tillbaka utan bra backup. 'Isoleras' blev 'kopplas bort', som bokens exempel i kapitel 17.",
+  "Tråden SQL injection: 'i ett formulärfält' blev 'där webbsidan väntar sig vanlig text'. Gästföreläsningens exempel ligger i adressen, och boken säger indata.",
+  "Tråden DDoS: 'redundans med flera servrar och förbindelser' blev bokens 'kopior av servrarna på flera platser', och planen fick bokens sista steg: gå över till reservservrar.",
+  "Tråden Insider: separation of duties förklaras som boken gör (den som kontrollerar missbruk ska inte själv kunna missbruka), inte som 'ingen kan göra allt ensam'.",
+  "Tråden Avlyssning: 'Byt nycklar och lösenord som kan ha läckt' (Kaspers tillägg) saknar stöd i kompendiet och är struket. Steget säger att avlyssning sällan märks, så tyngden ligger på att förebygga (bokens kapitel 1).",
+  "Tråden Strömavbrott eller brand: redundans står under 'Om det ändå händer', där boken har den (återställning). Skyddet är UPS, generator, branddetektorer, släckning och vattensensorer.",
+  "Tråden Molnflytt: 'Det måste stå klart i avtalet vem som gör vad vid en incident' (Kaspers tillägg) saknar stöd i kompendiet och är struket. Steget säger att ansvaret för konfigurationen, data och policyerna ligger kvar hos kunden (bokens kapitel 13, gästföreläsningen).",
 ];

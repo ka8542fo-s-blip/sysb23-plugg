@@ -112,22 +112,29 @@ export default function MapText({ map, focus = null, onRead, onStation = null })
       <section>
         <h2 className="font-display text-xl text-wrong">Röda trådar</h2>
         <p className="mt-1 text-ink/75">
-          En tråd går tvärs över stationerna: hotet, målet som hotas, skyddet och vad man gör om det ändå händer. Så hänger kartan ihop.
+          En tråd följer ett hot genom kartan: vad som händer, vad som står på spel, hur vi skyddar oss och vad vi gör om det ändå händer. Siffran visar
+          vilken station steget hör till.
         </p>
         <ul className="mt-3 space-y-3">
           {map.THREADS.map((thread) => (
             <li key={thread.id} className="rounded-lg border border-wrong/35 p-3">
               <h3 className="font-medium text-wrong">{thread.name}</h3>
-              <ol className="mt-1.5 grid gap-x-5 gap-y-2 sm:grid-cols-2">
-                {THREAD_STEPS.filter((step) => thread.cells?.[step.station]).map((step, index) => (
-                  <li key={step.station}>
-                    <p className="text-sm font-medium text-ink/70">
-                      {index + 1}. {step.label}
+              <ol className="mt-2 space-y-2">
+                {THREAD_STEPS.filter((step) => thread.cells?.[step.station] && stationById[step.station]).map((step) => (
+                  <li key={step.station} style={stationStyle(step.station)}>
+                    <p className="flex items-center gap-2 font-semibold text-[rgb(var(--st))]">
+                      <StationNumber station={stationById[step.station]} />
+                      {step.label}
                     </p>
-                    <p>{thread.cells[step.station]}</p>
+                    <p className="mt-0.5">{thread.cells[step.station]}</p>
                   </li>
                 ))}
               </ol>
+              {thread.essayFit && (
+                <p className="mt-2 border-t border-wrong/25 pt-2">
+                  <span className="font-semibold">Passar i en essä om:</span> {thread.essayFit}
+                </p>
+              )}
             </li>
           ))}
         </ul>

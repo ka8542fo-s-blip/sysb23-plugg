@@ -11,7 +11,7 @@ import { courses, getCourse } from "../src/data/index.js";
 import * as karta from "../src/data/sakerhet/karta.js";
 import { CHECKLIST_HEADINGS, TEACHER_EXAMPLE } from "../src/data/sakerhet/essays.js";
 import { anchorIdsIn } from "../src/lib/compendiumAnchor.js";
-import { BASE_DETAIL_AT, DETAIL_AT, THREAD_STEPS, forwardArrows, layoutMap, loopPath, threadStitches } from "../src/lib/mapLayout.js";
+import { BASE_DETAIL_AT, DETAIL_AT, THREAD_STEPS, firstSentence, forwardArrows, layoutMap, loopPath, threadStitches } from "../src/lib/mapLayout.js";
 import { centered, clampView, fitRect, fitView, scaleLimits, viewCenter, viewFromCenter, zoomAt } from "../src/lib/mapView.js";
 import { conceptIdsOf, readingSegments, threadsOf } from "../src/lib/mapState.js";
 import { searchKnowledge } from "../src/lib/knowledgeSearch.js";
@@ -71,13 +71,29 @@ test("sambandet pekar på begrepp som finns", () => {
   assert.ok(LINK.map((part) => part.text).join("").length > 60);
 });
 
-test("varje röd tråd går hot → mål → skydd → om det händer, och tänder begrepp som finns", () => {
-  assert.ok(THREADS.length >= 6);
+test("varje röd tråd är en berättelse i fyra steg, station 3 → 2 → 5 → 6, och tänder begrepp som finns", () => {
+  assert.equal(THREADS.length, 8);
   assert.equal(new Set(THREADS.map((thread) => thread.id)).size, THREADS.length);
-  assert.deepEqual(THREAD_STEPS.map((step) => step.station), ["hot", "mal", "skydd", "hantering"]);
-  for (const step of THREAD_STEPS) assert.ok(stationById[step.station], step.station);
+  // Stegen följer stationerna 3, 2, 5 och 6 i den ordningen, och varje steg
+  // är en fråga. Stegen har inga egna nummer: stationens nummer gäller.
+  assert.deepEqual(THREAD_STEPS.map((step) => stationById[step.station].number), [3, 2, 5, 6]);
+  assert.deepEqual(THREAD_STEPS.map((step) => step.label), ["Vad händer?", "Vad står på spel?", "Hur skyddar vi oss?", "Om det ändå händer?"]);
+  const columnNames = stationById.skydd.columns.map((column) => column.title.toLowerCase());
   for (const thread of THREADS) {
-    for (const step of THREAD_STEPS) assert.ok(thread.cells[step.station]?.trim(), `${thread.id}: ${step.station}`);
+    assert.deepEqual(Object.keys(thread.cells).sort(), THREAD_STEPS.map((step) => step.station).sort(), thread.id);
+    for (const step of THREAD_STEPS) {
+      const text = thread.cells[step.station];
+      // En hel mening som förklarar sambandet, inte bara ett begrepp.
+      assert.ok(text?.trim().length >= 40 && /[.!?]$/.test(text.trim()), `${thread.id}: ${step.station}`);
+      assert.doesNotMatch(text, /^\d|\bsteg \d/i, `${thread.id}: inga stegnummer i texten`);
+    }
+    // I skyddet står kolumnen på station 5 inom parentes, med kartans namn.
+    const columns = [...thread.cells.skydd.matchAll(/\((organisation|människor och rutiner|teknik)(?::[^)]*)?\)/g)].map((match) => match[1]);
+    assert.ok(columns.length >= 1, `${thread.id}: kolumnen i skyddet`);
+    for (const column of columns) assert.ok(columnNames.includes(column), `${thread.id}: ${column}`);
+    assert.ok(thread.essayFit?.trim().length > 15, `${thread.id}: Passar i en essä om`);
+    // Listan visar första meningen ur "Vad händer?".
+    assert.ok(firstSentence(thread.cells.hot).length >= 25 && firstSentence(thread.cells.hot).length <= thread.cells.hot.length, thread.id);
     assert.ok(thread.concepts.length >= 3, thread.id);
     for (const id of thread.concepts) assert.ok(conceptById[id], `${thread.id}: ${id}`);
     // Tråden tänder begrepp på hotet, målet och skyddet. Det fjärde steget
@@ -87,6 +103,8 @@ test("varje röd tråd går hot → mål → skydd → om det händer, och tänd
     for (const step of THREAD_STEPS.slice(0, 3)) assert.ok(lit.has(step.station), `${thread.id}: inget begrepp på ${step.station}`);
   }
   assert.ok(threadsOf(karta, THREADS[0].concepts[0]).includes(THREADS[0]));
+  assert.equal(firstSentence("Confidentiality. Angriparen kan läsa allt."), "Confidentiality.");
+  assert.equal(firstSentence("Utan punkt"), "Utan punkt");
 });
 
 test("NIST-lagret täcker station 2–7", () => {
@@ -154,9 +172,12 @@ test("layouten: sex stationer i rad utan att överlappa, grunden under alla, all
   assert.ok(Math.abs(layout.link.x + layout.link.w - (layout.rects.risk.x + layout.rects.risk.w)) < 0.01);
   assert.equal(forwardArrows(layout).length, 5);
   assert.ok(loopPath(layout, "hantering", "risk").d.startsWith("M"));
+  // Trådens linje går i samma ordning som berättelsen, med en pil mitt på varje stygn.
   const { nodes, stitches } = threadStitches(layout);
   assert.deepEqual(nodes.map((node) => node.station), ["hot", "mal", "skydd", "hantering"]);
   assert.equal(stitches.length, 3);
+  assert.deepEqual(stitches.map((stitch) => stitch.mid.direction), [-1, 1, 1], "3 → 2 går åt vänster, sedan åt höger");
+  for (const stitch of stitches) assert.ok(stitch.mid.y > layout.band.y && stitch.mid.y < layout.band.y + layout.band.h);
   assert.ok(BASE_DETAIL_AT < DETAIL_AT, "grundens detaljer visas före stationernas");
 });
 

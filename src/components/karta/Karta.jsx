@@ -183,8 +183,9 @@ export default function Karta({ course, navigate, params = null }) {
 
       {mode === "karta" ? (
         <>
-          <div className={`flex flex-col gap-3 xl:flex-row ${full ? "min-h-0 flex-1" : ""}`}>
-            <div className="xl:w-56 xl:shrink-0 xl:overflow-y-auto">
+          {/* Trådarna står vid sidan på en bred skärm, annars under kartan. */}
+          <div className={`flex flex-col-reverse gap-3 lg:flex-row ${full ? "min-h-0 flex-1" : ""}`}>
+            <div className="lg:w-72 lg:shrink-0 lg:overflow-y-auto">
               <ThreadList map={map} thread={thread} onThread={setThread} onStation={showStation} />
             </div>
             <MapCanvas
@@ -198,8 +199,8 @@ export default function Karta({ course, navigate, params = null }) {
               nist={state.nist}
               selected={state.concept}
               onConcept={openConcept}
-              // Under xl står listan över kartan (kolumn): då bär höjden, inte flex.
-              className={full ? "min-h-[22rem] min-w-0 flex-1" : "h-[clamp(24rem,calc(100vh-11.5rem),58rem)] w-full min-w-0 xl:flex-1"}
+              // Under lg står listan under kartan (kolumn): då bär höjden, inte flex.
+              className={full ? "min-h-[22rem] min-w-0 flex-1" : "h-[clamp(24rem,calc(100vh-11.5rem),58rem)] w-full min-w-0 lg:flex-1"}
             >
               {concept && !state.recipe && (
                 <ConceptPanel
