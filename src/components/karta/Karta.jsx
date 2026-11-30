@@ -229,7 +229,9 @@ export default function Karta({ course, navigate, params = null }) {
             </MapCanvas>
           </div>
           <p className="text-sm text-ink/60">
-            Hjulet zoomar och du drar för att flytta kartan. Klicka på en station för att zooma in, och på ett begrepp för att läsa förklaringen.
+            <span className="[@media(pointer:coarse)]:hidden">Hjulet zoomar och du drar för att flytta kartan. Klicka</span>
+            <span className="hidden [@media(pointer:coarse)]:inline">Nyp för att zooma och dra för att flytta kartan. Tryck</span> på en station för att zooma in, och på
+            ett begrepp för att läsa förklaringen.
           </p>
         </>
       ) : (

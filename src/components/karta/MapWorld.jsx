@@ -54,7 +54,7 @@ function ConceptButton({ concept, selected, lit, dimmed, onConcept, size = "md" 
 
 function ThreadBanner({ step, thread }) {
   return (
-    <p className="mt-3 rounded-lg border border-wrong/50 bg-wrong-bg px-3 py-2 text-[13.5px] leading-snug">
+    <p className="mt-2 rounded-lg border border-wrong/50 bg-wrong-bg px-3 py-2 text-[13.5px] leading-snug">
       <span className="font-semibold text-wrong">
         Tråden {thread.name} · {step.no}. {step.label}:
       </span>{" "}
@@ -146,11 +146,15 @@ function Station({ station, rect, conceptById, detail, thread, selected, onStati
           </div>
           <p className="mt-1.5 text-[15.5px] leading-snug text-ink/90">{station.question}</p>
           {station.sources && <p className="mt-0.5 text-[12px] leading-snug text-ink/55">{station.sources}</p>}
+          {/* "I essän" står överst, så att den syns utan att man drar i kartan. */}
+          <p className="mt-2.5 rounded-lg bg-[rgb(var(--st)/0.1)] px-3 py-2 text-[13.5px] leading-snug">
+            <span className="font-semibold text-[rgb(var(--st))]">I essän:</span> {station.essay}
+          </p>
           {step && <ThreadBanner step={step} thread={thread} />}
 
           {columns ? (
             <>
-              <div className="mt-3 grid min-h-0 flex-1 grid-cols-3 gap-3">
+              <div className="mt-3 grid grid-cols-3 gap-3">
                 {columns.map((column) => (
                   <div key={column.id} className="min-w-0">
                     <p className="text-[14px] font-semibold leading-tight">{column.title}</p>
@@ -166,12 +170,8 @@ function Station({ station, rect, conceptById, detail, thread, selected, onStati
               )}
             </>
           ) : (
-            <ul className="mt-2.5 min-h-0 flex-1 space-y-1">{list(station.concepts)}</ul>
+            <ul className="mt-2.5 space-y-1">{list(station.concepts)}</ul>
           )}
-
-          <p className="mt-2.5 rounded-lg bg-[rgb(var(--st)/0.1)] px-3 py-2 text-[13.5px] leading-snug">
-            <span className="font-semibold text-[rgb(var(--st))]">I essän:</span> {station.essay}
-          </p>
         </div>
       </div>
     </section>

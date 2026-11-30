@@ -1755,7 +1755,10 @@ push, changelog-id efter det högsta på origin.
     skrivs direkt till transformen, så att en gest inte ritar om trädet.
     Hjulet zoomar mot pekaren, drag panorerar, nyp på pekskärm, piltangenter
     / + / − / 0, knapparna − + Visa allt och Helskärm (en fast yta över
-    fönstret, Esc lämnar). Klick på en station zoomar dit, klick på ett
+    fönstret, Esc lämnar). Klick på en station zoomar dit, till läsbar text
+    (minst 85 % av `DETAIL`): ryms inte hela stationen på höjden står dess
+    överkant överst, där "I essän" ligger, och resten når man genom att dra.
+    Stationernas höjd bestäms av den med flest begrepp (Hoten, åtta). Klick på ett
     begrepp öppnar panelen (förklaring, station, trådar, "Läs i
     kompendiet" med vägen tillbaka till kartan). `lib/diagramZoom.js`
     passade inte (fasta steg för BPMN); inga nya beroenden.

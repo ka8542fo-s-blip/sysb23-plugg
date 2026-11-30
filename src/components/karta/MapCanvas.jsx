@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { clampView, fitRect, fitView, panBy, pinch, scaleLimits, viewCenter, viewFromCenter, zoomAt } from "../../lib/mapView.js";
-import { BASE_DETAIL_AT, DETAIL, DETAIL_AT } from "../../lib/mapLayout.js";
+import { BASE_DETAIL, BASE_DETAIL_AT, DETAIL, DETAIL_AT } from "../../lib/mapLayout.js";
 import MapWorld from "./MapWorld.jsx";
 
 // Kartans yta (Säkerhet): en ruta där världen (MapWorld) går att zooma och
@@ -95,8 +95,9 @@ const MapCanvas = forwardRef(function MapCanvas(
       const padded = { x: rect.x - 4, y: rect.y - 4, w: rect.w + 8, h: rect.h + 8 };
       const options =
         id === layout.base
-          ? { minScale: BASE_DETAIL_AT + 0.04, maxScale: 1.8 }
-          : { minScale: DETAIL_AT + 0.05, maxScale: DETAIL * 1.1 };
+          ? { minScale: BASE_DETAIL, maxScale: BASE_DETAIL * 1.2 }
+          : // Hellre läsbar text och lite att dra i än hela stationen i liten stil.
+            { minScale: DETAIL * 0.85, maxScale: DETAIL * 1.1 };
       fitted.current = false;
       apply(fitRect(area, padded, { padding: 10, ...options }), true);
     },
