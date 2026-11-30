@@ -107,7 +107,7 @@ function Station({ station, rect, conceptById, detail, thread, selected, onStati
         <StationNumber station={station} />
         <span className="mt-1.5 font-display text-[15px] font-semibold leading-[1.15] text-[rgb(var(--st))]">{station.name}</span>
         {step ? (
-          <span className="mt-1.5 block w-full rounded-md border border-wrong/50 bg-wrong-bg px-1.5 py-1 text-[11.5px] leading-[1.3]">
+          <span className="mt-1.5 block w-full rounded-md border border-wrong/50 bg-wrong-bg px-1.5 py-1 text-[11.5px] leading-[1.3] [hyphens:auto] [overflow-wrap:anywhere]">
             <span className="block font-semibold text-wrong">
               {step.no}. {step.label}
             </span>
